@@ -70,13 +70,18 @@ class QLearningAgent(Agent):
             source = Path(model_path)
         else:
             source = files('leduc.agents.reinforcement_learning').joinpath('models/qlearning-v1.json')
-            if not source.is_file():
-                return QTable()
-        payload = json.loads(source.read_text(encoding='utf-8'))
-        if payload.get('schema_version') != SCHEMA_VERSION:
-            raise ValueError('Unsupported Q-learning model schema')
+        try:
+            payload = json.loads(source.read_text(encoding='utf-8'))
+            if not isinstance(payload, dict) or payload.get('schema_version') != SCHEMA_VERSION:
+                raise ValueError('Unsupported Q-learning model schema')
+            table = QTable(payload['q_values'], payload.get('visits'))
+        except (OSError, ValueError, KeyError, AttributeError, TypeError) as exc:
+            raise ValueError(
+                f'Could not load the Q-learning model at {source} ({exc}). '
+                'Restore the trained model file or select another opponent.'
+            ) from exc
         self.metadata = payload.get('metadata', {})
-        return QTable(payload['q_values'], payload.get('visits'))
+        return table
 
     def save(self, path, metadata=None):
         payload = {'schema_version': SCHEMA_VERSION, 'metadata': metadata or {},

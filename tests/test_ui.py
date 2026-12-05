@@ -153,3 +153,12 @@ def test_unavailable_llm_does_not_destroy_current_session(monkeypatch):
     with pytest.raises(ValueError, match='GROQ_API_KEY'):
         game.change_opponent('llm')
     assert game.view() == before
+
+
+def test_missing_qlearning_model_does_not_destroy_current_session(monkeypatch, tmp_path):
+    monkeypatch.setattr('leduc.agents.reinforcement_learning.agent.files', lambda _: tmp_path)
+    game = HumanGame(seed=123)
+    before = game.view()
+    with pytest.raises(ValueError, match='Restore the trained model file'):
+        game.change_opponent('qlearning')
+    assert game.view() == before

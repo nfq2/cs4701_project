@@ -2,7 +2,7 @@
 
 Compare five agent families: random, fixed Bayesian, supervised learning,
 Q-learning, and LLM. The shared foundation, random baseline, fixed Bayesian agent,
-and LLM variants (without memory and with full visible history) are implemented.
+Q-learning agent, and LLM variants (without memory and with full visible history) are implemented.
 See [the team work plan](docs/work-plan.md) for the rest.
 
 ## Setup
@@ -59,8 +59,8 @@ source .env
 python -m leduc.ui
 ```
 
-Open http://127.0.0.1:8000. Choose **Bayesian agent**, **Random agent**, **LLM without memory**, or
-**LLM with full memory** from the agent dropdown. Selecting a different opponent
+Open http://127.0.0.1:8000. Choose **Bayesian agent**, **Q-learning agent**, **Random agent**,
+**LLM without memory**, or **LLM with full memory** from the agent dropdown. Selecting a different opponent
 starts a fresh session; **Restart session** resets the current opponent. This discards the
 current hand and resets the score, memory, and per-session request counter.
 The browser UI defaults to Groq GPT-OSS 120B, low reasoning effort, and a 2,048
