@@ -151,7 +151,7 @@ class HumanGame:
             "opponent": self.opponent,
             "opponent_name": AGENTS[self.opponent]["name"],
             "opponents": [{"id": key, "name": spec["name"], "description": spec["description"]}
-                          for key, spec in AGENTS.items()],
+                          for key, spec in AGENTS.items() if key != 'cfr'],
             "revision": self.revision, "hand": self.hand_index + 1,
             "completed": self.completed, "total_chips": self.total,
             "payoff": self.last_payoff, "over": over, "showdown": showdown,

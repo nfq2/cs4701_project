@@ -2,7 +2,7 @@
 
 Compare five agent families: random, fixed Bayesian, supervised learning,
 Q-learning, and LLM. The shared foundation, random baseline, fixed Bayesian agent,
-Q-learning agent, and LLM variants (without memory and with full visible history) are implemented.
+Q-learning agent, supervised agent, and LLM variants (without memory and with full visible history) are implemented.
 See [the team work plan](docs/work-plan.md) for the rest.
 
 ## Setup
@@ -292,6 +292,47 @@ against these styles does not establish performance against humans.
 `BayesianAgent(model_path="...")` can load another frozen snapshot. Change the
 bundled snapshot only through an explicit offline training run, and freeze it
 before final evaluation. Model metadata is included in match/session logs.
+
+## CFR reference and supervised training data
+
+The **CFR reference agent** uses RLCard’s pretrained Leduc policy. Use
+`--agent-a cfr` in the match runner. Its action logs include
+the teacher’s probability for each move.
+
+Generate a small labeled sample with independent self-play deals:
+
+```sh
+python -m leduc.agents.supervised.generate_data --hands 20 --seed 4701 --split train --output results/cfr-sample.jsonl
+```
+
+Each row contains an acting-player observation, the sampled move, and the four
+teacher probabilities. Use separate seeds and output files for training,
+validation, and test. The seed and hand index together identify a hand.
+
+### Play and evaluate the supervised agent
+
+Select **Supervised agent** in the browser, start with `python -m leduc.ui
+--opponent supervised`, or use `--agent-a supervised` in the runner. The bundled
+32-unit network samples legal moves from predicted CFR probabilities and keeps
+its weights fixed during play.
+
+To reproduce training and the data-size experiment, generate independent splits
+and send the new checkpoint to `results/`:
+
+```sh
+python -m leduc.agents.supervised.generate_data --hands 6000 --seed 47010 --split train --output results/cfr-imitation/train.jsonl
+python -m leduc.agents.supervised.generate_data --hands 1000 --seed 47011 --split validation --output results/cfr-imitation/validation.jsonl
+python -m leduc.agents.supervised.generate_data --hands 1000 --seed 47012 --split test --output results/cfr-imitation/test.jsonl
+python -m leduc.agents.supervised.train \
+  --train results/cfr-imitation/train.jsonl --validation results/cfr-imitation/validation.jsonl \
+  --test results/cfr-imitation/test.jsonl --output results/cfr-imitation/checkpoint.json \
+  --report results/cfr-imitation/evaluation.json --experiment-seeds 4701 4702 4703
+```
+
+The report compares the network with a probability lookup table, using
+cross-entropy and top-action agreement on held-out decisions. It also records
+net chips per hand against Random, CFR, and Bayesian. The data-size experiment
+uses nested whole-hand subsets within each seed.
 
 ## Q-learning agent
 
