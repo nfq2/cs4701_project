@@ -1,0 +1,1619 @@
+{
+  "rlcard_version": "1.2.0",
+  "snapshot": "bayesian-v1.json",
+  "snapshot_sha256": "a00b42fc8a7981060566b6bc9d1989d2db5a69842a092be0df0ca75ad5a5e97d",
+  "training_seed": 4701,
+  "hands_per_style_per_split": 2000,
+  "styles": {
+    "tight": [
+      0.7,
+      2.5,
+      0.7,
+      0.02
+    ],
+    "aggressive": [
+      3.0,
+      0.3,
+      0.8,
+      0.35
+    ],
+    "bluff-heavy": [
+      1.2,
+      0.6,
+      0.8,
+      1.8
+    ],
+    "calling-heavy": [
+      0.35,
+      0.15,
+      4.0,
+      0.03
+    ],
+    "balanced": [
+      1.2,
+      1.0,
+      1.2,
+      0.15
+    ]
+  },
+  "score_unit": "decision",
+  "brier": "sum of squared one-hot label errors across classes",
+  "top_label_tie_rule": "alphabetical",
+  "reliability_bin": "min(floor(10 * confidence), 9)",
+  "action_forecast": {
+    "development_seed": 241031,
+    "held_out_seed": 251031,
+    "development": {
+      "0.1": {
+        "decisions": 15890,
+        "mean_log_loss": 0.9415859226505789,
+        "mean_brier": 0.5767700166659504,
+        "top_label_accuracy": 0.5229704216488358,
+        "top_label_ece": 0.010318985555394154,
+        "reliability": [
+          {
+            "bin": 3,
+            "count": 2347,
+            "mean_confidence": 0.3833824997007789,
+            "accuracy": 0.3881550916063059
+          },
+          {
+            "bin": 4,
+            "count": 3141,
+            "mean_confidence": 0.4715849437752445,
+            "accuracy": 0.48678764724609996
+          },
+          {
+            "bin": 5,
+            "count": 9360,
+            "mean_confidence": 0.5538886340673478,
+            "accuracy": 0.5448717948717948
+          },
+          {
+            "bin": 6,
+            "count": 545,
+            "mean_confidence": 0.6481148555919016,
+            "accuracy": 0.6220183486238532
+          },
+          {
+            "bin": 7,
+            "count": 120,
+            "mean_confidence": 0.7418959617809641,
+            "accuracy": 0.75
+          },
+          {
+            "bin": 8,
+            "count": 286,
+            "mean_confidence": 0.8693931398416903,
+            "accuracy": 0.8811188811188811
+          },
+          {
+            "bin": 9,
+            "count": 91,
+            "mean_confidence": 0.9552806822916269,
+            "accuracy": 0.978021978021978
+          }
+        ]
+      },
+      "1.0": {
+        "decisions": 15890,
+        "mean_log_loss": 0.941689033152742,
+        "mean_brier": 0.5767730800906897,
+        "top_label_accuracy": 0.5229704216488358,
+        "top_label_ece": 0.01018006134880717,
+        "reliability": [
+          {
+            "bin": 3,
+            "count": 2347,
+            "mean_confidence": 0.3833336726058313,
+            "accuracy": 0.3881550916063059
+          },
+          {
+            "bin": 4,
+            "count": 3141,
+            "mean_confidence": 0.47131725614118797,
+            "accuracy": 0.48678764724609996
+          },
+          {
+            "bin": 5,
+            "count": 9360,
+            "mean_confidence": 0.5534615430180305,
+            "accuracy": 0.5448717948717948
+          },
+          {
+            "bin": 6,
+            "count": 545,
+            "mean_confidence": 0.6464567659154078,
+            "accuracy": 0.6220183486238532
+          },
+          {
+            "bin": 7,
+            "count": 120,
+            "mean_confidence": 0.7385099939430633,
+            "accuracy": 0.75
+          },
+          {
+            "bin": 8,
+            "count": 286,
+            "mean_confidence": 0.8684210526315834,
+            "accuracy": 0.8811188811188811
+          },
+          {
+            "bin": 9,
+            "count": 91,
+            "mean_confidence": 0.9436983930654823,
+            "accuracy": 0.978021978021978
+          }
+        ]
+      },
+      "10.0": {
+        "decisions": 15890,
+        "mean_log_loss": 0.9429436744402339,
+        "mean_brier": 0.5769932749016005,
+        "top_label_accuracy": 0.5229704216488358,
+        "top_label_ece": 0.008255114171659911,
+        "reliability": [
+          {
+            "bin": 3,
+            "count": 2347,
+            "mean_confidence": 0.3828514309830906,
+            "accuracy": 0.3881550916063059
+          },
+          {
+            "bin": 4,
+            "count": 3141,
+            "mean_confidence": 0.4687653273065399,
+            "accuracy": 0.48678764724609996
+          },
+          {
+            "bin": 5,
+            "count": 9489,
+            "mean_confidence": 0.5499438103237886,
+            "accuracy": 0.5453683212140373
+          },
+          {
+            "bin": 6,
+            "count": 482,
+            "mean_confidence": 0.6481824917185425,
+            "accuracy": 0.6493775933609959
+          },
+          {
+            "bin": 7,
+            "count": 54,
+            "mean_confidence": 0.75,
+            "accuracy": 0.7592592592592593
+          },
+          {
+            "bin": 8,
+            "count": 377,
+            "mean_confidence": 0.8577583272659447,
+            "accuracy": 0.9045092838196287
+          }
+        ]
+      },
+      "100.0": {
+        "decisions": 15890,
+        "mean_log_loss": 0.9541201929870486,
+        "mean_brier": 0.5816986100449343,
+        "top_label_accuracy": 0.5229704216488358,
+        "top_label_ece": 0.03157008495328983,
+        "reliability": [
+          {
+            "bin": 3,
+            "count": 2643,
+            "mean_confidence": 0.37878351224597184,
+            "accuracy": 0.3999243284146803
+          },
+          {
+            "bin": 4,
+            "count": 4231,
+            "mean_confidence": 0.45710354942257253,
+            "accuracy": 0.4937367052706216
+          },
+          {
+            "bin": 5,
+            "count": 8359,
+            "mean_confidence": 0.5285314035854525,
+            "accuracy": 0.5544921641344659
+          },
+          {
+            "bin": 6,
+            "count": 371,
+            "mean_confidence": 0.6213291680165337,
+            "accuracy": 0.7466307277628033
+          },
+          {
+            "bin": 7,
+            "count": 286,
+            "mean_confidence": 0.7857142857142837,
+            "accuracy": 0.8811188811188811
+          }
+        ]
+      },
+      "uniform_legal": {
+        "decisions": 15890,
+        "mean_log_loss": 1.0726104670718672,
+        "mean_brier": 0.6559786028948691,
+        "top_label_accuracy": 0.5167400881057269,
+        "top_label_ece": 0.17271869100063172,
+        "reliability": [
+          {
+            "bin": 3,
+            "count": 14871,
+            "mean_confidence": 0.33333333333333076,
+            "accuracy": 0.5050769954945867
+          },
+          {
+            "bin": 5,
+            "count": 1019,
+            "mean_confidence": 0.5,
+            "accuracy": 0.6869479882237488
+          }
+        ]
+      }
+    },
+    "alpha_grid": [
+      0.1,
+      1.0,
+      10.0,
+      100.0
+    ],
+    "selected_alpha": 0.1,
+    "selection_metric": "pooled development mean log loss",
+    "deployed_alpha": 1.0,
+    "held_out": {
+      "all": {
+        "1.0": {
+          "decisions": 15863,
+          "mean_log_loss": 0.9405401981377745,
+          "mean_brier": 0.5764760423678221,
+          "top_label_accuracy": 0.5203933682153439,
+          "top_label_ece": 0.005839249898211275,
+          "reliability": [
+            {
+              "bin": 3,
+              "count": 2392,
+              "mean_confidence": 0.3835286722475225,
+              "accuracy": 0.39172240802675584
+            },
+            {
+              "bin": 4,
+              "count": 3134,
+              "mean_confidence": 0.47146240048522536,
+              "accuracy": 0.46617740906190175
+            },
+            {
+              "bin": 5,
+              "count": 9306,
+              "mean_confidence": 0.5530844322546903,
+              "accuracy": 0.549537932516656
+            },
+            {
+              "bin": 6,
+              "count": 566,
+              "mean_confidence": 0.6465494436878091,
+              "accuracy": 0.6254416961130742
+            },
+            {
+              "bin": 7,
+              "count": 98,
+              "mean_confidence": 0.742701393095093,
+              "accuracy": 0.6938775510204082
+            },
+            {
+              "bin": 8,
+              "count": 265,
+              "mean_confidence": 0.868421052631583,
+              "accuracy": 0.8452830188679246
+            },
+            {
+              "bin": 9,
+              "count": 102,
+              "mean_confidence": 0.9451135797003266,
+              "accuracy": 0.9509803921568627
+            }
+          ]
+        },
+        "0.1": {
+          "decisions": 15863,
+          "mean_log_loss": 0.9405714416579445,
+          "mean_brier": 0.5764924405133539,
+          "top_label_accuracy": 0.5203933682153439,
+          "top_label_ece": 0.006234493063725286,
+          "reliability": [
+            {
+              "bin": 3,
+              "count": 2392,
+              "mean_confidence": 0.38357809492629996,
+              "accuracy": 0.39172240802675584
+            },
+            {
+              "bin": 4,
+              "count": 3134,
+              "mean_confidence": 0.4717274589195702,
+              "accuracy": 0.46617740906190175
+            },
+            {
+              "bin": 5,
+              "count": 9306,
+              "mean_confidence": 0.5535122976162679,
+              "accuracy": 0.549537932516656
+            },
+            {
+              "bin": 6,
+              "count": 566,
+              "mean_confidence": 0.6482685338611147,
+              "accuracy": 0.6254416961130742
+            },
+            {
+              "bin": 7,
+              "count": 98,
+              "mean_confidence": 0.7461428329337658,
+              "accuracy": 0.6938775510204082
+            },
+            {
+              "bin": 8,
+              "count": 265,
+              "mean_confidence": 0.8693931398416903,
+              "accuracy": 0.8452830188679246
+            },
+            {
+              "bin": 9,
+              "count": 102,
+              "mean_confidence": 0.9569225373697513,
+              "accuracy": 0.9509803921568627
+            }
+          ]
+        },
+        "uniform_legal": {
+          "decisions": 15863,
+          "mean_log_loss": 1.0731540999473255,
+          "mean_brier": 0.6562020635020379,
+          "top_label_accuracy": 0.5183130555380445,
+          "top_label_ece": 0.17451511904011666,
+          "reliability": [
+            {
+              "bin": 3,
+              "count": 14867,
+              "mean_confidence": 0.3333333333333309,
+              "accuracy": 0.5079706733032892
+            },
+            {
+              "bin": 5,
+              "count": 996,
+              "mean_confidence": 0.5,
+              "accuracy": 0.6726907630522089
+            }
+          ]
+        }
+      },
+      "tight": {
+        "1.0": {
+          "decisions": 2591,
+          "mean_log_loss": 1.0887606851835918,
+          "mean_brier": 0.6558703253650372,
+          "top_label_accuracy": 0.47356233114627555,
+          "top_label_ece": 0.12916806638464473,
+          "reliability": [
+            {
+              "bin": 3,
+              "count": 453,
+              "mean_confidence": 0.3824991865620639,
+              "accuracy": 0.6379690949227373
+            },
+            {
+              "bin": 4,
+              "count": 562,
+              "mean_confidence": 0.47451136208615324,
+              "accuracy": 0.26334519572953735
+            },
+            {
+              "bin": 5,
+              "count": 1495,
+              "mean_confidence": 0.5526875601121211,
+              "accuracy": 0.49966555183946487
+            },
+            {
+              "bin": 6,
+              "count": 30,
+              "mean_confidence": 0.6448892790957665,
+              "accuracy": 0.4666666666666667
+            },
+            {
+              "bin": 7,
+              "count": 6,
+              "mean_confidence": 0.7566727236018574,
+              "accuracy": 0.16666666666666666
+            },
+            {
+              "bin": 8,
+              "count": 40,
+              "mean_confidence": 0.8684210526315791,
+              "accuracy": 0.575
+            },
+            {
+              "bin": 9,
+              "count": 5,
+              "mean_confidence": 0.9240506329113923,
+              "accuracy": 1.0
+            }
+          ]
+        },
+        "0.1": {
+          "decisions": 2591,
+          "mean_log_loss": 1.0891664313499634,
+          "mean_brier": 0.6560183810875762,
+          "top_label_accuracy": 0.47356233114627555,
+          "top_label_ece": 0.12946139486273778,
+          "reliability": [
+            {
+              "bin": 3,
+              "count": 453,
+              "mean_confidence": 0.3825454649015967,
+              "accuracy": 0.6379690949227373
+            },
+            {
+              "bin": 4,
+              "count": 562,
+              "mean_confidence": 0.4747167136376124,
+              "accuracy": 0.26334519572953735
+            },
+            {
+              "bin": 5,
+              "count": 1495,
+              "mean_confidence": 0.5530709893426804,
+              "accuracy": 0.49966555183946487
+            },
+            {
+              "bin": 6,
+              "count": 30,
+              "mean_confidence": 0.6475938887658809,
+              "accuracy": 0.4666666666666667
+            },
+            {
+              "bin": 7,
+              "count": 6,
+              "mean_confidence": 0.7602990701097693,
+              "accuracy": 0.16666666666666666
+            },
+            {
+              "bin": 8,
+              "count": 40,
+              "mean_confidence": 0.8693931398416883,
+              "accuracy": 0.575
+            },
+            {
+              "bin": 9,
+              "count": 5,
+              "mean_confidence": 0.933937823834197,
+              "accuracy": 1.0
+            }
+          ]
+        },
+        "uniform_legal": {
+          "decisions": 2591,
+          "mean_log_loss": 1.0876580016871698,
+          "mean_brier": 0.6621639006818684,
+          "top_label_accuracy": 0.38247780779621765,
+          "top_label_ece": 0.04695741669881939,
+          "reliability": [
+            {
+              "bin": 3,
+              "count": 2521,
+              "mean_confidence": 0.3333333333333435,
+              "accuracy": 0.38040460134867116
+            },
+            {
+              "bin": 5,
+              "count": 70,
+              "mean_confidence": 0.5,
+              "accuracy": 0.45714285714285713
+            }
+          ]
+        }
+      },
+      "aggressive": {
+        "1.0": {
+          "decisions": 3386,
+          "mean_log_loss": 0.954067684220851,
+          "mean_brier": 0.5998866133717966,
+          "top_label_accuracy": 0.40401653868871823,
+          "top_label_ece": 0.13236686067218809,
+          "reliability": [
+            {
+              "bin": 3,
+              "count": 447,
+              "mean_confidence": 0.3838600146794752,
+              "accuracy": 0.24161073825503357
+            },
+            {
+              "bin": 4,
+              "count": 642,
+              "mean_confidence": 0.4703265670502377,
+              "accuracy": 0.32398753894080995
+            },
+            {
+              "bin": 5,
+              "count": 1965,
+              "mean_confidence": 0.553612783429532,
+              "accuracy": 0.41323155216284985
+            },
+            {
+              "bin": 6,
+              "count": 183,
+              "mean_confidence": 0.6497135075993152,
+              "accuracy": 0.6010928961748634
+            },
+            {
+              "bin": 7,
+              "count": 40,
+              "mean_confidence": 0.7406056935190798,
+              "accuracy": 0.75
+            },
+            {
+              "bin": 8,
+              "count": 78,
+              "mean_confidence": 0.8684210526315803,
+              "accuracy": 0.9230769230769231
+            },
+            {
+              "bin": 9,
+              "count": 31,
+              "mean_confidence": 0.9443060046571685,
+              "accuracy": 0.9032258064516129
+            }
+          ]
+        },
+        "0.1": {
+          "decisions": 3386,
+          "mean_log_loss": 0.9542803609449426,
+          "mean_brier": 0.6000064074887191,
+          "top_label_accuracy": 0.40401653868871823,
+          "top_label_ece": 0.1327856285589439,
+          "reliability": [
+            {
+              "bin": 3,
+              "count": 447,
+              "mean_confidence": 0.3839104493713737,
+              "accuracy": 0.24161073825503357
+            },
+            {
+              "bin": 4,
+              "count": 642,
+              "mean_confidence": 0.47060158824805465,
+              "accuracy": 0.32398753894080995
+            },
+            {
+              "bin": 5,
+              "count": 1965,
+              "mean_confidence": 0.5540343154906938,
+              "accuracy": 0.41323155216284985
+            },
+            {
+              "bin": 6,
+              "count": 183,
+              "mean_confidence": 0.6510698087855241,
+              "accuracy": 0.6010928961748634
+            },
+            {
+              "bin": 7,
+              "count": 40,
+              "mean_confidence": 0.7440193973573642,
+              "accuracy": 0.75
+            },
+            {
+              "bin": 8,
+              "count": 78,
+              "mean_confidence": 0.8693931398416895,
+              "accuracy": 0.9230769230769231
+            },
+            {
+              "bin": 9,
+              "count": 31,
+              "mean_confidence": 0.9557478590745474,
+              "accuracy": 0.9032258064516129
+            }
+          ]
+        },
+        "uniform_legal": {
+          "decisions": 3386,
+          "mean_log_loss": 1.0587363639781644,
+          "mean_brier": 0.6502756448119869,
+          "top_label_accuracy": 0.4176018901358535,
+          "top_label_ece": 0.06787753494781086,
+          "reliability": [
+            {
+              "bin": 3,
+              "count": 3053,
+              "mean_confidence": 0.3333333333333483,
+              "accuracy": 0.38355715689485753
+            },
+            {
+              "bin": 5,
+              "count": 333,
+              "mean_confidence": 0.5,
+              "accuracy": 0.7297297297297297
+            }
+          ]
+        }
+      },
+      "bluff-heavy": {
+        "1.0": {
+          "decisions": 3338,
+          "mean_log_loss": 1.005120412142916,
+          "mean_brier": 0.6343129326763558,
+          "top_label_accuracy": 0.37267825044937086,
+          "top_label_ece": 0.16233387528028567,
+          "reliability": [
+            {
+              "bin": 3,
+              "count": 456,
+              "mean_confidence": 0.3822669414832225,
+              "accuracy": 0.18201754385964913
+            },
+            {
+              "bin": 4,
+              "count": 570,
+              "mean_confidence": 0.47135661189661576,
+              "accuracy": 0.2719298245614035
+            },
+            {
+              "bin": 5,
+              "count": 1969,
+              "mean_confidence": 0.5529391378134074,
+              "accuracy": 0.38649060436769933
+            },
+            {
+              "bin": 6,
+              "count": 212,
+              "mean_confidence": 0.6461006866503753,
+              "accuracy": 0.6132075471698113
+            },
+            {
+              "bin": 7,
+              "count": 25,
+              "mean_confidence": 0.7343185947910359,
+              "accuracy": 0.76
+            },
+            {
+              "bin": 8,
+              "count": 76,
+              "mean_confidence": 0.8684210526315804,
+              "accuracy": 0.868421052631579
+            },
+            {
+              "bin": 9,
+              "count": 30,
+              "mean_confidence": 0.9489687155509936,
+              "accuracy": 1.0
+            }
+          ]
+        },
+        "0.1": {
+          "decisions": 3338,
+          "mean_log_loss": 1.0051003960400309,
+          "mean_brier": 0.6344568009413841,
+          "top_label_accuracy": 0.37267825044937086,
+          "top_label_ece": 0.16259513270689915,
+          "reliability": [
+            {
+              "bin": 3,
+              "count": 456,
+              "mean_confidence": 0.38231251048086945,
+              "accuracy": 0.18201754385964913
+            },
+            {
+              "bin": 4,
+              "count": 570,
+              "mean_confidence": 0.47158287661964876,
+              "accuracy": 0.2719298245614035
+            },
+            {
+              "bin": 5,
+              "count": 1969,
+              "mean_confidence": 0.5533776296959766,
+              "accuracy": 0.38649060436769933
+            },
+            {
+              "bin": 6,
+              "count": 212,
+              "mean_confidence": 0.647239179194053,
+              "accuracy": 0.6132075471698113
+            },
+            {
+              "bin": 7,
+              "count": 25,
+              "mean_confidence": 0.737649090628162,
+              "accuracy": 0.76
+            },
+            {
+              "bin": 8,
+              "count": 76,
+              "mean_confidence": 0.8693931398416894,
+              "accuracy": 0.868421052631579
+            },
+            {
+              "bin": 9,
+              "count": 30,
+              "mean_confidence": 0.9614033899876145,
+              "accuracy": 1.0
+            }
+          ]
+        },
+        "uniform_legal": {
+          "decisions": 3338,
+          "mean_log_loss": 1.0524538881045302,
+          "mean_brier": 0.6476932294787483,
+          "top_label_accuracy": 0.3591971240263631,
+          "top_label_ece": 0.01827441581786764,
+          "reliability": [
+            {
+              "bin": 3,
+              "count": 2958,
+              "mean_confidence": 0.3333333333333476,
+              "accuracy": 0.3269100743745774
+            },
+            {
+              "bin": 5,
+              "count": 380,
+              "mean_confidence": 0.5,
+              "accuracy": 0.6105263157894737
+            }
+          ]
+        }
+      },
+      "calling-heavy": {
+        "1.0": {
+          "decisions": 3473,
+          "mean_log_loss": 0.7526976835113509,
+          "mean_brier": 0.43722327255620036,
+          "top_label_accuracy": 0.8056435358479701,
+          "top_label_ece": 0.29185904700506254,
+          "reliability": [
+            {
+              "bin": 3,
+              "count": 545,
+              "mean_confidence": 0.3852969136065984,
+              "accuracy": 0.4073394495412844
+            },
+            {
+              "bin": 4,
+              "count": 744,
+              "mean_confidence": 0.4695323769588561,
+              "accuracy": 0.9045698924731183
+            },
+            {
+              "bin": 5,
+              "count": 2080,
+              "mean_confidence": 0.5532199380510501,
+              "accuracy": 0.86875
+            },
+            {
+              "bin": 6,
+              "count": 71,
+              "mean_confidence": 0.6390514252573894,
+              "accuracy": 0.9014084507042254
+            },
+            {
+              "bin": 7,
+              "count": 8,
+              "mean_confidence": 0.7636583888552392,
+              "accuracy": 0.875
+            },
+            {
+              "bin": 8,
+              "count": 11,
+              "mean_confidence": 0.8684210526315789,
+              "accuracy": 1.0
+            },
+            {
+              "bin": 9,
+              "count": 14,
+              "mean_confidence": 0.9516144535131875,
+              "accuracy": 1.0
+            }
+          ]
+        },
+        "0.1": {
+          "decisions": 3473,
+          "mean_log_loss": 0.7522140993476861,
+          "mean_brier": 0.4368815039298834,
+          "top_label_accuracy": 0.8056435358479701,
+          "top_label_ece": 0.29136855889399343,
+          "reliability": [
+            {
+              "bin": 3,
+              "count": 545,
+              "mean_confidence": 0.3853517369925409,
+              "accuracy": 0.4073394495412844
+            },
+            {
+              "bin": 4,
+              "count": 744,
+              "mean_confidence": 0.4698625769263162,
+              "accuracy": 0.9045698924731183
+            },
+            {
+              "bin": 5,
+              "count": 2080,
+              "mean_confidence": 0.5536774884112395,
+              "accuracy": 0.86875
+            },
+            {
+              "bin": 6,
+              "count": 71,
+              "mean_confidence": 0.6427219325377173,
+              "accuracy": 0.9014084507042254
+            },
+            {
+              "bin": 7,
+              "count": 8,
+              "mean_confidence": 0.7673771886977715,
+              "accuracy": 0.875
+            },
+            {
+              "bin": 8,
+              "count": 11,
+              "mean_confidence": 0.8693931398416889,
+              "accuracy": 1.0
+            },
+            {
+              "bin": 9,
+              "count": 14,
+              "mean_confidence": 0.9641261366892672,
+              "accuracy": 1.0
+            }
+          ]
+        },
+        "uniform_legal": {
+          "decisions": 3473,
+          "mean_log_loss": 1.0924246552877686,
+          "mean_brier": 0.6641232363950574,
+          "top_label_accuracy": 0.8842499280161243,
+          "top_label_ece": 0.5483731644111661,
+          "reliability": [
+            {
+              "bin": 3,
+              "count": 3420,
+              "mean_confidence": 0.3333333333333392,
+              "accuracy": 0.882748538011696
+            },
+            {
+              "bin": 5,
+              "count": 53,
+              "mean_confidence": 0.5,
+              "accuracy": 0.9811320754716981
+            }
+          ]
+        }
+      },
+      "balanced": {
+        "1.0": {
+          "decisions": 3075,
+          "mean_log_loss": 0.9428052222469006,
+          "mean_brier": 0.5782928062834134,
+          "top_label_accuracy": 0.5261788617886178,
+          "top_label_ece": 0.026170333857563646,
+          "reliability": [
+            {
+              "bin": 3,
+              "count": 491,
+              "mean_confidence": 0.3833859118325351,
+              "accuracy": 0.4786150712830957
+            },
+            {
+              "bin": 4,
+              "count": 616,
+              "mean_confidence": 0.47229344860964967,
+              "accuracy": 0.4496753246753247
+            },
+            {
+              "bin": 5,
+              "count": 1797,
+              "mean_confidence": 0.5528392160571117,
+              "accuracy": 0.5492487479131887
+            },
+            {
+              "bin": 6,
+              "count": 70,
+              "mean_confidence": 0.6479534014371068,
+              "accuracy": 0.5142857142857142
+            },
+            {
+              "bin": 7,
+              "count": 19,
+              "mean_confidence": 0.7449073926487937,
+              "accuracy": 0.5789473684210527
+            },
+            {
+              "bin": 8,
+              "count": 60,
+              "mean_confidence": 0.8684210526315802,
+              "accuracy": 0.8666666666666667
+            },
+            {
+              "bin": 9,
+              "count": 22,
+              "mean_confidence": 0.9416446365813453,
+              "accuracy": 0.9090909090909091
+            }
+          ]
+        },
+        "0.1": {
+          "decisions": 3075,
+          "mean_log_loss": 0.9429582322657738,
+          "mean_brier": 0.5783505684610458,
+          "top_label_accuracy": 0.5261788617886178,
+          "top_label_ece": 0.026633180484069617,
+          "reliability": [
+            {
+              "bin": 3,
+              "count": 491,
+              "mean_confidence": 0.38343489848080115,
+              "accuracy": 0.4786150712830957
+            },
+            {
+              "bin": 4,
+              "count": 616,
+              "mean_confidence": 0.47255981595444574,
+              "accuracy": 0.4496753246753247
+            },
+            {
+              "bin": 5,
+              "count": 1797,
+              "mean_confidence": 0.5532649715323195,
+              "accuracy": 0.5492487479131887
+            },
+            {
+              "bin": 6,
+              "count": 70,
+              "mean_confidence": 0.6499776470763631,
+              "accuracy": 0.5142857142857142
+            },
+            {
+              "bin": 7,
+              "count": 19,
+              "mean_confidence": 0.7483780282773442,
+              "accuracy": 0.5789473684210527
+            },
+            {
+              "bin": 8,
+              "count": 60,
+              "mean_confidence": 0.8693931398416891,
+              "accuracy": 0.8666666666666667
+            },
+            {
+              "bin": 9,
+              "count": 22,
+              "mean_confidence": 0.9531072021797473,
+              "accuracy": 0.9090909090909091
+            }
+          ]
+        },
+        "uniform_legal": {
+          "decisions": 3075,
+          "mean_log_loss": 1.077514917189273,
+          "mean_brier": 0.6579945799458279,
+          "top_label_accuracy": 0.5030894308943089,
+          "top_label_ece": 0.16108401084009522,
+          "reliability": [
+            {
+              "bin": 3,
+              "count": 2915,
+              "mean_confidence": 0.33333333333334725,
+              "accuracy": 0.4926243567753002
+            },
+            {
+              "bin": 5,
+              "count": 160,
+              "mean_confidence": 0.5,
+              "accuracy": 0.69375
+            }
+          ]
+        }
+      }
+    }
+  },
+  "opponent_rank_forecast": {
+    "alpha": 1.0,
+    "deal_policy": "independent, alternating seats",
+    "matches": [
+      {
+        "style": "tight",
+        "seed": 261031,
+        "hands": 2000,
+        "hands_by_ending": {
+          "fold": 1610,
+          "showdown": 390
+        },
+        "bayesian_decisions": 2530
+      },
+      {
+        "style": "aggressive",
+        "seed": 261032,
+        "hands": 2000,
+        "hands_by_ending": {
+          "showdown": 990,
+          "fold": 1010
+        },
+        "bayesian_decisions": 4630
+      },
+      {
+        "style": "bluff-heavy",
+        "seed": 261033,
+        "hands": 2000,
+        "hands_by_ending": {
+          "showdown": 835,
+          "fold": 1165
+        },
+        "bayesian_decisions": 4446
+      },
+      {
+        "style": "calling-heavy",
+        "seed": 261034,
+        "hands": 2000,
+        "hands_by_ending": {
+          "fold": 350,
+          "showdown": 1650
+        },
+        "bayesian_decisions": 4047
+      },
+      {
+        "style": "balanced",
+        "seed": 261035,
+        "hands": 2000,
+        "hands_by_ending": {
+          "showdown": 763,
+          "fold": 1237
+        },
+        "bayesian_decisions": 3520
+      }
+    ],
+    "scores": {
+      "all": {
+        "action_conditioned": {
+          "decisions": 19173,
+          "mean_log_loss": 0.993267164136281,
+          "mean_brier": 0.6064907482337635,
+          "top_label_accuracy": 0.4738955823293173,
+          "top_label_ece": 0.0046844963337794405,
+          "reliability": [
+            {
+              "bin": 3,
+              "count": 597,
+              "mean_confidence": 0.37633167831129966,
+              "accuracy": 0.38023450586264657
+            },
+            {
+              "bin": 4,
+              "count": 13074,
+              "mean_confidence": 0.43601121720545083,
+              "accuracy": 0.43284381214624446
+            },
+            {
+              "bin": 5,
+              "count": 3421,
+              "mean_confidence": 0.5294860246892499,
+              "accuracy": 0.5317158725518855
+            },
+            {
+              "bin": 6,
+              "count": 1413,
+              "mean_confidence": 0.6472355577765263,
+              "accuracy": 0.6355272469922152
+            },
+            {
+              "bin": 7,
+              "count": 507,
+              "mean_confidence": 0.7266442642935307,
+              "accuracy": 0.6903353057199211
+            },
+            {
+              "bin": 8,
+              "count": 161,
+              "mean_confidence": 0.8477913772807913,
+              "accuracy": 0.8260869565217391
+            }
+          ]
+        },
+        "card_removal_prior": {
+          "decisions": 19173,
+          "mean_log_loss": 1.0225455243369488,
+          "mean_brier": 0.6263075679340281,
+          "top_label_accuracy": 0.4230428206331821,
+          "top_label_ece": 0.020747926772047218,
+          "reliability": [
+            {
+              "bin": 4,
+              "count": 10777,
+              "mean_confidence": 0.4000000000000428,
+              "accuracy": 0.38461538461538464
+            },
+            {
+              "bin": 5,
+              "count": 8396,
+              "mean_confidence": 0.5,
+              "accuracy": 0.4723677941877084
+            }
+          ]
+        }
+      },
+      "tight": {
+        "action_conditioned": {
+          "decisions": 2530,
+          "mean_log_loss": 0.9792360572178661,
+          "mean_brier": 0.5938067823227077,
+          "top_label_accuracy": 0.49288537549407113,
+          "top_label_ece": 0.04377205641140265,
+          "reliability": [
+            {
+              "bin": 3,
+              "count": 50,
+              "mean_confidence": 0.37801142577661606,
+              "accuracy": 0.16
+            },
+            {
+              "bin": 4,
+              "count": 1967,
+              "mean_confidence": 0.43086132398614085,
+              "accuracy": 0.4611082867310625
+            },
+            {
+              "bin": 5,
+              "count": 375,
+              "mean_confidence": 0.525104029441435,
+              "accuracy": 0.5493333333333333
+            },
+            {
+              "bin": 6,
+              "count": 88,
+              "mean_confidence": 0.6458328915657385,
+              "accuracy": 0.9090909090909091
+            },
+            {
+              "bin": 7,
+              "count": 38,
+              "mean_confidence": 0.7326611825676949,
+              "accuracy": 0.8947368421052632
+            },
+            {
+              "bin": 8,
+              "count": 12,
+              "mean_confidence": 0.8387178209456234,
+              "accuracy": 1.0
+            }
+          ]
+        },
+        "card_removal_prior": {
+          "decisions": 2530,
+          "mean_log_loss": 1.0487552627726675,
+          "mean_brier": 0.6415731225296278,
+          "top_label_accuracy": 0.3940711462450593,
+          "top_label_ece": 0.03999999999999179,
+          "reliability": [
+            {
+              "bin": 4,
+              "count": 1668,
+              "mean_confidence": 0.39999999999998753,
+              "accuracy": 0.38848920863309355
+            },
+            {
+              "bin": 5,
+              "count": 862,
+              "mean_confidence": 0.5,
+              "accuracy": 0.4048723897911833
+            }
+          ]
+        }
+      },
+      "fold": {
+        "action_conditioned": {
+          "decisions": 8036,
+          "mean_log_loss": 1.0190166238362655,
+          "mean_brier": 0.6228317532103205,
+          "top_label_accuracy": 0.4539571926331508,
+          "top_label_ece": 0.018187536246530054,
+          "reliability": [
+            {
+              "bin": 3,
+              "count": 54,
+              "mean_confidence": 0.37554565192842015,
+              "accuracy": 0.48148148148148145
+            },
+            {
+              "bin": 4,
+              "count": 6037,
+              "mean_confidence": 0.43443925120055255,
+              "accuracy": 0.42521119761470927
+            },
+            {
+              "bin": 5,
+              "count": 1179,
+              "mean_confidence": 0.528344617319307,
+              "accuracy": 0.4961832061068702
+            },
+            {
+              "bin": 6,
+              "count": 550,
+              "mean_confidence": 0.6541082488065589,
+              "accuracy": 0.6072727272727273
+            },
+            {
+              "bin": 7,
+              "count": 195,
+              "mean_confidence": 0.7164886037400945,
+              "accuracy": 0.6153846153846154
+            },
+            {
+              "bin": 8,
+              "count": 21,
+              "mean_confidence": 0.8253156471964512,
+              "accuracy": 0.7619047619047619
+            }
+          ]
+        },
+        "card_removal_prior": {
+          "decisions": 8036,
+          "mean_log_loss": 1.0291325400459386,
+          "mean_brier": 0.6262972872075893,
+          "top_label_accuracy": 0.4603036336485814,
+          "top_label_ece": 0.0251368840218766,
+          "reliability": [
+            {
+              "bin": 4,
+              "count": 5210,
+              "mean_confidence": 0.4000000000000383,
+              "accuracy": 0.4314779270633397
+            },
+            {
+              "bin": 5,
+              "count": 2826,
+              "mean_confidence": 0.5,
+              "accuracy": 0.5134465675866949
+            }
+          ]
+        }
+      },
+      "showdown": {
+        "action_conditioned": {
+          "decisions": 11137,
+          "mean_log_loss": 0.9746874157165424,
+          "mean_brier": 0.5946997528139251,
+          "top_label_accuracy": 0.4882823022357906,
+          "top_label_ece": 0.006817040356230632,
+          "reliability": [
+            {
+              "bin": 3,
+              "count": 543,
+              "mean_confidence": 0.37640984668086735,
+              "accuracy": 0.3701657458563536
+            },
+            {
+              "bin": 4,
+              "count": 7037,
+              "mean_confidence": 0.4373597973919035,
+              "accuracy": 0.4393917862725593
+            },
+            {
+              "bin": 5,
+              "count": 2242,
+              "mean_confidence": 0.5300862563079823,
+              "accuracy": 0.5504014272970562
+            },
+            {
+              "bin": 6,
+              "count": 863,
+              "mean_confidence": 0.6428555113495135,
+              "accuracy": 0.6535341830822712
+            },
+            {
+              "bin": 7,
+              "count": 312,
+              "mean_confidence": 0.7329915521394259,
+              "accuracy": 0.7371794871794872
+            },
+            {
+              "bin": 8,
+              "count": 140,
+              "mean_confidence": 0.8511627367934427,
+              "accuracy": 0.8357142857142857
+            }
+          ]
+        },
+        "card_removal_prior": {
+          "decisions": 11137,
+          "mean_log_loss": 1.01779260539655,
+          "mean_brier": 0.6263149860824859,
+          "top_label_accuracy": 0.39615695429648917,
+          "top_label_ece": 0.05385651432165144,
+          "reliability": [
+            {
+              "bin": 4,
+              "count": 5567,
+              "mean_confidence": 0.4000000000000417,
+              "accuracy": 0.34075803844081193
+            },
+            {
+              "bin": 5,
+              "count": 5570,
+              "mean_confidence": 0.5,
+              "accuracy": 0.45152603231597843
+            }
+          ]
+        }
+      },
+      "aggressive": {
+        "action_conditioned": {
+          "decisions": 4630,
+          "mean_log_loss": 0.9759864493928381,
+          "mean_brier": 0.5973665022656782,
+          "top_label_accuracy": 0.47516198704103674,
+          "top_label_ece": 0.023772017394114154,
+          "reliability": [
+            {
+              "bin": 3,
+              "count": 99,
+              "mean_confidence": 0.3835143265628855,
+              "accuracy": 0.42424242424242425
+            },
+            {
+              "bin": 4,
+              "count": 3054,
+              "mean_confidence": 0.43838513899007314,
+              "accuracy": 0.4158480681074001
+            },
+            {
+              "bin": 5,
+              "count": 753,
+              "mean_confidence": 0.5308838663820111,
+              "accuracy": 0.545816733067729
+            },
+            {
+              "bin": 6,
+              "count": 465,
+              "mean_confidence": 0.6561481595325446,
+              "accuracy": 0.6150537634408603
+            },
+            {
+              "bin": 7,
+              "count": 183,
+              "mean_confidence": 0.7272163701862632,
+              "accuracy": 0.6939890710382514
+            },
+            {
+              "bin": 8,
+              "count": 76,
+              "mean_confidence": 0.8522395506279715,
+              "accuracy": 0.8421052631578947
+            }
+          ]
+        },
+        "card_removal_prior": {
+          "decisions": 4630,
+          "mean_log_loss": 1.0147182657458422,
+          "mean_brier": 0.6217224622030076,
+          "top_label_accuracy": 0.41295896328293735,
+          "top_label_ece": 0.03336933045355522,
+          "reliability": [
+            {
+              "bin": 4,
+              "count": 2485,
+              "mean_confidence": 0.39999999999998415,
+              "accuracy": 0.35774647887323946
+            },
+            {
+              "bin": 5,
+              "count": 2145,
+              "mean_confidence": 0.5,
+              "accuracy": 0.47692307692307695
+            }
+          ]
+        }
+      },
+      "bluff-heavy": {
+        "action_conditioned": {
+          "decisions": 4446,
+          "mean_log_loss": 1.0111402488681644,
+          "mean_brier": 0.6170427531039453,
+          "top_label_accuracy": 0.46558704453441296,
+          "top_label_ece": 0.02151172096445508,
+          "reliability": [
+            {
+              "bin": 3,
+              "count": 108,
+              "mean_confidence": 0.3830860317008294,
+              "accuracy": 0.37037037037037035
+            },
+            {
+              "bin": 4,
+              "count": 2971,
+              "mean_confidence": 0.4383266916783804,
+              "accuracy": 0.42174352070010096
+            },
+            {
+              "bin": 5,
+              "count": 765,
+              "mean_confidence": 0.5333234112908566,
+              "accuracy": 0.5189542483660131
+            },
+            {
+              "bin": 6,
+              "count": 409,
+              "mean_confidence": 0.6535196566369289,
+              "accuracy": 0.6210268948655256
+            },
+            {
+              "bin": 7,
+              "count": 143,
+              "mean_confidence": 0.7284944079006632,
+              "accuracy": 0.6153846153846154
+            },
+            {
+              "bin": 8,
+              "count": 50,
+              "mean_confidence": 0.8508513895201091,
+              "accuracy": 0.76
+            }
+          ]
+        },
+        "card_removal_prior": {
+          "decisions": 4446,
+          "mean_log_loss": 1.0095958452322693,
+          "mean_brier": 0.6178362573099244,
+          "top_label_accuracy": 0.44354475933423304,
+          "top_label_ece": 0.003711201079613336,
+          "reliability": [
+            {
+              "bin": 4,
+              "count": 2475,
+              "mean_confidence": 0.3999999999999842,
+              "accuracy": 0.39595959595959596
+            },
+            {
+              "bin": 5,
+              "count": 1971,
+              "mean_confidence": 0.5,
+              "accuracy": 0.5032978183663115
+            }
+          ]
+        }
+      },
+      "calling-heavy": {
+        "action_conditioned": {
+          "decisions": 4047,
+          "mean_log_loss": 1.0135606180473244,
+          "mean_brier": 0.6197938957431641,
+          "top_label_accuracy": 0.4623177662466024,
+          "top_label_ece": 0.012907922246638243,
+          "reliability": [
+            {
+              "bin": 3,
+              "count": 235,
+              "mean_confidence": 0.3694634255468615,
+              "accuracy": 0.4297872340425532
+            },
+            {
+              "bin": 4,
+              "count": 2631,
+              "mean_confidence": 0.4358659154067837,
+              "accuracy": 0.4321550741163056
+            },
+            {
+              "bin": 5,
+              "count": 869,
+              "mean_confidence": 0.5273991701625705,
+              "accuracy": 0.5166858457997698
+            },
+            {
+              "bin": 6,
+              "count": 263,
+              "mean_confidence": 0.6236956838704567,
+              "accuracy": 0.5665399239543726
+            },
+            {
+              "bin": 7,
+              "count": 41,
+              "mean_confidence": 0.7219495334152368,
+              "accuracy": 0.6585365853658537
+            },
+            {
+              "bin": 8,
+              "count": 8,
+              "mean_confidence": 0.8303414623523911,
+              "accuracy": 1.0
+            }
+          ]
+        },
+        "card_removal_prior": {
+          "decisions": 4047,
+          "mean_log_loss": 1.0203739670079888,
+          "mean_brier": 0.6252001482579543,
+          "top_label_accuracy": 0.43414875216209536,
+          "top_label_ece": 0.014306893995544783,
+          "reliability": [
+            {
+              "bin": 4,
+              "count": 2086,
+              "mean_confidence": 0.3999999999999855,
+              "accuracy": 0.38734419942473636
+            },
+            {
+              "bin": 5,
+              "count": 1961,
+              "mean_confidence": 0.5,
+              "accuracy": 0.48393676695563487
+            }
+          ]
+        }
+      },
+      "balanced": {
+        "action_conditioned": {
+          "decisions": 3520,
+          "mean_log_loss": 0.9801754218259286,
+          "mean_brier": 0.5989861007803499,
+          "top_label_accuracy": 0.4823863636363636,
+          "top_label_ece": 0.013534075704705904,
+          "reliability": [
+            {
+              "bin": 3,
+              "count": 105,
+              "mean_confidence": 0.3771840562484331,
+              "accuracy": 0.34285714285714286
+            },
+            {
+              "bin": 4,
+              "count": 2451,
+              "mean_confidence": 0.43453545107143726,
+              "accuracy": 0.4455324357405141
+            },
+            {
+              "bin": 5,
+              "count": 659,
+              "mean_confidence": 0.5286795743960664,
+              "accuracy": 0.5402124430955993
+            },
+            {
+              "bin": 6,
+              "count": 188,
+              "mean_confidence": 0.6451071812520605,
+              "accuracy": 0.6861702127659575
+            },
+            {
+              "bin": 7,
+              "count": 102,
+              "mean_confidence": 0.7226695109347284,
+              "accuracy": 0.7254901960784313
+            },
+            {
+              "bin": 8,
+              "count": 15,
+              "mean_confidence": 0.8316193912206356,
+              "accuracy": 0.7333333333333333
+            }
+          ]
+        },
+        "card_removal_prior": {
+          "decisions": 3520,
+          "mean_log_loss": 1.032855789916566,
+          "mean_brier": 0.6333394886363474,
+          "top_label_accuracy": 0.4184659090909091,
+          "top_label_ece": 0.022926136363627916,
+          "reliability": [
+            {
+              "bin": 4,
+              "count": 2063,
+              "mean_confidence": 0.3999999999999856,
+              "accuracy": 0.39747939893359185
+            },
+            {
+              "bin": 5,
+              "count": 1457,
+              "mean_confidence": 0.5,
+              "accuracy": 0.4481811942347289
+            }
+          ]
+        }
+      }
+    }
+  }
+}

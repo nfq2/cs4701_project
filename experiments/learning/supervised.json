@@ -1,0 +1,675 @@
+{
+  "model": {
+    "validation_cross_entropy": 0.4885878443190621,
+    "epoch": 100,
+    "seed": 4701,
+    "training_hands": 6000,
+    "training_decisions": 18448,
+    "dataset_seeds": {
+      "train": [
+        47010
+      ],
+      "validation": [
+        47011
+      ],
+      "test": [
+        47012
+      ]
+    }
+  },
+  "match_hands": 1000,
+  "match_seed": 85000,
+  "model_learning_rate": 0.15,
+  "max_epochs": 100,
+  "fit_seconds": 1.0484967918600887,
+  "rlcard_version": "1.2.0",
+  "numpy_version": "2.5.4",
+  "split_sizes": {
+    "train": {
+      "hands": 6000,
+      "decisions": 18448
+    },
+    "validation": {
+      "hands": 1000,
+      "decisions": 3078
+    },
+    "test": {
+      "hands": 1000,
+      "decisions": 3067
+    }
+  },
+  "unseen_test_decisions": 0.00032605151613955004,
+  "mlp": {
+    "cross_entropy": 0.4894609716726712,
+    "top_action_agreement": 0.9990218454515813,
+    "sampled_action_accuracy": 0.7649168568633844,
+    "chips_per_hand": {
+      "random": 1.195,
+      "cfr": -0.018,
+      "bayesian": -0.281
+    }
+  },
+  "lookup": {
+    "cross_entropy": 0.48626245752192654,
+    "top_action_agreement": 1.0,
+    "sampled_action_accuracy": 0.7655689598956635,
+    "chips_per_hand": {
+      "random": 1.128,
+      "cfr": -0.025,
+      "bayesian": -0.207
+    }
+  },
+  "validation_learning_rate_comparison": [
+    {
+      "learning_rate": 0.05,
+      "epoch": 100,
+      "validation_cross_entropy": 0.49366012221708466
+    },
+    {
+      "learning_rate": 0.15,
+      "epoch": 100,
+      "validation_cross_entropy": 0.4885878443190621
+    },
+    {
+      "learning_rate": 0.3,
+      "epoch": 99,
+      "validation_cross_entropy": 0.48677390564852785
+    }
+  ],
+  "data_size_experiment": [
+    {
+      "seed": 4701,
+      "fraction": 0.01,
+      "training_hands": 60,
+      "training_decisions": 194,
+      "fit_seconds": 0.06534266704693437,
+      "match_seed": 89701,
+      "unseen_test_decisions": 0.12585588522986632,
+      "fit": {
+        "validation_cross_entropy": 0.6768949020719455,
+        "epoch": 100
+      },
+      "mlp": {
+        "cross_entropy": 0.6864375061186953,
+        "top_action_agreement": 0.8783827844799479,
+        "sampled_action_accuracy": 0.6807955656993805,
+        "chips_per_hand": {
+          "random": 1.058,
+          "cfr": -0.417,
+          "bayesian": -0.822
+        }
+      },
+      "lookup": {
+        "cross_entropy": 0.5768191785264587,
+        "top_action_agreement": 0.8842517117704597,
+        "sampled_action_accuracy": 0.6677535050537985,
+        "chips_per_hand": {
+          "random": 0.818,
+          "cfr": -0.383,
+          "bayesian": -1.028
+        }
+      }
+    },
+    {
+      "seed": 4701,
+      "fraction": 0.05,
+      "training_hands": 300,
+      "training_decisions": 922,
+      "fit_seconds": 0.09613774996250868,
+      "match_seed": 89701,
+      "unseen_test_decisions": 0.028040430388001303,
+      "fit": {
+        "validation_cross_entropy": 0.5419954980038653,
+        "epoch": 100
+      },
+      "mlp": {
+        "cross_entropy": 0.5437230460224827,
+        "top_action_agreement": 0.9625040756439518,
+        "sampled_action_accuracy": 0.7450277143788718,
+        "chips_per_hand": {
+          "random": 1.23,
+          "cfr": -0.177,
+          "bayesian": -0.506
+        }
+      },
+      "lookup": {
+        "cross_entropy": 0.5053608237560204,
+        "top_action_agreement": 0.9755461362895338,
+        "sampled_action_accuracy": 0.745679817411151,
+        "chips_per_hand": {
+          "random": 1.196,
+          "cfr": -0.001,
+          "bayesian": -0.405
+        }
+      }
+    },
+    {
+      "seed": 4701,
+      "fraction": 0.1,
+      "training_hands": 600,
+      "training_decisions": 1804,
+      "fit_seconds": 0.13961791689507663,
+      "match_seed": 89701,
+      "unseen_test_decisions": 0.017606781871535703,
+      "fit": {
+        "validation_cross_entropy": 0.5137760466286393,
+        "epoch": 100
+      },
+      "mlp": {
+        "cross_entropy": 0.5126922268302255,
+        "top_action_agreement": 0.986957939354418,
+        "sampled_action_accuracy": 0.7574176719921748,
+        "chips_per_hand": {
+          "random": 1.35,
+          "cfr": -0.063,
+          "bayesian": -0.432
+        }
+      },
+      "lookup": {
+        "cross_entropy": 0.4984078993794291,
+        "top_action_agreement": 0.9846755787414412,
+        "sampled_action_accuracy": 0.7525268992500815,
+        "chips_per_hand": {
+          "random": 1.18,
+          "cfr": 0.05,
+          "bayesian": -0.367
+        }
+      }
+    },
+    {
+      "seed": 4701,
+      "fraction": 0.25,
+      "training_hands": 1500,
+      "training_decisions": 4574,
+      "fit_seconds": 0.27892595808953047,
+      "match_seed": 89701,
+      "unseen_test_decisions": 0.0026084121291164004,
+      "fit": {
+        "validation_cross_entropy": 0.49716781655584397,
+        "epoch": 100
+      },
+      "mlp": {
+        "cross_entropy": 0.4986976206088312,
+        "top_action_agreement": 0.9954352787740463,
+        "sampled_action_accuracy": 0.7613302901858494,
+        "chips_per_hand": {
+          "random": 1.274,
+          "cfr": -0.011,
+          "bayesian": -0.211
+        }
+      },
+      "lookup": {
+        "cross_entropy": 0.487748130787859,
+        "top_action_agreement": 0.9990218454515813,
+        "sampled_action_accuracy": 0.7645908053472449,
+        "chips_per_hand": {
+          "random": 1.139,
+          "cfr": 0.134,
+          "bayesian": -0.245
+        }
+      }
+    },
+    {
+      "seed": 4701,
+      "fraction": 0.5,
+      "training_hands": 3000,
+      "training_decisions": 9198,
+      "fit_seconds": 0.5467617919202894,
+      "match_seed": 89701,
+      "unseen_test_decisions": 0.00097815454841865,
+      "fit": {
+        "validation_cross_entropy": 0.49146305428411713,
+        "epoch": 100
+      },
+      "mlp": {
+        "cross_entropy": 0.49292847087402236,
+        "top_action_agreement": 0.9960873818063254,
+        "sampled_action_accuracy": 0.7619823932181284,
+        "chips_per_hand": {
+          "random": 1.281,
+          "cfr": -0.057,
+          "bayesian": -0.295
+        }
+      },
+      "lookup": {
+        "cross_entropy": 0.4867537845541157,
+        "top_action_agreement": 0.9993478969677209,
+        "sampled_action_accuracy": 0.7649168568633844,
+        "chips_per_hand": {
+          "random": 1.139,
+          "cfr": 0.162,
+          "bayesian": -0.241
+        }
+      }
+    },
+    {
+      "seed": 4701,
+      "fraction": 1.0,
+      "training_hands": 6000,
+      "training_decisions": 18448,
+      "fit_seconds": 1.1152013749815524,
+      "match_seed": 89701,
+      "unseen_test_decisions": 0.00032605151613955004,
+      "fit": {
+        "validation_cross_entropy": 0.4885878443190621,
+        "epoch": 100
+      },
+      "mlp": {
+        "cross_entropy": 0.4894609716726712,
+        "top_action_agreement": 0.9990218454515813,
+        "sampled_action_accuracy": 0.7649168568633844,
+        "chips_per_hand": {
+          "random": 1.462,
+          "cfr": -0.049,
+          "bayesian": -0.271
+        }
+      },
+      "lookup": {
+        "cross_entropy": 0.48626245752192654,
+        "top_action_agreement": 1.0,
+        "sampled_action_accuracy": 0.7655689598956635,
+        "chips_per_hand": {
+          "random": 1.139,
+          "cfr": 0.154,
+          "bayesian": -0.225
+        }
+      }
+    },
+    {
+      "seed": 4702,
+      "fraction": 0.01,
+      "training_hands": 60,
+      "training_decisions": 198,
+      "fit_seconds": 0.055203125113621354,
+      "match_seed": 89702,
+      "unseen_test_decisions": 0.14183240952070428,
+      "fit": {
+        "validation_cross_entropy": 0.6721572069712238,
+        "epoch": 99
+      },
+      "mlp": {
+        "cross_entropy": 0.6840599838428438,
+        "top_action_agreement": 0.7753505053798501,
+        "sampled_action_accuracy": 0.6762308444734269,
+        "chips_per_hand": {
+          "random": 1.213,
+          "cfr": -0.525,
+          "bayesian": -0.73
+        }
+      },
+      "lookup": {
+        "cross_entropy": 0.5929396553809984,
+        "top_action_agreement": 0.8774046299315292,
+        "sampled_action_accuracy": 0.6569938050211933,
+        "chips_per_hand": {
+          "random": 0.95,
+          "cfr": -0.519,
+          "bayesian": -1.047
+        }
+      }
+    },
+    {
+      "seed": 4702,
+      "fraction": 0.05,
+      "training_hands": 300,
+      "training_decisions": 946,
+      "fit_seconds": 0.10431683389469981,
+      "match_seed": 89702,
+      "unseen_test_decisions": 0.043364851646560156,
+      "fit": {
+        "validation_cross_entropy": 0.5400378056326447,
+        "epoch": 100
+      },
+      "mlp": {
+        "cross_entropy": 0.5465877968520904,
+        "top_action_agreement": 0.976850342354092,
+        "sampled_action_accuracy": 0.7482882295402674,
+        "chips_per_hand": {
+          "random": 1.325,
+          "cfr": -0.058,
+          "bayesian": -0.324
+        }
+      },
+      "lookup": {
+        "cross_entropy": 0.5195534715759446,
+        "top_action_agreement": 0.960873818063254,
+        "sampled_action_accuracy": 0.7287251385718944,
+        "chips_per_hand": {
+          "random": 1.146,
+          "cfr": -0.135,
+          "bayesian": -0.396
+        }
+      }
+    },
+    {
+      "seed": 4702,
+      "fraction": 0.1,
+      "training_hands": 600,
+      "training_decisions": 1902,
+      "fit_seconds": 0.15118504082784057,
+      "match_seed": 89702,
+      "unseen_test_decisions": 0.021845451581349852,
+      "fit": {
+        "validation_cross_entropy": 0.5122073808904078,
+        "epoch": 100
+      },
+      "mlp": {
+        "cross_entropy": 0.515476906721384,
+        "top_action_agreement": 0.9872839908705575,
+        "sampled_action_accuracy": 0.7597000326051516,
+        "chips_per_hand": {
+          "random": 1.419,
+          "cfr": -0.055,
+          "bayesian": -0.332
+        }
+      },
+      "lookup": {
+        "cross_entropy": 0.5042757669866913,
+        "top_action_agreement": 0.9797848059993479,
+        "sampled_action_accuracy": 0.7469840234757091,
+        "chips_per_hand": {
+          "random": 1.17,
+          "cfr": -0.05,
+          "bayesian": -0.295
+        }
+      }
+    },
+    {
+      "seed": 4702,
+      "fraction": 0.25,
+      "training_hands": 1500,
+      "training_decisions": 4625,
+      "fit_seconds": 0.456936958944425,
+      "match_seed": 89702,
+      "unseen_test_decisions": 0.0026084121291164004,
+      "fit": {
+        "validation_cross_entropy": 0.49716016441503347,
+        "epoch": 100
+      },
+      "mlp": {
+        "cross_entropy": 0.4996164762716879,
+        "top_action_agreement": 0.9925008151287904,
+        "sampled_action_accuracy": 0.7616563417019889,
+        "chips_per_hand": {
+          "random": 1.205,
+          "cfr": 0.101,
+          "bayesian": -0.195
+        }
+      },
+      "lookup": {
+        "cross_entropy": 0.4877442111055097,
+        "top_action_agreement": 0.9986957939354418,
+        "sampled_action_accuracy": 0.7649168568633844,
+        "chips_per_hand": {
+          "random": 1.202,
+          "cfr": -0.103,
+          "bayesian": -0.195
+        }
+      }
+    },
+    {
+      "seed": 4702,
+      "fraction": 0.5,
+      "training_hands": 3000,
+      "training_decisions": 9226,
+      "fit_seconds": 0.5806508329696953,
+      "match_seed": 89702,
+      "unseen_test_decisions": 0.0013042060645582002,
+      "fit": {
+        "validation_cross_entropy": 0.49176281752831563,
+        "epoch": 100
+      },
+      "mlp": {
+        "cross_entropy": 0.49381845198267554,
+        "top_action_agreement": 0.9967394848386045,
+        "sampled_action_accuracy": 0.7626344962504076,
+        "chips_per_hand": {
+          "random": 1.212,
+          "cfr": 0.108,
+          "bayesian": -0.265
+        }
+      },
+      "lookup": {
+        "cross_entropy": 0.4867615113275357,
+        "top_action_agreement": 0.9996739484838605,
+        "sampled_action_accuracy": 0.765895011411803,
+        "chips_per_hand": {
+          "random": 1.249,
+          "cfr": -0.062,
+          "bayesian": -0.111
+        }
+      }
+    },
+    {
+      "seed": 4702,
+      "fraction": 1.0,
+      "training_hands": 6000,
+      "training_decisions": 18448,
+      "fit_seconds": 1.3083995829802006,
+      "match_seed": 89702,
+      "unseen_test_decisions": 0.00032605151613955004,
+      "fit": {
+        "validation_cross_entropy": 0.4887270793902637,
+        "epoch": 100
+      },
+      "mlp": {
+        "cross_entropy": 0.49068525457543366,
+        "top_action_agreement": 0.9967394848386045,
+        "sampled_action_accuracy": 0.7626344962504076,
+        "chips_per_hand": {
+          "random": 1.234,
+          "cfr": -0.025,
+          "bayesian": -0.177
+        }
+      },
+      "lookup": {
+        "cross_entropy": 0.48626245752192654,
+        "top_action_agreement": 1.0,
+        "sampled_action_accuracy": 0.7655689598956635,
+        "chips_per_hand": {
+          "random": 1.273,
+          "cfr": 0.071,
+          "bayesian": -0.111
+        }
+      }
+    },
+    {
+      "seed": 4703,
+      "fraction": 0.01,
+      "training_hands": 60,
+      "training_decisions": 196,
+      "fit_seconds": 0.058713332982733846,
+      "match_seed": 89703,
+      "unseen_test_decisions": 0.13400717313335506,
+      "fit": {
+        "validation_cross_entropy": 0.6770638336972565,
+        "epoch": 100
+      },
+      "mlp": {
+        "cross_entropy": 0.6754201884469933,
+        "top_action_agreement": 0.8989240299967395,
+        "sampled_action_accuracy": 0.6847081838930551,
+        "chips_per_hand": {
+          "random": 1.053,
+          "cfr": -0.468,
+          "bayesian": -0.956
+        }
+      },
+      "lookup": {
+        "cross_entropy": 0.5765345707674306,
+        "top_action_agreement": 0.8953374633192044,
+        "sampled_action_accuracy": 0.6814476687316596,
+        "chips_per_hand": {
+          "random": 0.89,
+          "cfr": -0.502,
+          "bayesian": -1.102
+        }
+      }
+    },
+    {
+      "seed": 4703,
+      "fraction": 0.05,
+      "training_hands": 300,
+      "training_decisions": 876,
+      "fit_seconds": 0.09270879183895886,
+      "match_seed": 89703,
+      "unseen_test_decisions": 0.029018584936419956,
+      "fit": {
+        "validation_cross_entropy": 0.5733694184282503,
+        "epoch": 100
+      },
+      "mlp": {
+        "cross_entropy": 0.5738721274899347,
+        "top_action_agreement": 0.9406586240626019,
+        "sampled_action_accuracy": 0.7228562112813824,
+        "chips_per_hand": {
+          "random": 1.085,
+          "cfr": -0.356,
+          "bayesian": -0.699
+        }
+      },
+      "lookup": {
+        "cross_entropy": 0.5079398276748719,
+        "top_action_agreement": 0.973915878708836,
+        "sampled_action_accuracy": 0.7420932507336159,
+        "chips_per_hand": {
+          "random": 1.301,
+          "cfr": -0.119,
+          "bayesian": -0.503
+        }
+      }
+    },
+    {
+      "seed": 4703,
+      "fraction": 0.1,
+      "training_hands": 600,
+      "training_decisions": 1793,
+      "fit_seconds": 0.16588233294896781,
+      "match_seed": 89703,
+      "unseen_test_decisions": 0.012716009129442452,
+      "fit": {
+        "validation_cross_entropy": 0.5187598223375929,
+        "epoch": 98
+      },
+      "mlp": {
+        "cross_entropy": 0.51948241381339,
+        "top_action_agreement": 0.9905445060319531,
+        "sampled_action_accuracy": 0.7590479295728725,
+        "chips_per_hand": {
+          "random": 1.216,
+          "cfr": -0.008,
+          "bayesian": -0.296
+        }
+      },
+      "lookup": {
+        "cross_entropy": 0.4948810754388921,
+        "top_action_agreement": 0.9885881969351158,
+        "sampled_action_accuracy": 0.7554613628953375,
+        "chips_per_hand": {
+          "random": 0.996,
+          "cfr": -0.058,
+          "bayesian": -0.282
+        }
+      }
+    },
+    {
+      "seed": 4703,
+      "fraction": 0.25,
+      "training_hands": 1500,
+      "training_decisions": 4493,
+      "fit_seconds": 0.3064701659604907,
+      "match_seed": 89703,
+      "unseen_test_decisions": 0.0032605151613955006,
+      "fit": {
+        "validation_cross_entropy": 0.49825034769682747,
+        "epoch": 100
+      },
+      "mlp": {
+        "cross_entropy": 0.4997105145875618,
+        "top_action_agreement": 0.9938050211933486,
+        "sampled_action_accuracy": 0.7623084447342681,
+        "chips_per_hand": {
+          "random": 1.345,
+          "cfr": -0.036,
+          "bayesian": -0.173
+        }
+      },
+      "lookup": {
+        "cross_entropy": 0.48830500286567696,
+        "top_action_agreement": 0.9973915878708836,
+        "sampled_action_accuracy": 0.7636126507988262,
+        "chips_per_hand": {
+          "random": 1.028,
+          "cfr": -0.041,
+          "bayesian": -0.302
+        }
+      }
+    },
+    {
+      "seed": 4703,
+      "fraction": 0.5,
+      "training_hands": 3000,
+      "training_decisions": 9134,
+      "fit_seconds": 0.6200270829722285,
+      "match_seed": 89703,
+      "unseen_test_decisions": 0.00097815454841865,
+      "fit": {
+        "validation_cross_entropy": 0.4915240256161386,
+        "epoch": 100
+      },
+      "mlp": {
+        "cross_entropy": 0.4933863748790902,
+        "top_action_agreement": 0.9973915878708836,
+        "sampled_action_accuracy": 0.7632865992826867,
+        "chips_per_hand": {
+          "random": 1.165,
+          "cfr": 0.002,
+          "bayesian": -0.17
+        }
+      },
+      "lookup": {
+        "cross_entropy": 0.4866498298743685,
+        "top_action_agreement": 0.9993478969677209,
+        "sampled_action_accuracy": 0.7655689598956635,
+        "chips_per_hand": {
+          "random": 1.03,
+          "cfr": -0.017,
+          "bayesian": -0.222
+        }
+      }
+    },
+    {
+      "seed": 4703,
+      "fraction": 1.0,
+      "training_hands": 6000,
+      "training_decisions": 18448,
+      "fit_seconds": 1.741494290996343,
+      "match_seed": 89703,
+      "unseen_test_decisions": 0.00032605151613955004,
+      "fit": {
+        "validation_cross_entropy": 0.4886474588177341,
+        "epoch": 100
+      },
+      "mlp": {
+        "cross_entropy": 0.4903816209576241,
+        "top_action_agreement": 0.9996739484838605,
+        "sampled_action_accuracy": 0.7655689598956635,
+        "chips_per_hand": {
+          "random": 1.413,
+          "cfr": 0.043,
+          "bayesian": -0.158
+        }
+      },
+      "lookup": {
+        "cross_entropy": 0.48626245752192654,
+        "top_action_agreement": 1.0,
+        "sampled_action_accuracy": 0.7655689598956635,
+        "chips_per_hand": {
+          "random": 1.316,
+          "cfr": 0.005,
+          "bayesian": -0.222
+        }
+      }
+    }
+  ]
+}

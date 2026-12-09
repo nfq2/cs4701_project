@@ -6,6 +6,8 @@ import json
 import math
 import os
 import random
+from threading import Lock
+from time import monotonic, sleep
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
@@ -15,6 +17,23 @@ PROVIDERS = {
     "openai": ("https://api.openai.com/v1/chat/completions", "OPENAI_API_KEY"),
     "groq": ("https://api.groq.com/openai/v1/chat/completions", "GROQ_API_KEY"),
 }
+
+# Both memory conditions share the provider's quota, even across match resets.
+_request_starts = {}
+_pacing_lock = Lock()
+
+
+def wait_for_request(provider, interval):
+    if not interval:
+        return 0.
+    start = monotonic()
+    with _pacing_lock:
+        now = monotonic()
+        delay = _request_starts.get(provider, now - interval) + interval - now
+        if delay > 0:
+            sleep(delay)
+        _request_starts[provider] = monotonic()
+    return monotonic() - start
 
 PROMPT = """Play two-player RLCard Leduc Hold'em to maximize expected net chips.
 The deck is SJ, HJ, SQ, HQ, SK, HK: two of each rank, J < Q < K. Suits
@@ -64,13 +83,17 @@ class LLMAgent(Agent):
 
     def __init__(self, *, model: str, max_calls: int = 100,
                  max_completion_tokens: int = 256, timeout: float = 20,
-                 completion=None, provider: str = "openai", reasoning_effort: str | None = None):
+                 completion=None, provider: str = "openai", reasoning_effort: str | None = None,
+                 min_interval: float = 0.):
         if not model or not model.strip():
             raise ValueError("Specify --llm-model (a model supporting JSON schema output)")
         if max_calls < 0 or max_completion_tokens <= 0 or not math.isfinite(timeout) or timeout <= 0:
             raise ValueError("LLM call limit must be nonnegative; token limit and timeout must be positive")
         if provider not in PROVIDERS:
             raise ValueError("Provider must be openai or groq")
+        if not math.isfinite(min_interval) or min_interval < 0:
+            raise ValueError("Request interval must be finite and nonnegative")
+        self.min_interval = min_interval
         if reasoning_effort not in (None, "low", "medium", "high"):
             raise ValueError("Reasoning effort must be low, medium, or high")
         self.provider = provider
@@ -92,6 +115,7 @@ class LLMAgent(Agent):
     def on_match_start(self, *, seed):
         self._rng = random.Random(seed)
         self.calls = self.fallbacks = self.prompt_tokens = self.completion_tokens = 0
+        self.provider_seconds = self.pacing_seconds = 0.
         self._last = {}
 
     def system_prompt(self):
@@ -107,11 +131,13 @@ class LLMAgent(Agent):
                 "model": self.model, "prompt_sha256": hashlib.sha256(self.system_prompt().encode()).hexdigest(),
                 "prompt": self.system_prompt(), "memory": "none", "max_calls": self.max_calls,
                 "max_completion_tokens": self.max_completion_tokens,
-                "timeout_seconds": self.timeout, "fallback": "uniform_legal", "retries": 0}
+                "timeout_seconds": self.timeout, "min_request_interval_seconds": self.min_interval,
+                "fallback": "uniform_legal", "retries": 0}
 
     def statistics(self):
         return {"api_calls": self.calls, "fallbacks": self.fallbacks,
-                "prompt_tokens": self.prompt_tokens, "completion_tokens": self.completion_tokens}
+                "prompt_tokens": self.prompt_tokens, "completion_tokens": self.completion_tokens,
+                "provider_seconds": self.provider_seconds, "pacing_seconds": self.pacing_seconds}
 
     def decision_metadata(self):
         return dict(self._last)
@@ -137,10 +163,18 @@ class LLMAgent(Agent):
         if self.reasoning_effort is not None:
             payload["reasoning_effort"] = self.reasoning_effort
         self.calls += 1
+        waited = wait_for_request(self.provider, self.min_interval)
+        self.pacing_seconds += waited
+        self._last["pacing_seconds"] = waited
+        started = monotonic()
         try:
             response = self._completion(payload)
         except APIError as exc:
             return self._fallback(observation, str(exc))
+        finally:
+            elapsed = monotonic() - started
+            self.provider_seconds += elapsed
+            self._last["provider_seconds"] = elapsed
         try:
             usage = response.get("usage") or {}
             for key in ("prompt_tokens", "completion_tokens"):

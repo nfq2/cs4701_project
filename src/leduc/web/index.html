@@ -12,7 +12,7 @@
     <div class="agent-guide-content">
       <article><h2>The game</h2><p>The deck has two Jacks, two Queens, and two Kings. You and the agent each get one private card. After the first betting round, a shared card is revealed for a second betting round.</p><p>A pair with the shared card wins; otherwise, the higher private rank wins. Equal ranks split the pot.</p></article>
       <article><h2>Your moves</h2><p><b>Check</b> passes when no chips are owed. <b>Call</b> matches the outstanding bet. <b>Raise</b> matches the bet and increases it. <b>Fold</b> gives up the hand.</p><p>Blinds are 1 and 2 chips. Raises increase the bet by 2 chips in round 1 and 4 in round 2, with at most two raises per round.</p></article>
-      <p class="agent-guide-note">Your score is net chips won, not a limited bankroll. Restart session resets your score and starts a fresh hand.</p>
+      <p class="agent-guide-note">Your score counts net chips won across hands against the current opponent.</p>
     </div>
   </section>
 
@@ -22,15 +22,55 @@
       <article><h2>Bayesian agent</h2><p>Starts with the possible cards you could hold, then updates their probabilities as you act and the shared card appears. It compares the expected chip payoff of each legal action and chooses the best one under its model.</p><p>Its opponent model is estimated from simulated tight, aggressive, bluff-heavy, calling-heavy, and balanced players. The model stays fixed: it does not learn your personal playing style. Card beliefs reset every hand, and restarting creates a fresh agent.</p></article>
       <article><h2>Q-learning agent</h2><p>Learned by playing 200,000 hands against itself and using the net chips won or lost to estimate how well each move works. It looks up those estimates using its own card rank, the shared card rank when visible, its position, and the betting so far.</p><p>It chooses the legal move with the highest estimate and breaks ties at random. Its strategy stays fixed during your session.</p></article>
       <article><h2>Supervised agent</h2><p>Uses a small neural network trained on the CFR reference agent’s move probabilities. It predicts how likely each legal move is in the current situation, then samples a move from those predictions.</p></article>
+      <article><h2>CFR reference agent</h2><p>Plays RLCard’s pretrained counterfactual regret minimization strategy. It samples a legal move using the probabilities its policy assigns to the current situation.</p></article>
       <article><h2>LLM without memory</h2><p>Uses a hosted language model to choose a legal action from its own card and the current hand’s public information. It sees all betting actions in this hand, but does not remember earlier hands.</p></article>
       <article><h2>LLM with full memory</h2><p>Uses the same model and also receives every completed hand’s visible actions and outcomes from this session. It remembers its own cards and your cards only when revealed at showdown. Restarting or changing opponents clears its memory.</p></article>
       <p class="agent-guide-note">All agents see their own card and public game information. None can see your hidden private card. LLM requests can take a few seconds; API failures or exhausted limits use a logged random legal action.</p>
     </div>
   </section>
 
-  <div class="intro"><div><p class="eyebrow">SIX CARDS. EVERY DECISION COUNTS.</p><h1>Take a seat.</h1><p>A small deck. A little uncertainty. Your move.</p></div></div>
+  <p id="loading" role="status">Opening the table…</p>
+  <p id="error" class="error" role="alert" hidden></p>
+  <section id="study-intake" class="study-card" aria-labelledby="study-intake-title" hidden>
+    <h1 id="study-intake-title" tabindex="-1">Human evaluation</h1>
+    <p class="study-lead" id="study-format"></p>
+    <form id="study-start-form">
+      <p>Participant code <strong id="new-participant-code"></strong></p>
+      <label for="study-experience">How often do you play poker?</label>
+      <select id="study-experience" name="experience">
+        <option value="unreported">Prefer not to say</option>
+        <option value="never">Never</option>
+        <option value="occasionally">Occasionally</option>
+        <option value="regularly">Regularly</option>
+      </select>
+      <label class="study-check"><input type="checkbox" id="outside-team" required> I’m participating from outside the project team.</label>
+      <button type="submit" id="study-start" class="study-primary">Start session</button>
+    </form>
+    <form id="study-resume-form" hidden>
+      <label for="study-resume-code">Resume a returning participant’s session</label>
+      <div class="study-resume-row">
+        <select id="study-resume-code" name="code"></select>
+        <button type="submit" class="text-button" id="study-resume">Resume session</button>
+      </div>
+    </form>
+  </section>
+  <section id="study-progress" class="study-progress" aria-label="Study progress" hidden>
+    <div><p class="eyebrow" id="study-participant"></p><h1 id="study-block" tabindex="-1"></h1></div>
+    <div class="study-progress-detail">
+      <label id="study-progress-label" for="study-progress-bar"></label>
+      <progress id="study-progress-bar"></progress>
+    </div>
+    <button type="button" class="text-button" id="study-pause">Pause session</button>
+    <p id="study-recovery" hidden>Your previous session was interrupted partway through this opponent. This block starts again with fresh hands. Earlier completed blocks are saved.</p>
+  </section>
+  <section id="study-complete" class="study-card" aria-labelledby="study-complete-title" hidden>
+    <h1 id="study-complete-title" tabindex="-1">Session complete</h1>
+    <p class="study-lead" id="study-complete-detail"></p>
+    <button type="button" class="study-primary" id="study-next-participant">Next participant</button>
+  </section>
+  <div id="regular-intro" class="intro" hidden><div><p class="eyebrow">SIX CARDS. EVERY DECISION COUNTS.</p><h1>Take a seat.</h1><p>A small deck. A little uncertainty. Your move.</p></div></div>
 
-  <section class="opponent-picker" aria-label="Choose opponent">
+  <section id="opponent-picker" class="opponent-picker" aria-label="Choose opponent" hidden>
     <span id="opponent-label">Play against</span>
     <div class="agent-dropdown" id="agent-dropdown">
       <input type="hidden" id="opponent-select" value="random">
@@ -40,7 +80,7 @@
     <button id="restart-button" class="text-button">Restart session</button>
     <p>Changing agents starts a new session and resets your score.</p>
   </section>
-  <div class="layout">
+  <div id="game-layout" class="layout" hidden>
     <section class="game" aria-label="Poker table">
       <div class="table-top"><span id="hand-label">HAND 01</span><span id="round-label">ROUND 1 OF 2</span></div>
       <div class="felt">
@@ -49,10 +89,10 @@
         <div class="human"><div id="human-card" class="card" aria-label="Your card"></div><div class="human-info"><strong>You <span class="you-tag">PLAYER</span></strong><span id="blind">Small blind</span><span class="commit" id="human-bet">In for 1 chip</span></div></div>
         <div class="table-watermark" aria-hidden="true">LEDUC / 06</div>
       </div>
-      <div class="controls"><div class="turn-line"><span id="turn-dot" class="turn-dot"></span><div><strong id="status" role="status" aria-live="polite">Connecting to the table…</strong><p id="hint">Getting your cards ready.</p></div></div><div id="actions" class="actions"><button disabled>Connecting…</button></div><p id="error" class="error" role="alert" hidden></p></div>
+      <div class="controls"><div class="turn-line"><span id="turn-dot" class="turn-dot"></span><div><strong id="status" role="status" aria-live="polite">Connecting to the table…</strong><p id="hint">Getting your cards ready.</p></div></div><div id="actions" class="actions"><button disabled>Connecting…</button></div></div>
     </section>
     <aside>
-      <section class="score-panel"><p class="eyebrow">YOUR SESSION</p><div class="score"><strong id="score">0</strong><span>net chips</span></div><div class="score-bottom"><span>Hands completed</span><strong id="completed">0</strong></div></section>
+      <section class="score-panel"><p class="eyebrow" id="score-label">YOUR SESSION</p><div class="score"><strong id="score">0</strong><span>net chips</span></div><div class="score-bottom"><span>Hands completed</span><strong id="completed">0</strong></div></section>
       <section class="history-panel"><div class="panel-title"><h2>At the table</h2><span>THIS HAND</span></div><ol id="history"><li class="muted">The blinds are in. Let’s play.</li></ol></section>
       <div class="note"><span>♧</span><p id="opponent-description"><strong>A baseline worth knowing.</strong>The random agent chooses equally among legal actions. It doesn’t judge its cards or learn your strategy.</p></div>
     </aside>

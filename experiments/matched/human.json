@@ -1,0 +1,496 @@
+{
+  "block_protocol": {
+    "method": "consecutive_independent_blind_balanced",
+    "hands_per_opponent": 12
+  },
+  "omitted_protocol_sessions": 0,
+  "omitted_protocol_hands": 0,
+  "observed_guided_block_lengths": {
+    "12": 7
+  },
+  "participant_count": 1,
+  "omitted_unattributed_sessions": 0,
+  "omitted_unattributed_hands": 0,
+  "empty_participant_sessions": 0,
+  "by_participant": [
+    {
+      "opponent": "bayesian",
+      "configuration_sha256": "9052c83229069b1aa2dd958103549870325acfbd26e4de0b170fc761dffb5b35",
+      "participant": "P01",
+      "poker_experience": "occasionally",
+      "sessions": 1,
+      "hands": 12,
+      "human_chips": -5.0,
+      "hands_in_seat_zero": 6,
+      "hands_as_small_blind": 6,
+      "agent_decisions": 26,
+      "agent_fallbacks": 0,
+      "human_chips_per_hand": -0.4166666666666667
+    },
+    {
+      "opponent": "cfr",
+      "configuration_sha256": "865f3cbbccc297f50e6253413c6b395f87a0600ed43d75e73a52c4d0181fd1a7",
+      "participant": "P01",
+      "poker_experience": "occasionally",
+      "sessions": 1,
+      "hands": 12,
+      "human_chips": 28.0,
+      "hands_in_seat_zero": 6,
+      "hands_as_small_blind": 6,
+      "agent_decisions": 20,
+      "agent_fallbacks": 0,
+      "human_chips_per_hand": 2.3333333333333335
+    },
+    {
+      "opponent": "llm",
+      "configuration_sha256": "77fe089f3d0e360858f715c90a2aa65a334e00606fef16fa6a93039dac36a17e",
+      "participant": "P01",
+      "poker_experience": "occasionally",
+      "sessions": 1,
+      "hands": 12,
+      "human_chips": 10.0,
+      "hands_in_seat_zero": 6,
+      "hands_as_small_blind": 6,
+      "agent_decisions": 17,
+      "agent_fallbacks": 0,
+      "human_chips_per_hand": 0.8333333333333334
+    },
+    {
+      "opponent": "llm-memory",
+      "configuration_sha256": "0261ec428c742151071a063aec751146e502bcd3a5c62f27bff7322d4a256303",
+      "participant": "P01",
+      "poker_experience": "occasionally",
+      "sessions": 1,
+      "hands": 12,
+      "human_chips": 26.0,
+      "hands_in_seat_zero": 6,
+      "hands_as_small_blind": 6,
+      "agent_decisions": 21,
+      "agent_fallbacks": 12,
+      "human_chips_per_hand": 2.1666666666666665
+    },
+    {
+      "opponent": "qlearning",
+      "configuration_sha256": "53867003449c02e56200f8089dcd2d214bc4b9c034345a84d5d7d0b547efdf6c",
+      "participant": "P01",
+      "poker_experience": "occasionally",
+      "sessions": 1,
+      "hands": 12,
+      "human_chips": -3.0,
+      "hands_in_seat_zero": 6,
+      "hands_as_small_blind": 6,
+      "agent_decisions": 16,
+      "agent_fallbacks": 0,
+      "human_chips_per_hand": -0.25
+    },
+    {
+      "opponent": "random",
+      "configuration_sha256": "e44dc383cb5f972874be1501b2af06d9fee40daa551f8a65e358983791fb3f44",
+      "participant": "P01",
+      "poker_experience": "occasionally",
+      "sessions": 1,
+      "hands": 12,
+      "human_chips": 5.0,
+      "hands_in_seat_zero": 6,
+      "hands_as_small_blind": 6,
+      "agent_decisions": 22,
+      "agent_fallbacks": 0,
+      "human_chips_per_hand": 0.4166666666666667
+    },
+    {
+      "opponent": "supervised",
+      "configuration_sha256": "f31c3943d2a694a99ec362627819a9ab7290023d3f615b7dec11c3e9be8ae874",
+      "participant": "P01",
+      "poker_experience": "occasionally",
+      "sessions": 1,
+      "hands": 12,
+      "human_chips": 15.0,
+      "hands_in_seat_zero": 6,
+      "hands_as_small_blind": 6,
+      "agent_decisions": 25,
+      "agent_fallbacks": 0,
+      "human_chips_per_hand": 1.25
+    }
+  ],
+  "by_opponent": [
+    {
+      "opponent": "bayesian",
+      "configuration_sha256": "9052c83229069b1aa2dd958103549870325acfbd26e4de0b170fc761dffb5b35",
+      "agent_configuration": {
+        "agent_class": "BayesianAgent",
+        "likelihood_model": {
+          "backoff": [
+            "full context",
+            "card/public/legal",
+            "legal",
+            "uniform"
+          ],
+          "deal_policy": "independent",
+          "decisions_by_style": {
+            "aggressive": 8451,
+            "balanced": 7607,
+            "bluff-heavy": 8300,
+            "calling-heavy": 8878,
+            "tight": 6555
+          },
+          "features": [
+            "private_rank",
+            "public_rank",
+            "legal_actions",
+            "to_call",
+            "raises"
+          ],
+          "generator_version": 1,
+          "hands_per_style": 5000,
+          "heldout_hands_per_style": 1000,
+          "heldout_metrics": {
+            "action_accuracy": 0.514763161201156,
+            "backoff_levels": {
+              "0": 7959
+            },
+            "decisions": 7959,
+            "negative_log_likelihood": 0.9540923114471876,
+            "uniform_negative_log_likelihood": 1.0734967844215748
+          },
+          "heldout_seed": 94701,
+          "mixture": "Pooled decisions from equal hands per style; no online style inference",
+          "rlcard_version": "1.2.0",
+          "styles": {
+            "aggressive": [
+              3.0,
+              0.3,
+              0.8,
+              0.35
+            ],
+            "balanced": [
+              1.2,
+              1.0,
+              1.2,
+              0.15
+            ],
+            "bluff-heavy": [
+              1.2,
+              0.6,
+              0.8,
+              1.8
+            ],
+            "calling-heavy": [
+              0.35,
+              0.15,
+              4.0,
+              0.03
+            ],
+            "tight": [
+              0.7,
+              2.5,
+              0.7,
+              0.02
+            ]
+          },
+          "training_seed": 4701
+        },
+        "smoothing_alpha": 1.0,
+        "decision_cache_size": 4096
+      },
+      "participants": 1,
+      "hands": 12,
+      "human_chips": -5.0,
+      "hands_in_seat_zero": 6,
+      "hands_as_small_blind": 6,
+      "agent_decisions": 26,
+      "agent_fallbacks": 0,
+      "participant_mean_human_chips_per_hand": -0.4166666666666667,
+      "participant_mean_human_chips_per_hand_ci95": null,
+      "pooled_human_chips_per_hand": -0.4166666666666667
+    },
+    {
+      "opponent": "cfr",
+      "configuration_sha256": "865f3cbbccc297f50e6253413c6b395f87a0600ed43d75e73a52c4d0181fd1a7",
+      "agent_configuration": {
+        "agent_class": "CFRReferenceAgent"
+      },
+      "participants": 1,
+      "hands": 12,
+      "human_chips": 28.0,
+      "hands_in_seat_zero": 6,
+      "hands_as_small_blind": 6,
+      "agent_decisions": 20,
+      "agent_fallbacks": 0,
+      "participant_mean_human_chips_per_hand": 2.3333333333333335,
+      "participant_mean_human_chips_per_hand_ci95": null,
+      "pooled_human_chips_per_hand": 2.3333333333333335
+    },
+    {
+      "opponent": "llm",
+      "configuration_sha256": "77fe089f3d0e360858f715c90a2aa65a334e00606fef16fa6a93039dac36a17e",
+      "agent_configuration": {
+        "agent_class": "LLMAgent",
+        "provider": "groq",
+        "reasoning_effort": "low",
+        "model": "openai/gpt-oss-120b",
+        "prompt_sha256": "29103e7391cd6f29e467522c93e1d6ab4c3aa65737da7bcde539f7f94d11b258",
+        "prompt": "Play two-player RLCard Leduc Hold'em to maximize expected net chips.\nThe deck is SJ, HJ, SQ, HQ, SK, HK: two of each rank, J < Q < K. Suits\nhave no effect. Each player has one private card. One shared public card is\nrevealed after the first betting round. A pair with the public card beats a\nhigh card; otherwise higher private rank wins; equal ranks split the pot.\nBlinds are 1 and 2 chips. Raises add 2 chips in round_index 0 and 4 in\nround_index 1, with at most two raises per round. A raise also pays any\noutstanding amount to call. There is no stack limit or persistent bankroll.\nContributions and pot are cumulative chips for this hand. Seats are 0 and 1.\nYou see only your private card and public information for the current hand.\nChoose exactly one of legal_actions. Return only a JSON object with one field,\n\"action\", containing that exact lowercase action. Do not include explanations.\n",
+        "memory": "none",
+        "max_calls": 48,
+        "max_completion_tokens": 2048,
+        "timeout_seconds": 20,
+        "min_request_interval_seconds": 6.0,
+        "fallback": "uniform_legal",
+        "retries": 0
+      },
+      "participants": 1,
+      "hands": 12,
+      "human_chips": 10.0,
+      "hands_in_seat_zero": 6,
+      "hands_as_small_blind": 6,
+      "agent_decisions": 17,
+      "agent_fallbacks": 0,
+      "participant_mean_human_chips_per_hand": 0.8333333333333334,
+      "participant_mean_human_chips_per_hand_ci95": null,
+      "pooled_human_chips_per_hand": 0.8333333333333334
+    },
+    {
+      "opponent": "llm-memory",
+      "configuration_sha256": "0261ec428c742151071a063aec751146e502bcd3a5c62f27bff7322d4a256303",
+      "agent_configuration": {
+        "agent_class": "MemoryLLMAgent",
+        "provider": "groq",
+        "reasoning_effort": "low",
+        "model": "openai/gpt-oss-120b",
+        "prompt_sha256": "6293c93b452b674067bfdf1ca2fcd420724fd1949a7440038a4e2fbfd3f2e363",
+        "prompt": "Play two-player RLCard Leduc Hold'em to maximize expected net chips.\nThe deck is SJ, HJ, SQ, HQ, SK, HK: two of each rank, J < Q < K. Suits\nhave no effect. Each player has one private card. One shared public card is\nrevealed after the first betting round. A pair with the public card beats a\nhigh card; otherwise higher private rank wins; equal ranks split the pot.\nBlinds are 1 and 2 chips. Raises add 2 chips in round_index 0 and 4 in\nround_index 1, with at most two raises per round. A raise also pays any\noutstanding amount to call. There is no stack limit or persistent bankroll.\nContributions and pot are cumulative chips for this hand. Seats are 0 and 1.\nYou see only your private card and public information for the current hand.\nChoose exactly one of legal_actions. Return only a JSON object with one field,\n\"action\", containing that exact lowercase action. Do not include explanations.\n\nYou also receive previous_hands in chronological order for this match.\nEach result is from your perspective: seat identifies your seat in that hand,\npayoff_chips is your net gain or loss, and opponent_revealed_card is null when\nnot revealed. Seats can change between hands; use each hand's seat to identify\nyour actions and the opponent's. Null cards remain unknown. Use the full visible\nhistory to identify opponent tendencies and improve your current decision.\nOnly select an action from the current hand's legal_actions.\n",
+        "memory": "full_visible_history",
+        "max_calls": 48,
+        "max_completion_tokens": 2048,
+        "timeout_seconds": 20,
+        "min_request_interval_seconds": 6.0,
+        "fallback": "uniform_legal",
+        "retries": 0
+      },
+      "participants": 1,
+      "hands": 12,
+      "human_chips": 26.0,
+      "hands_in_seat_zero": 6,
+      "hands_as_small_blind": 6,
+      "agent_decisions": 21,
+      "agent_fallbacks": 12,
+      "participant_mean_human_chips_per_hand": 2.1666666666666665,
+      "participant_mean_human_chips_per_hand_ci95": null,
+      "pooled_human_chips_per_hand": 2.1666666666666665
+    },
+    {
+      "opponent": "qlearning",
+      "configuration_sha256": "53867003449c02e56200f8089dcd2d214bc4b9c034345a84d5d7d0b547efdf6c",
+      "agent_configuration": {
+        "agent_class": "QLearningAgent",
+        "training": false,
+        "alpha": 0.05,
+        "epsilon": 0.0,
+        "gamma": 1.0,
+        "states": 288,
+        "model": {
+          "alpha": 0.01,
+          "chunk": 2000,
+          "epsilon_end": 0.02,
+          "epsilon_start": 0.3,
+          "eval_hands": 2000,
+          "eval_seed": 94701,
+          "final_evaluation": {
+            "vs_random_chips_per_hand": 1.093
+          },
+          "gamma": 1.0,
+          "learning_curve": [
+            {
+              "epsilon": 0.2887,
+              "hands": 10000,
+              "states": 276,
+              "vs_random_chips_per_hand": 1.868
+            },
+            {
+              "epsilon": 0.2745,
+              "hands": 20000,
+              "states": 286,
+              "vs_random_chips_per_hand": 1.7125
+            },
+            {
+              "epsilon": 0.2604,
+              "hands": 30000,
+              "states": 288,
+              "vs_random_chips_per_hand": 2.1065
+            },
+            {
+              "epsilon": 0.2463,
+              "hands": 40000,
+              "states": 288,
+              "vs_random_chips_per_hand": 1.854
+            },
+            {
+              "epsilon": 0.2321,
+              "hands": 50000,
+              "states": 288,
+              "vs_random_chips_per_hand": 2.0925
+            },
+            {
+              "epsilon": 0.218,
+              "hands": 60000,
+              "states": 288,
+              "vs_random_chips_per_hand": 2.2275
+            },
+            {
+              "epsilon": 0.2038,
+              "hands": 70000,
+              "states": 288,
+              "vs_random_chips_per_hand": 1.987
+            },
+            {
+              "epsilon": 0.1897,
+              "hands": 80000,
+              "states": 288,
+              "vs_random_chips_per_hand": 2.096
+            },
+            {
+              "epsilon": 0.1756,
+              "hands": 90000,
+              "states": 288,
+              "vs_random_chips_per_hand": 2.2365
+            },
+            {
+              "epsilon": 0.1614,
+              "hands": 100000,
+              "states": 288,
+              "vs_random_chips_per_hand": 1.9365
+            },
+            {
+              "epsilon": 0.1473,
+              "hands": 110000,
+              "states": 288,
+              "vs_random_chips_per_hand": 1.9895
+            },
+            {
+              "epsilon": 0.1331,
+              "hands": 120000,
+              "states": 288,
+              "vs_random_chips_per_hand": 1.6575
+            },
+            {
+              "epsilon": 0.119,
+              "hands": 130000,
+              "states": 288,
+              "vs_random_chips_per_hand": 1.7435
+            },
+            {
+              "epsilon": 0.1048,
+              "hands": 140000,
+              "states": 288,
+              "vs_random_chips_per_hand": 1.68
+            },
+            {
+              "epsilon": 0.0907,
+              "hands": 150000,
+              "states": 288,
+              "vs_random_chips_per_hand": 1.3975
+            },
+            {
+              "epsilon": 0.0766,
+              "hands": 160000,
+              "states": 288,
+              "vs_random_chips_per_hand": 1.8545
+            },
+            {
+              "epsilon": 0.0624,
+              "hands": 170000,
+              "states": 288,
+              "vs_random_chips_per_hand": 1.354
+            },
+            {
+              "epsilon": 0.0483,
+              "hands": 180000,
+              "states": 288,
+              "vs_random_chips_per_hand": 1.357
+            },
+            {
+              "epsilon": 0.0341,
+              "hands": 190000,
+              "states": 288,
+              "vs_random_chips_per_hand": 1.465
+            },
+            {
+              "epsilon": 0.02,
+              "hands": 200000,
+              "states": 288,
+              "vs_random_chips_per_hand": 1.093
+            }
+          ],
+          "opponent": "self-play (shared Q-table)",
+          "reward": "net chips at hand end",
+          "rlcard_version": "1.2.0",
+          "state": "own rank | public rank | position | betting sequence per round",
+          "training_hands": 200000,
+          "training_seed": 4701
+        }
+      },
+      "participants": 1,
+      "hands": 12,
+      "human_chips": -3.0,
+      "hands_in_seat_zero": 6,
+      "hands_as_small_blind": 6,
+      "agent_decisions": 16,
+      "agent_fallbacks": 0,
+      "participant_mean_human_chips_per_hand": -0.25,
+      "participant_mean_human_chips_per_hand_ci95": null,
+      "pooled_human_chips_per_hand": -0.25
+    },
+    {
+      "opponent": "random",
+      "configuration_sha256": "e44dc383cb5f972874be1501b2af06d9fee40daa551f8a65e358983791fb3f44",
+      "agent_configuration": {
+        "agent_class": "RandomAgent"
+      },
+      "participants": 1,
+      "hands": 12,
+      "human_chips": 5.0,
+      "hands_in_seat_zero": 6,
+      "hands_as_small_blind": 6,
+      "agent_decisions": 22,
+      "agent_fallbacks": 0,
+      "participant_mean_human_chips_per_hand": 0.4166666666666667,
+      "participant_mean_human_chips_per_hand_ci95": null,
+      "pooled_human_chips_per_hand": 0.4166666666666667
+    },
+    {
+      "opponent": "supervised",
+      "configuration_sha256": "f31c3943d2a694a99ec362627819a9ab7290023d3f615b7dec11c3e9be8ae874",
+      "agent_configuration": {
+        "agent_class": "SupervisedAgent",
+        "model": {
+          "validation_cross_entropy": 0.4885878443190621,
+          "epoch": 100,
+          "seed": 4701,
+          "training_hands": 6000,
+          "training_decisions": 18448,
+          "dataset_seeds": {
+            "train": [
+              47010
+            ],
+            "validation": [
+              47011
+            ],
+            "test": [
+              47012
+            ]
+          }
+        }
+      },
+      "participants": 1,
+      "hands": 12,
+      "human_chips": 15.0,
+      "hands_in_seat_zero": 6,
+      "hands_as_small_blind": 6,
+      "agent_decisions": 25,
+      "agent_fallbacks": 0,
+      "participant_mean_human_chips_per_hand": 1.25,
+      "participant_mean_human_chips_per_hand_ci95": null,
+      "pooled_human_chips_per_hand": 1.25
+    }
+  ]
+}

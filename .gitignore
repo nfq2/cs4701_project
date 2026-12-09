@@ -10,3 +10,10 @@ results/
 
 .env
 .env.*
+
+# Local resume state for the matched hosted run.
+experiments/matched/hosted/requests.sqlite3*
+experiments/matched/hosted/.runner.lock
+experiments/matched/hosted/*.tmp
+experiments/matched/hosted/logs/*.partial
+experiments/matched/hosted/logs/*.tmp

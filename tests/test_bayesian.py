@@ -60,6 +60,22 @@ def test_match_legal_and_reproducible():
     assert summaries[0] == summaries[1]
 
 
+def test_cached_decision_restores_beliefs_and_preserves_action_values():
+    agent = BayesianAgent()
+    obs = opening()
+    action = agent.select_action(obs)
+    posterior = agent.posterior.copy()
+    values = agent.last_action_values.copy()
+    agent.posterior.clear()
+    agent.last_action_values.clear()
+    assert agent.select_action(replace(obs, hand_index=300)) == action
+    assert agent._solve.cache_info().hits == 1
+    assert agent.posterior == posterior
+    assert agent.last_action_values == values
+    agent.on_match_start(seed=7)
+    assert agent._solve.cache_info().currsize == 0
+
+
 def test_dropdown_switch_and_restart():
     game = HumanGame(seed=123)
     view = game.change_opponent('bayesian')

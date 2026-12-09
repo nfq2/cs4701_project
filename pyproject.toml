@@ -13,11 +13,13 @@ dependencies = ["rlcard==1.2.0", "numpy>=1.24,<3"]
 dev = ["pytest>=8,<9"]
 
 [project.scripts]
+leduc-evaluate = "leduc.evaluate:main"
 leduc-match = "leduc.runner:main"
+leduc-tournament = "leduc.tournament:main"
 leduc-play = "leduc.ui:main"
 
 [tool.setuptools.package-data]
-leduc = ["web/*.html", "web/*.css", "web/*.js"]
+leduc = ["web/*.html", "web/*.css", "web/*.js", "matlab/*.m"]
 "leduc.agents.bayesian" = ["models/*.json"]
 "leduc.agents.reinforcement_learning" = ["models/*.json"]
 "leduc.agents.supervised" = ["models/*.json"]

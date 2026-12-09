@@ -31,7 +31,8 @@ def test_prompt_privacy_schema_and_usage():
     assert visible['private_card'] == 'SJ'
     schema = requests[0]['response_format']['json_schema']['schema']
     assert schema['properties']['action']['enum'] == list(OBS.legal_actions)
-    assert agent.statistics() == dict(api_calls=1, fallbacks=0, prompt_tokens=100, completion_tokens=8)
+    assert agent.statistics() == dict(api_calls=1, fallbacks=0, prompt_tokens=100, completion_tokens=8,
+                                     provider_seconds=agent.decision_metadata()['provider_seconds'], pacing_seconds=0.)
     assert 'api_key' not in json.dumps(agent.configuration())
 
 
@@ -61,6 +62,26 @@ def test_failure_call_cap_and_match_reset():
     with pytest.raises(ValueError, match='terminal'):
         agent.select_action(replace(OBS, legal_actions=()))
     assert agent.calls == 1
+
+
+def test_request_spacing_spans_both_arms_and_match_resets(monkeypatch):
+    import leduc.agents.llm_agent as module
+
+    now = [100.]
+    monkeypatch.setattr(module, 'monotonic', lambda: now[0])
+    monkeypatch.setattr(module, 'sleep', lambda seconds: now.__setitem__(0, now[0] + seconds))
+    monkeypatch.setattr(module, '_request_starts', {})
+
+    def complete(_):
+        now[0] += .5
+        return response()
+
+    for cls, delay in [(module.LLMAgent, 0.), (module.MemoryLLMAgent, 2.5)]:
+        agent = cls(model='test', completion=complete, min_interval=3.)
+        agent.on_match_start(seed=42)
+        agent.select_action(OBS)
+        assert agent.statistics()['pacing_seconds'] == delay
+        assert agent.statistics()['provider_seconds'] == .5
 
 
 def test_transport_payload_and_sanitized_failures(monkeypatch):

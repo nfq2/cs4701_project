@@ -1,5 +1,6 @@
 const $ = id => document.getElementById(id);
 let state = null;
+let study = null;
 let busy = false;
 const suitNames = {S: 'spades', H: 'hearts'};
 const suits = {S: '♠', H: '♥'};
@@ -28,21 +29,77 @@ function actionButton(label, action, style = '', next = false) {
   button.addEventListener('click', () => send(next ? '/api/next' : '/api/action', {action}));
   $('actions').append(button);
 }
+function applyView(view) {
+  const previousPhase = study?.phase;
+  const previousBlock = study?.block_index;
+  study = view.mode === 'study' ? view : null;
+  state = study ? study.game : view;
+  if (study?.phase === 'intake' && previousPhase !== 'intake') {
+    $('study-start-form').reset();
+  }
+  render();
+  if (previousPhase && study && (previousPhase !== study.phase || previousBlock !== study.block_index)) {
+    const heading = {intake: 'study-intake-title', playing: 'study-block', complete: 'study-complete-title'};
+    $(heading[study.phase]).focus();
+  }
+}
+function renderIntake() {
+  $('study-format').textContent = `Play ${study.hands_per_opponent} hands against each of ${study.opponent_count} opponents, for ${study.total_hands} hands in total. Each completed block is saved under your participant code.`;
+  $('new-participant-code').textContent = study.next_participant;
+  $('study-start').disabled = busy;
+  $('study-experience').disabled = busy;
+  $('outside-team').disabled = busy;
+  const select = $('study-resume-code');
+  const previous = select.value;
+  select.replaceChildren();
+  for (const entry of study.resumable) {
+    select.add(new Option(`${entry.code} · ${entry.completed_blocks} of ${study.opponent_count} opponents completed`, entry.code));
+  }
+  if (study.resumable.some(entry => entry.code === previous)) select.value = previous;
+  $('study-resume-form').hidden = study.resumable.length === 0;
+  select.disabled = busy;
+  $('study-resume').disabled = busy;
+}
 function render() {
+  $('loading').hidden = true;
+  $('study-intake').hidden = study?.phase !== 'intake';
+  $('study-progress').hidden = study?.phase !== 'playing';
+  $('study-complete').hidden = study?.phase !== 'complete';
+  $('regular-intro').hidden = Boolean(study);
+  $('opponent-picker').hidden = Boolean(study);
+  $('game-layout').hidden = !state || (study && study.phase !== 'playing');
+  if (study?.phase === 'intake') {
+    renderIntake();
+    return;
+  }
+  if (study?.phase === 'complete') {
+    $('study-complete-detail').textContent = `${study.participant} finished ${study.completed_hands} hands against all ${study.opponent_count} opponents. Your results are saved.`;
+    $('study-next-participant').disabled = busy;
+    return;
+  }
   if (!state) return;
-  const picker = $('opponent-select');
-  if (!busy) picker.value = state.opponent;
-  $('agent-trigger').disabled = busy;
-  if (busy) closeAgentMenu(false);
-  updateAgentMenu();
-  $('restart-button').disabled = busy;
+  if (study) {
+    $('study-participant').textContent = `PARTICIPANT ${study.participant}`;
+    $('study-block').textContent = `Opponent ${study.block_index} of ${study.opponent_count}`;
+    $('study-progress-label').textContent = `${study.completed_hands} of ${study.total_hands} hands completed`;
+    $('study-progress-bar').max = study.total_hands;
+    $('study-progress-bar').value = study.completed_hands;
+    $('study-recovery').hidden = !study.recovered_block;
+    $('study-pause').disabled = busy;
+  } else {
+    if (!busy) $('opponent-select').value = state.opponent;
+    $('agent-trigger').disabled = busy;
+    if (busy) closeAgentMenu(false);
+    updateAgentMenu();
+    $('restart-button').disabled = busy;
+  }
   $('bot-name').textContent = state.opponent_name;
   $('bot-avatar').textContent = state.opponent_name[0];
   $('opponent-description').textContent = state.opponents.find(o => o.id === state.opponent).description;
   card('human-card', state.human_card);
   card('bot-card', state.opponent_card, true);
   card('public-card', state.public_card);
-  $('hand-label').textContent = `HAND ${String(state.hand).padStart(2, '0')}`;
+  $('hand-label').textContent = study ? `HAND ${state.hand} OF ${study.hands_per_opponent}` : `HAND ${String(state.hand).padStart(2, '0')}`;
   $('round-label').textContent = state.over ? 'HAND COMPLETE' : `ROUND ${state.round} OF 2`;
   $('pot').replaceChildren(document.createTextNode(`${state.pot} `));
   const small = document.createElement('small'); small.textContent = 'chips'; $('pot').append(small);
@@ -51,11 +108,16 @@ function render() {
   $('bot-bet').textContent = `In for ${state.opponent_contribution} chips`;
   $('score').textContent = signed(state.total_chips);
   $('completed').textContent = state.completed;
+  $('score-label').textContent = study ? 'AGAINST THIS OPPONENT' : 'YOUR SESSION';
   $('actions').replaceChildren();
   if (state.over) {
     $('status').textContent = state.payoff > 0 ? `You win ${state.payoff} chips.` : state.payoff < 0 ? `You lose ${-state.payoff} chips.` : 'A split pot. Even this hand.';
     $('hint').textContent = state.showdown ? 'Showdown. Both private cards are revealed.' : `${state.history.at(-1).actor === 'You' ? 'You folded' : 'The agent folded'}. Private cards stay private.`;
-    actionButton('Deal next hand  →', null, 'primary', true);
+    let nextLabel = 'Deal next hand  →';
+    if (study && state.completed === study.hands_per_opponent) {
+      nextLabel = study.block_index === study.opponent_count ? 'Finish session' : 'Play next opponent  →';
+    }
+    actionButton(nextLabel, null, 'primary', true);
   } else {
     $('status').textContent = busy ? 'Waiting for the agent…' : 'Your move.';
     $('hint').textContent = state.to_call ? `${state.to_call} chips to call. Raise, match the bet, or fold.` : 'No bet to match. Check to continue or raise the stakes.';
@@ -82,21 +144,38 @@ function render() {
 async function load() {
   const response = await fetch('/api/state');
   if (!response.ok) throw new Error('Could not load the game. Refresh to try again.');
-  state = await response.json(); render();
+  applyView(await response.json());
 }
 async function send(url, body) {
-  if (busy || !state) return;
+  if (busy || (!state && !study)) return;
   busy = true; $('error').hidden = true; render();
   try {
-    const response = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({...body, revision:state.revision})});
+    const revision = study ? study.revision : state.revision;
+    const response = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({...body, revision})});
     const data = await response.json();
     if (!response.ok) { await load(); throw new Error(data.error || 'Could not apply that action.'); }
-    state = data;
+    applyView(data);
   } catch (error) {
     $('error').textContent = error.message || 'Connection lost. Check the server and refresh.';
     $('error').hidden = false;
   } finally { busy = false; render(); }
 }
+$('study-start-form').addEventListener('submit', event => {
+  event.preventDefault();
+  send('/api/study/start', {experience: $('study-experience').value, outside_team: $('outside-team').checked});
+});
+$('study-resume-form').addEventListener('submit', event => {
+  event.preventDefault();
+  send('/api/study/resume', {code: $('study-resume-code').value});
+});
+$('study-next-participant').addEventListener('click', () => send('/api/study/finish', {}));
+$('study-pause').addEventListener('click', () => {
+  if (busy || study?.phase !== 'playing') return;
+  const partial = state.completed < study.hands_per_opponent
+    && (state.completed > 0 || state.history.some(event => event.actor === 'You'));
+  if (partial && !window.confirm(`Pause ${study.participant}? Hands played so far against this opponent will be discarded. Resume using ${study.participant} to play this block again. Previously completed opponents stay saved.`)) return;
+  send('/api/study/pause', {});
+});
 $('restart-button').addEventListener('click', () => send('/api/restart', {}));
 function toggleHelp(selected) {
   const panels = [['rules-button', 'rules'], ['agents-button', 'agent-guide']];
@@ -109,6 +188,7 @@ function toggleHelp(selected) {
 }
 $('rules-button').addEventListener('click', () => toggleHelp('rules'));
 load().catch(error => {
+  $('loading').hidden = true;
   $('status').textContent = 'The table is unavailable.';
   $('hint').textContent = 'Check that the Python server is running, then refresh.';
   $('error').textContent = error.message; $('error').hidden = false;
@@ -141,7 +221,7 @@ function updateAgentMenu() {
   }
 }
 function openAgentMenu(last = false) {
-  if (!state || busy) return;
+  if (!state || study || busy) return;
   $('agent-menu').hidden = false;
   $('agent-trigger').setAttribute('aria-expanded', 'true');
   const options = [...$('agent-menu').children];

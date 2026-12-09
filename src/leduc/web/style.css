@@ -74,3 +74,61 @@ button:disabled,select:disabled{opacity:.5;cursor:wait;transform:none;box-shadow
 .agent-menu button[aria-checked="true"]{color:var(--accent);background:#2a3b2b}
 .agent-menu button[aria-checked="true"]::after{content:'✓';position:absolute;right:12px}
 @media(max-width:480px){.agent-dropdown{flex:1;min-width:160px}}
+
+.study-card {
+  max-width: 620px;
+  margin: 16px auto 42px;
+  padding: clamp(24px, 5vw, 48px);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.study-card h1, .study-progress h1 {font-size: clamp(28px, 4vw, 39px)}
+.study-lead {color: #bcc9bf; line-height: 1.65; margin: 12px 0 26px}
+.study-card form {display: grid; gap: 10px}
+.study-card form p {margin: 0 0 10px; color: var(--muted)}
+#new-participant-code {color: var(--text); margin-left: 6px}
+.study-card label {font-weight: 600}
+.study-card select {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 6px;
+  border: 1px solid #546458;
+  padding: 8px 12px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+.study-card .study-check {display: flex; align-items: center; gap: 10px; margin: 10px 0; font-weight: 400}
+.study-check input {width: 18px; height: 18px; flex-shrink: 0; margin: 0; accent-color: var(--accent)}
+.study-primary {
+  width: fit-content;
+  padding: 12px 22px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--accent);
+  color: #20301f;
+  font-weight: 700;
+}
+.study-primary:hover:not(:disabled) {background: #e4ffa0}
+#study-resume-form {margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line)}
+.study-resume-row {display: flex; flex-wrap: wrap; gap: 10px}
+.study-resume-row select {flex: 1; min-width: min(100%, 220px)}
+.study-progress {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 22px;
+}
+.study-progress .eyebrow {margin-bottom: 7px}
+.study-progress h1 {margin-bottom: 0}
+.study-progress-detail {display: grid; gap: 7px; color: #bcc9bf; font-size: 13px}
+.study-progress progress {width: 100%; height: 8px; accent-color: var(--accent)}
+#study-recovery {width: 100%; margin: 0; color: #e2d0a8; line-height: 1.5}
+#error {margin: 0 0 16px; font-size: 14px}
+@media (max-width: 480px) {
+  .study-progress-detail {width: 100%}
+  .study-card {margin-top: 0}
+}

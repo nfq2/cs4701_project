@@ -1,0 +1,327 @@
+{
+  "schema_version": 1,
+  "plan_sha256": "311e6f3b956e4fbf62de46b4fdbdb27607bc468c676d2fe459502287b1cbc391",
+  "planned_hands_per_pair": 36,
+  "planned_replicates_per_pair": 3,
+  "jobs": [
+    {
+      "a": "llm",
+      "b": "random",
+      "replicate": 1,
+      "seed": 3575006986,
+      "status": "completed",
+      "log_sha256": "e6a1c3fdc012b79089b3e000fd99289ef30b711b3db70ff3c3b37e7dd7a12275"
+    },
+    {
+      "a": "llm",
+      "b": "random",
+      "replicate": 2,
+      "seed": 2422483975,
+      "status": "missing"
+    },
+    {
+      "a": "llm",
+      "b": "random",
+      "replicate": 3,
+      "seed": 1124307306,
+      "status": "missing"
+    },
+    {
+      "a": "llm-memory",
+      "b": "random",
+      "replicate": 1,
+      "seed": 3575006986,
+      "status": "unfinished"
+    },
+    {
+      "a": "llm-memory",
+      "b": "random",
+      "replicate": 2,
+      "seed": 2422483975,
+      "status": "missing"
+    },
+    {
+      "a": "llm-memory",
+      "b": "random",
+      "replicate": 3,
+      "seed": 1124307306,
+      "status": "missing"
+    },
+    {
+      "a": "llm",
+      "b": "bayesian",
+      "replicate": 1,
+      "seed": 3575006986,
+      "status": "completed",
+      "log_sha256": "7b92419053a9799dacdc9d3a3c2abe32561e016352a4c8bdf58fe1bd0c27181e"
+    },
+    {
+      "a": "llm",
+      "b": "bayesian",
+      "replicate": 2,
+      "seed": 2422483975,
+      "status": "missing"
+    },
+    {
+      "a": "llm",
+      "b": "bayesian",
+      "replicate": 3,
+      "seed": 1124307306,
+      "status": "missing"
+    },
+    {
+      "a": "llm-memory",
+      "b": "bayesian",
+      "replicate": 1,
+      "seed": 3575006986,
+      "status": "unfinished"
+    },
+    {
+      "a": "llm-memory",
+      "b": "bayesian",
+      "replicate": 2,
+      "seed": 2422483975,
+      "status": "missing"
+    },
+    {
+      "a": "llm-memory",
+      "b": "bayesian",
+      "replicate": 3,
+      "seed": 1124307306,
+      "status": "missing"
+    },
+    {
+      "a": "llm",
+      "b": "qlearning",
+      "replicate": 1,
+      "seed": 3575006986,
+      "status": "missing"
+    },
+    {
+      "a": "llm",
+      "b": "qlearning",
+      "replicate": 2,
+      "seed": 2422483975,
+      "status": "missing"
+    },
+    {
+      "a": "llm",
+      "b": "qlearning",
+      "replicate": 3,
+      "seed": 1124307306,
+      "status": "missing"
+    },
+    {
+      "a": "llm-memory",
+      "b": "qlearning",
+      "replicate": 1,
+      "seed": 3575006986,
+      "status": "missing"
+    },
+    {
+      "a": "llm-memory",
+      "b": "qlearning",
+      "replicate": 2,
+      "seed": 2422483975,
+      "status": "missing"
+    },
+    {
+      "a": "llm-memory",
+      "b": "qlearning",
+      "replicate": 3,
+      "seed": 1124307306,
+      "status": "missing"
+    },
+    {
+      "a": "llm",
+      "b": "supervised",
+      "replicate": 1,
+      "seed": 3575006986,
+      "status": "missing"
+    },
+    {
+      "a": "llm",
+      "b": "supervised",
+      "replicate": 2,
+      "seed": 2422483975,
+      "status": "missing"
+    },
+    {
+      "a": "llm",
+      "b": "supervised",
+      "replicate": 3,
+      "seed": 1124307306,
+      "status": "missing"
+    },
+    {
+      "a": "llm-memory",
+      "b": "supervised",
+      "replicate": 1,
+      "seed": 3575006986,
+      "status": "missing"
+    },
+    {
+      "a": "llm-memory",
+      "b": "supervised",
+      "replicate": 2,
+      "seed": 2422483975,
+      "status": "missing"
+    },
+    {
+      "a": "llm-memory",
+      "b": "supervised",
+      "replicate": 3,
+      "seed": 1124307306,
+      "status": "missing"
+    },
+    {
+      "a": "llm",
+      "b": "cfr",
+      "replicate": 1,
+      "seed": 3575006986,
+      "status": "missing"
+    },
+    {
+      "a": "llm",
+      "b": "cfr",
+      "replicate": 2,
+      "seed": 2422483975,
+      "status": "missing"
+    },
+    {
+      "a": "llm",
+      "b": "cfr",
+      "replicate": 3,
+      "seed": 1124307306,
+      "status": "missing"
+    },
+    {
+      "a": "llm-memory",
+      "b": "cfr",
+      "replicate": 1,
+      "seed": 3575006986,
+      "status": "missing"
+    },
+    {
+      "a": "llm-memory",
+      "b": "cfr",
+      "replicate": 2,
+      "seed": 2422483975,
+      "status": "missing"
+    },
+    {
+      "a": "llm-memory",
+      "b": "cfr",
+      "replicate": 3,
+      "seed": 1124307306,
+      "status": "missing"
+    },
+    {
+      "a": "llm",
+      "b": "llm-memory",
+      "replicate": 1,
+      "seed": 3575006986,
+      "status": "missing"
+    },
+    {
+      "a": "llm",
+      "b": "llm-memory",
+      "replicate": 2,
+      "seed": 2422483975,
+      "status": "missing"
+    },
+    {
+      "a": "llm",
+      "b": "llm-memory",
+      "replicate": 3,
+      "seed": 1124307306,
+      "status": "missing"
+    }
+  ],
+  "pairwise": [
+    {
+      "agent": "llm",
+      "opponent": "random",
+      "matches": 1,
+      "hands": 12,
+      "chips_per_hand": 4.166666666666667,
+      "ci95_low": null,
+      "ci95_high": null,
+      "decisions": 22,
+      "small_blind_hands": 6,
+      "big_blind_hands": 6,
+      "mean_decision_ms": 5734.6232206857,
+      "model_actions": 22,
+      "fallbacks": 0,
+      "fallback_rate": 0.0,
+      "mean_provider_ms_per_call": 946.0591780741445,
+      "pacing_seconds": 105.34840893745422,
+      "api_calls": 22,
+      "prompt_tokens": 9757,
+      "completion_tokens": 4428
+    },
+    {
+      "agent": "random",
+      "opponent": "llm",
+      "matches": 1,
+      "hands": 12,
+      "chips_per_hand": -4.166666666666667,
+      "ci95_low": null,
+      "ci95_high": null,
+      "decisions": 24,
+      "small_blind_hands": 6,
+      "big_blind_hands": 6,
+      "mean_decision_ms": 0.0947344524320215,
+      "model_actions": null,
+      "fallbacks": null,
+      "fallback_rate": null,
+      "mean_provider_ms_per_call": null,
+      "pacing_seconds": null,
+      "api_calls": null,
+      "prompt_tokens": null,
+      "completion_tokens": null
+    },
+    {
+      "agent": "llm",
+      "opponent": "bayesian",
+      "matches": 1,
+      "hands": 12,
+      "chips_per_hand": 3.9166666666666665,
+      "ci95_low": null,
+      "ci95_high": null,
+      "decisions": 31,
+      "small_blind_hands": 6,
+      "big_blind_hands": 6,
+      "mean_decision_ms": 6595.726100540149,
+      "model_actions": 31,
+      "fallbacks": 0,
+      "fallback_rate": 0.0,
+      "mean_provider_ms_per_call": 1041.6479882478598,
+      "pacing_seconds": 171.1347734928131,
+      "api_calls": 32,
+      "prompt_tokens": 14156,
+      "completion_tokens": 4463
+    },
+    {
+      "agent": "bayesian",
+      "opponent": "llm",
+      "matches": 1,
+      "hands": 12,
+      "chips_per_hand": -3.9166666666666665,
+      "ci95_low": null,
+      "ci95_high": null,
+      "decisions": 29,
+      "small_blind_hands": 6,
+      "big_blind_hands": 6,
+      "mean_decision_ms": 2.186094844264203,
+      "model_actions": null,
+      "fallbacks": null,
+      "fallback_rate": null,
+      "mean_provider_ms_per_call": null,
+      "pacing_seconds": null,
+      "api_calls": null,
+      "prompt_tokens": null,
+      "completion_tokens": null
+    }
+  ]
+}

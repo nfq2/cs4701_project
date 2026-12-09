@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leduc matchup matrix</title>
+  <style>
+    :root { color-scheme: light; font: 16px/1.45 "DM Sans", -apple-system, sans-serif;
+            color: #152d28; background: #f8f8f4; font-variant-numeric: tabular-nums; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 1280px; margin: auto; padding: clamp(18px,4vw,52px); }
+    h1 { font: 500 clamp(30px,4vw,52px)/1.1 Georgia, serif; margin: 0 0 8px; }
+    p { margin: 6px 0 22px; color: #40574f; }
+    nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 26px 0 12px; }
+    nav strong { margin-right: auto; }
+    a { color: #0c594a; text-underline-offset: 3px; }
+    .scroll { overflow-x: auto; border: 1px solid #c6d1ca; border-radius: 8px; }
+    table { width: 100%; min-width: 740px; border-collapse: separate; border-spacing: 0;
+            table-layout: fixed; background: #fff; }
+    th, td { text-align: center; border-right: 1px solid #d4ddd8; border-bottom: 1px solid #d4ddd8; }
+    th { padding: 10px 6px; font-size: .81rem; color: #28483d; background: #eef1eb; }
+    th:first-child { position: sticky; left: 0; width: 108px; text-align: left; padding-left: 12px; }
+    tr:last-child > * { border-bottom: 0; }
+    tr > :last-child { border-right: 0; }
+    td { padding: 0; height: 64px; }
+    td.win { background: #dcefe7; color: #124a3b; }
+    td.loss { background: #f6e5dc; color: #713a20; }
+    td.tie { background: #f3f2ea; }
+    td.diagonal, td.pending { color: #58665f; font-size: .8rem; }
+    td.diagonal { background: #eeefeb; }
+    td button { display: block; background: transparent; color: inherit; border: 0;
+                font: inherit; cursor: pointer; padding: 8px 2px; width: 100%; min-height: 64px; }
+    td button:hover, td button:focus-visible, td button[aria-pressed=true] { outline: 2px solid #204f42; outline-offset: -3px; }
+    td strong, td small { display: block; }
+    td strong { font-size: 1.03rem; }
+    td small { margin-top: 2px; font-size: .72rem; }
+    output { display: block; min-height: 3em; margin-top: 16px; font-size: .91rem; overflow-wrap: anywhere; }
+    .methods { max-width: 76ch; font-size: .85rem; margin: 8px 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Matchup matrix</h1>
+    <p>Mean net chips won per hand by the row player against the column opponent.</p>
+    <nav aria-label="Results"><strong>$count pairings measured</strong>$refresh
+      <a href="$matrix_csv" download="matchup-matrix.csv">Matrix CSV</a>
+      <a href="$evidence_csv" download="matchup-evidence.csv">Evidence CSV</a>
+    </nav>
+    <div class="scroll" role="region" aria-label="Matchup results" tabindex="0">
+      <table aria-label="Net chips per hand"><thead><tr><th scope="col">Row player</th>$header</tr></thead>
+        <tbody>$rows</tbody></table>
+    </div>
+    <output aria-live="polite" id="detail">Select a measured cell for its sample, confidence interval, and source.</output>
+    <p class="methods">$methods</p>
+  </main>
+  <script>
+    document.querySelector('table').addEventListener('click', event => {
+      const button = event.target.closest('button[data-detail]');
+      if (!button) return;
+      document.querySelector('button[aria-pressed=true]')?.removeAttribute('aria-pressed');
+      button.setAttribute('aria-pressed', 'true');
+      document.getElementById('detail').textContent = button.dataset.detail;
+    });
+  </script>
+</body>
+</html>

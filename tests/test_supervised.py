@@ -1,9 +1,22 @@
 import pytest
 import rlcard
+import numpy as np
 
 from leduc.agents import AGENTS, SupervisedAgent
+from leduc.agents.supervised.train import Dataset, imitation_scores
 from leduc.runner import make_observation, run_match
 from leduc.ui import HumanGame
+
+
+def test_teacher_agreement_and_sampled_accuracy_differ_for_stochastic_labels():
+    targets = np.array([[0.5, 0., 0., 0.5], [0., 0., 0.1, 0.9]])
+    sample = Dataset(np.zeros((2, 1)), targets > 0, targets, np.array([0, 1]),
+                     {123}, np.array([3, 3]))
+    predicted = np.array([[0.6, 0., 0., 0.4], [0., 0., 0.2, 0.8]])
+    scores = imitation_scores(sample, predicted)
+    assert scores['top_action_agreement'] == 1
+    assert scores['sampled_action_accuracy'] == 0.5
+    assert sample.select([1]).sampled.tolist() == [3]
 
 
 def test_packaged_checkpoint_replays_legal_actions():

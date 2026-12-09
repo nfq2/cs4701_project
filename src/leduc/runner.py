@@ -18,6 +18,20 @@ from leduc.interface import ActionEvent, Agent, HandResult, Observation
 BIG_BLIND_CHIPS = 2
 
 
+def match_seeds(seed, hands, deal_policy):
+    """Split the match seed into agent seeds and the ordered stream of deal seeds."""
+    rng = random.Random(seed)
+    agent_seeds = [rng.getrandbits(32), rng.getrandbits(32)]
+
+    def deals():
+        for hand_index in range(hands):
+            if deal_policy == "independent" or hand_index % 2 == 0:
+                deal_seed = rng.getrandbits(32)
+            yield deal_seed
+
+    return agent_seeds, deals()
+
+
 def make_observation(state, *, hand_index, seat, small_blind_seat, history):
     raw = state["raw_obs"]
     contributions = tuple(int(value) for value in raw["all_chips"])
@@ -72,8 +86,7 @@ def run_match(
         raise ValueError("deal_policy must be paired or independent")
     if memory_agent and deal_policy == "paired":
         raise ValueError("Memory agents require independent deals to avoid hidden-card leakage")
-    rng = random.Random(seed)
-    agent_seeds = [rng.getrandbits(32) for _ in agents]
+    agent_seeds, deal_seeds = match_seeds(seed, hands, deal_policy)
     for agent, agent_seed in zip(agents, agent_seeds):
         agent.on_match_start(seed=agent_seed)
     env = rlcard.make("leduc-holdem", config={"seed": seed % (2**32)})
@@ -87,9 +100,7 @@ def run_match(
     totals = [0.0, 0.0]
     decisions = [0, 0]
     seconds = [0.0, 0.0]
-    for hand_index in range(hands):
-        if deal_policy == "independent" or hand_index % 2 == 0:
-            deal_seed = rng.getrandbits(32)
+    for hand_index, deal_seed in enumerate(deal_seeds):
         env.seed(deal_seed)
         state, seat = env.reset()
         small_blind_seat = seat
@@ -116,10 +127,11 @@ def run_match(
                                  f"legal actions: {observation.legal_actions}")
             decisions[agent_index] += 1
             seconds[agent_index] += elapsed
-            emit({"type": "action", "agent_index": agent_index,
-                  "observation": asdict(observation), "action": action,
-                  "decision_seconds": elapsed,
-                  "agent_metadata": agents[agent_index].decision_metadata()})
+            if log is not None:
+                emit({"type": "action", "agent_index": agent_index,
+                      "observation": asdict(observation), "action": action,
+                      "decision_seconds": elapsed,
+                      "agent_metadata": agents[agent_index].decision_metadata()})
             history.append(ActionEvent(seat, observation.round_index, action))
             state, seat = env.step(action, raw_action=True)
 
@@ -136,11 +148,12 @@ def run_match(
                 opponent_revealed_card=terminal[1-player_seat]["hand"] if showdown else None,
                 payoff_chips=payoffs[player_seat], history=tuple(history),
             ))
-        emit({"type": "hand_end", "hand_index": hand_index,
-              "payoffs_by_seat_chips": payoffs, "showdown": showdown,
-              "public_card": terminal[0]["public_card"],
-              "revealed_cards_by_seat": [s["hand"] for s in terminal] if showdown else None,
-              "history": [asdict(event) for event in history]})
+        if log is not None:
+            emit({"type": "hand_end", "hand_index": hand_index,
+                  "payoffs_by_seat_chips": payoffs, "showdown": showdown,
+                  "public_card": terminal[0]["public_card"],
+                  "revealed_cards_by_seat": [s["hand"] for s in terminal] if showdown else None,
+                  "history": [asdict(event) for event in history]})
     summary = {"type": "match_summary", "seed": seed, "hands": hands,
                "agents": {name: {
                    **agents[i].statistics(),

@@ -24,15 +24,14 @@ def evaluate(table, opponent, hands, seed):
     return summary['agents']['qlearning']['chips_per_hand']
 
 
-def train(*, hands, chunk, alpha, gamma, epsilon_start, epsilon_end, seed,
-          eval_hands, eval_seed, verbose=True):
+def self_play_chunks(*, hands, chunk, alpha, gamma, epsilon_start, epsilon_end, seed):
+    """Yield the live training table at each exploration step."""
     if hands <= 0 or chunk <= 0 or chunk % 2 or hands % chunk:
         raise ValueError('hands must be a positive multiple of an even chunk size')
     table = QTable()
     learners = tuple(QLearningAgent(table=table, training=True, alpha=alpha, gamma=gamma)
                      for _ in range(2))
     rng = random.Random(seed)
-    curve = []
     chunks = hands // chunk
     for i in range(chunks):
         epsilon = epsilon_start + (epsilon_end - epsilon_start) * i / max(chunks - 1, 1)
@@ -40,12 +39,22 @@ def train(*, hands, chunk, alpha, gamma, epsilon_start, epsilon_end, seed,
             learner.epsilon = epsilon
         run_match(learners, hands=chunk, seed=rng.getrandbits(31),
                   names=('self_a', 'self_b'), deal_policy='independent')
-        if (i + 1) % max(chunks // 20, 1) == 0 or i + 1 == chunks:
+        yield i + 1, epsilon, table
+
+
+def train(*, hands, chunk, alpha, gamma, epsilon_start, epsilon_end, seed,
+          eval_hands, eval_seed, verbose=True):
+    curve = []
+    steps = self_play_chunks(hands=hands, chunk=chunk, alpha=alpha, gamma=gamma,
+                             epsilon_start=epsilon_start, epsilon_end=epsilon_end, seed=seed)
+    for step, epsilon, table in steps:
+        chunks = hands // chunk
+        if step % max(chunks // 20, 1) == 0 or step == chunks:
             score = evaluate(table, RandomAgent(), eval_hands, eval_seed)
-            curve.append({'hands': (i + 1) * chunk, 'epsilon': round(epsilon, 4),
+            curve.append({'hands': step * chunk, 'epsilon': round(epsilon, 4),
                           'states': len(table), 'vs_random_chips_per_hand': score})
             if verbose:
-                print(f"{(i + 1) * chunk:>8} hands  eps={epsilon:.3f}  states={len(table):>4}  "
+                print(f"{step * chunk:>8} hands  eps={epsilon:.3f}  states={len(table):>4}  "
                       f"vs random: {score:+.3f} chips/hand", flush=True)
     return table, curve
 

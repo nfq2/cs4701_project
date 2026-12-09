@@ -3,9 +3,11 @@
 import argparse
 from collections import defaultdict
 from dataclasses import dataclass
+from importlib.metadata import version
 import json
 from pathlib import Path
 import random
+from time import perf_counter
 
 import numpy as np
 
@@ -24,13 +26,15 @@ class Dataset:
     targets: np.ndarray
     hands: np.ndarray
     seeds: set[int]
+    sampled: np.ndarray
 
     def select(self, rows):
-        return Dataset(self.features[rows], self.legal[rows], self.targets[rows], self.hands[rows], self.seeds)
+        return Dataset(self.features[rows], self.legal[rows], self.targets[rows], self.hands[rows],
+                       self.seeds, self.sampled[rows])
 
 
 def load_dataset(path, split):
-    features, legal, targets, hands = [], [], [], []
+    features, legal, targets, hands, sampled = [], [], [], [], []
     hand_ids = {}
     seeds = set()
     with path.open(encoding='utf-8') as source:
@@ -48,6 +52,10 @@ def load_dataset(path, split):
                 'history': tuple(ActionEvent(**event) for event in raw['history']),
             })
             mask = legal_mask(observation)
+            action = row.get('sampled_action')
+            if action is not None and action not in observation.legal_actions:
+                raise ValueError(f'Illegal sampled action in {path} for hand {hand}')
+            sampled.append(ACTIONS.index(action) if action is not None else -1)
             target = np.array([row['action_probabilities'][action] for action in ACTIONS])
             if not mask.any() or not np.isfinite(target).all() or (target < 0).any() or (
                 target[~mask] != 0
@@ -58,7 +66,8 @@ def load_dataset(path, split):
             targets.append(target)
     if not hands:
         raise ValueError(f'No labeled decisions in {path}')
-    return Dataset(np.array(features), np.array(legal), np.array(targets), np.array(hands), seeds)
+    return Dataset(np.array(features), np.array(legal), np.array(targets), np.array(hands), seeds,
+                   np.array(sampled))
 
 
 def cross_entropy(targets, predicted):
@@ -129,7 +138,10 @@ def imitation_scores(test, predicted):
     top_action = predicted.argmax(axis=1)
     teacher_top = test.targets.max(axis=1)
     agreement = np.isclose(test.targets[np.arange(len(top_action)), top_action], teacher_top)
-    return {'cross_entropy': cross_entropy(test.targets, predicted), 'top_action_agreement': float(agreement.mean())}
+    observed = test.sampled >= 0
+    sampled_accuracy = float(np.mean(top_action[observed] == test.sampled[observed])) if observed.any() else None
+    return {'cross_entropy': cross_entropy(test.targets, predicted), 'top_action_agreement': float(agreement.mean()),
+            'sampled_action_accuracy': sampled_accuracy}
 
 
 def match_scores(agent, hands, seed):
@@ -150,7 +162,9 @@ def experiment(train, validation, test, *, seeds, epochs, match_hands, match_see
         for fraction in (0.01, 0.05, 0.10, 0.25, 0.50, 1.0):
             count = max(1, round(len(order) * fraction))
             subset = train.select(np.isin(train.hands, order[:count]))
+            start = perf_counter()
             weights, metadata = fit(subset, validation, seed=seed, epochs=epochs)
+            fit_seconds = perf_counter() - start
             # Load through the same interface used in the game for evaluation.
             checkpoint = folder / 'experiment-checkpoint.json'
             save_model(checkpoint, weights, metadata)
@@ -160,6 +174,8 @@ def experiment(train, validation, test, *, seeds, epochs, match_hands, match_see
             lookup = np.array([baseline.predict(x, legal) for x, legal in zip(test.features, test.legal)])
             unseen = np.mean([situation_key(x, legal) not in baseline.table for x, legal in zip(test.features, test.legal)])
             row = {'seed': seed, 'fraction': fraction, 'training_hands': count,
+                   'training_decisions': len(subset.hands), 'fit_seconds': fit_seconds,
+                   'match_seed': match_seed + seed,
                    'unseen_test_decisions': float(unseen), 'fit': metadata,
                    'mlp': imitation_scores(test, predicted), 'lookup': imitation_scores(test, lookup)}
             for name, agent in (('mlp', model), ('lookup', baseline)):
@@ -180,14 +196,27 @@ def main():
     parser.add_argument('--match-hands', type=int, default=1000)
     parser.add_argument('--match-seed', type=int, default=85000)
     parser.add_argument('--experiment-seeds', type=int, nargs='+')
+    parser.add_argument('--validation-learning-rates', type=float, nargs='+',
+                        help='Score additional learning rates on validation hands only')
     args = parser.parse_args()
     if args.epochs <= 0 or args.match_hands <= 0 or args.match_hands % 2:
         parser.error('Use positive epochs and a positive even number of match hands')
+    if any(not np.isfinite(rate) or rate <= 0 for rate in args.validation_learning_rates or ()):
+        parser.error('Learning rates must be positive finite numbers')
     train, validation, test = (load_dataset(getattr(args, split), split)
                                for split in ('train', 'validation', 'test'))
     if train.seeds & validation.seeds or train.seeds & test.seeds or validation.seeds & test.seeds:
         parser.error('Dataset splits must use distinct seeds')
+    start = perf_counter()
     weights, metadata = fit(train, validation, seed=args.seed, epochs=args.epochs)
+    fit_seconds = perf_counter() - start
+    comparison = []
+    for rate in dict.fromkeys(args.validation_learning_rates or ()):
+        trial = metadata
+        if rate != 0.15:
+            _, trial = fit(train, validation, seed=args.seed, epochs=args.epochs, learning_rate=rate)
+        comparison.append({'learning_rate': rate, 'epoch': trial['epoch'],
+                           'validation_cross_entropy': trial['validation_cross_entropy']})
     metadata.update({'seed': args.seed, 'training_hands': len(np.unique(train.hands)),
                      'training_decisions': len(train.hands), 'dataset_seeds': {
                          'train': sorted(train.seeds), 'validation': sorted(validation.seeds), 'test': sorted(test.seeds),
@@ -198,8 +227,14 @@ def main():
     lookup = np.array([baseline.predict(x, mask) for x, mask in zip(test.features, test.legal)])
     unseen = np.mean([situation_key(x, mask) not in baseline.table for x, mask in zip(test.features, test.legal)])
     report = {'model': metadata, 'match_hands': args.match_hands, 'match_seed': args.match_seed,
+              'model_learning_rate': 0.15, 'max_epochs': args.epochs, 'fit_seconds': fit_seconds,
+              'rlcard_version': version('rlcard'), 'numpy_version': np.__version__,
+              'split_sizes': {name: {'hands': len(np.unique(data.hands)), 'decisions': len(data.hands)}
+                              for name, data in (('train', train), ('validation', validation), ('test', test))},
               'unseen_test_decisions': float(unseen),
               'mlp': imitation_scores(test, predicted), 'lookup': imitation_scores(test, lookup)}
+    if comparison:
+        report['validation_learning_rate_comparison'] = comparison
     for name, agent in (('mlp', SupervisedAgent(args.output)), ('lookup', baseline)):
         report[name]['chips_per_hand'] = match_scores(agent, args.match_hands, args.match_seed)
     args.report.parent.mkdir(parents=True, exist_ok=True)
