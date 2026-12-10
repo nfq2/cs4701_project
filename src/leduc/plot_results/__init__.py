@@ -12,6 +12,8 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
+from .responses import SITUATIONS, response_counts
+
 from leduc.matrix import build_matrix, load_plans
 from leduc.partial_results import FILENAME, read_partial
 from leduc.tournament import HOSTED, OFFLINE, summarize
@@ -26,6 +28,9 @@ HOST_FIELDS = ("agent", "opponent", "status", "replicates", "planned_replicates"
                "mean_provider_ms_per_call", "pacing_seconds")
 COLUMNS = {
     "matchup": MATCH_FIELDS,
+    "agent-response-counts": ("situation", "agent", "decisions", "fold", "check", "call", "raise"),
+    "extended-standings": ("agent", "chips_per_hand", "ci95_low", "ci95_high"),
+    "extended-pairwise": ("agent", "opponent", "hands", "chips_per_hand", "ci95_low", "ci95_high"),
     "hosted": HOST_FIELDS,
     "qlearning": ("split", "alpha", "gamma", "training_seed", "match_seed", "training_hands",
                   "opponent", "chips_per_hand", "match_hands"),
@@ -35,11 +40,21 @@ COLUMNS = {
     "bayesian": ("forecast", "model", "bin", "count", "mean_confidence", "accuracy",
                  "decisions", "mean_log_loss", "mean_brier"),
 }
-TEXT_FIELDS = {"agent", "opponent", "status", "replicate_unit", "split", "method", "forecast", "model"}
+TEXT_FIELDS = {"situation", "agent", "opponent", "status", "replicate_unit", "split", "method", "forecast", "model"}
 RENDERER = "render_leduc_figures.m"
 FIGURES = {"all-matchups": "matchup", "human-vs-agents": "matchup",
            "qlearning-checkpoints": "qlearning", "supervised-data-size": "supervised",
            "bayesian-calibration": "bayesian", "hosted-decisions": "hosted"}
+
+
+FIGURES.update({f"agent-response-{key}": "agent-response-counts" for key in SITUATIONS})
+FIGURES.update({"extended-standings": "extended-standings", "extended-matchups": "extended-pairwise"})
+
+
+def extended_rows(path, fields):
+    with path.open(encoding="utf-8", newline="") as stream:
+        for row in csv.DictReader(stream):
+            yield {k: row[k] if k in TEXT_FIELDS else float(row[k]) for k in fields}
 
 
 def read_json(path):
@@ -162,7 +177,12 @@ def prepare(args):
         matrix = build_matrix(root, human_logs=logs, include_saved_humans=not args.local_only)
         source = (f"eligible logs in {directory}" if args.local_only else
                   f"eligible logs in {directory} and any saved matched aggregate (unique participant blocks)")
-    tables = {"matchup": matrix}
+    tables = {"matchup": matrix, "agent-response-counts": response_counts(root)}
+    for name in ("standings", "pairwise"):
+        path = args.secondary_dir / "extended" / "local" / f"{name}.csv"
+        if path.is_file():
+            table = f"extended-{name}"
+            tables[table] = extended_rows(path, COLUMNS[table])
     offline = [r for r in matrix if r["agent"] in OFFLINE and r["opponent"] in OFFLINE and r["status"] == "measured"]
     if offline:
         summaries = full_summary(root / "tournament", plans["tournament"])
@@ -189,7 +209,7 @@ def prepare(args):
         staging = Path(temp)
         for name, rows in tables.items():
             write_table(staging / f"{name}.csv", COLUMNS[name], rows)
-        (staging / RENDERER).write_bytes(files("leduc").joinpath("matlab", RENDERER).read_bytes())
+        (staging / RENDERER).write_bytes(files(__package__).joinpath(RENDERER).read_bytes())
         for path in staging.iterdir():
             current = output / path.name
             if not current.is_file() or current.read_bytes() != path.read_bytes():

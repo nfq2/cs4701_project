@@ -12,9 +12,10 @@ matched = readData(fullfile(inputDir, 'matchup.csv'));
 names = {};
 names{end+1} = saveChart(matrixChart(matched), outputDir, 'all-matchups');
 names{end+1} = saveChart(humanChart(matched), outputDir, 'human-vs-agents');
-sources = {'qlearning', 'supervised', 'bayesian', 'hosted'};
-stems = {'qlearning-checkpoints', 'supervised-data-size', 'bayesian-calibration', 'hosted-decisions'};
-draw = {@qChart, @supervisedChart, @bayesChart, @hostedChart};
+sources = {'qlearning', 'supervised', 'bayesian', 'hosted','agent-response-counts','agent-response-counts','agent-response-counts','extended-standings','extended-pairwise'};
+stems = {'qlearning-checkpoints', 'supervised-data-size', 'bayesian-calibration', 'hosted-decisions','agent-response-bet','agent-response-raise','agent-response-call','extended-standings','extended-matchups'};
+draw = {@qChart, @supervisedChart, @bayesChart, @hostedChart,@(d) responseChart(d,'bet'),...
+    @(d) responseChart(d,'raise'),@(d) responseChart(d,'call'),@extendedStandings,@extendedMatrix};
 for i = 1:numel(sources)
     path = fullfile(inputDir, [sources{i} '.csv']);
     if exist(path, 'file')
@@ -38,7 +39,7 @@ function data = readData(path)
 if fid < 0, error('Cannot open chart data %s: %s', path, message); end
 cleanup = onCleanup(@() fclose(fid)); %#ok<NASGU>
 fields = strsplit(strtrim(fgetl(fid)), ',');
-textFields = {'agent','opponent','status','replicate_unit','split','method','forecast','model'};
+textFields = {'situation','agent','opponent','status','replicate_unit','split','method','forecast','model'};
 types = repmat({'%f'}, size(fields));
 types(ismember(fields, textFields)) = {'%q'};
 values = textscan(fid, [types{:}], 'Delimiter', ',', 'ReturnOnError', false);
@@ -93,7 +94,7 @@ if isempty(i), n = key; else, n = labels{i}; end
 end
 
 function c = palette(i)
-colors = [.02 .39 .40; .75 .33 .12; .20 .36 .61; .48 .27 .53; .35 .42 .23];
+colors = [32 116 94; 166 70 73; 50 108 148; 101 85 138; 120 96 43; 65 83 91; 143 71 124] / 255;
 c = colors(mod(i-1,size(colors,1))+1,:);
 end
 
@@ -110,9 +111,11 @@ else
 end
 end
 
-function fig = matrixChart(d)
+function fig = matrixChart(d,keys,heading)
+if nargin == 1
 keys = {'random','bayesian','qlearning','supervised','llm','llm-memory','cfr','human'};
 heading = 'Matched head-to-head payoffs';
+end
 detail = 'Net chips per hand for the row player against the column opponent. Positive values favor the row player.';
 [fig,page] = pageFrame(heading,detail,[1270 800]);
 n = numel(keys);
@@ -137,7 +140,7 @@ for row = 1:n
         else
             value = d.chips_per_hand(k);
             base = [.98 .97 .94];
-            if value < 0, edge = [.66 .29 .15]; else, edge = [.00 .38 .38]; end
+            if value < 0, edge = palette(2); else, edge = palette(1); end
             w = abs(value)/bound; fill = (1-w)*base + w*edge;
             if sum(fill.*[.2126 .7152 .0722]) < .48, ink = [1 1 1]; end
             if value == 0, score = '0.000'; else, score = sprintf('%+.3f',value); end
@@ -158,6 +161,11 @@ for row = 1:n
 end
 footer = 'Hands show completed / planned exposure. Brackets give 95% intervals across matches or participants when available.';
 label(page,.045,.046,footer,10,'normal',[.24 .31 .34],'left');
+end
+
+function c = agentColor(key)
+keys = {'bayesian','llm','cfr','supervised','qlearning','random','llm-memory'};
+c = palette(find(strcmp(keys,key),1));
 end
 
 function fig = humanChart(d)
@@ -183,10 +191,10 @@ for i = 1:numel(keys)
         lo = d.ci95_low(k); hi = d.ci95_high(k);
         if all(isfinite([lo hi]))
             limits = [limits(:); lo; hi]; %#ok<AGROW>
-            line(ax,[lo hi],[i i],'Color',palette(1),'LineWidth',2);
-            for x = [lo hi], line(ax,[x x],i+[-.08 .08],'Color',palette(1)); end
+            line(ax,[lo hi],[i i],'Color',agentColor(keys{i}),'LineWidth',2);
+            for x = [lo hi], line(ax,[x x],i+[-.08 .08],'Color',agentColor(keys{i})); end
         end
-        plot(ax,estimate,i,'o','Color',palette(1),'MarkerFaceColor',palette(1),'MarkerSize',7);
+        plot(ax,estimate,i,'o','Color',agentColor(keys{i}),'MarkerFaceColor',agentColor(keys{i}),'MarkerSize',7);
     else
         status = 'Pending'; if strcmp(d.status{k},'configuration_mismatch'), status = 'Config differs'; end
         label(ax,.035,i,status,9,'normal',[.32 .36 .37],'left');
@@ -321,7 +329,9 @@ for j = 1:2
             mask = strcmp(d.opponent,names{i}) & strcmp(d.method,'mlp');
             vals = d.chips_per_hand(mask);
         end
-        handles{i} = curve(ax,sizes,d.training_hands(mask),vals,palette(i),i,true);
+        color = palette(i);
+        if j == 2, color = agentColor(names{i}); end
+        handles{i} = curve(ax,sizes,d.training_hands(mask),vals,color,i,true);
     end
     xlabel(ax,'Training hands (log scale)');
     left = .09 + .48*(j-1);
@@ -392,4 +402,72 @@ label(page,.14,.115,'Model-selected actions',11,'bold',palette(1),'left');
 label(page,.40,.115,'Fallback actions',11,'bold',palette(2),'left');
 label(page,.045,.042,'Request retries can increase provider calls above the number of decisions. Pending pairs have no scored completed match.',...
     10,'normal',[.24 .31 .34],'left');
+end
+
+function fig = responseChart(d, situation)
+keys = {'random','bayesian','qlearning','supervised','cfr','llm','llm-memory'};
+actions = {'fold','call','raise'}; colors = [2 3 1];
+switch situation
+    case 'bet'
+        heading = 'Facing an outstanding bet';
+        detail = 'Includes opening blinds and responses to raises when fold, call and raise were all legal.';
+    case 'raise'
+        heading = 'After an opponent raises';
+        detail = 'Direct replies in the same betting round, with another raise still legal.';
+    case 'call'
+        heading = 'After an opponent calls';
+        detail = 'Direct replies in the same betting round, when checking was free and raising was legal.';
+        actions{2} = 'check'; colors(2) = 4;
+end
+[fig,page] = pageFrame(heading,detail,[1080 610]);
+ax = chartAxes(fig,[.16 .18 .74 .54]);
+set(ax,'XLim',[0 109],'YLim',[.5 7.5],'YDir','reverse','YTick',1:7,...
+    'YTickLabel',cellfun(@player,keys,'UniformOutput',false),'XTick',0:20:100);
+xlabel(ax,'Share of eligible decisions (%)');
+for i = 1:numel(keys)
+    k = find(strcmp(d.agent,keys{i}) & strcmp(d.situation,situation),1);
+    n = d.decisions(k); start = 0;
+    for j = 1:numel(actions)
+        if n == 0, break; end
+        values = d.(actions{j}); width = 100*values(k)/n;
+        if width > 0
+            rectangle('Parent',ax,'Position',[start i-.31 width .62],...
+                'FaceColor',palette(colors(j)),'EdgeColor','none');
+            if width >= 8
+                label(ax,start+width/2,i,sprintf('%.0f%%',width),10,'bold',[1 1 1],'center');
+            end
+        end
+        start = start + width;
+    end
+    label(ax,101,i,sprintf('n = %d',n),9,'normal',[.2 .25 .27],'left');
+end
+for j = 1:numel(actions)
+    label(page,.16+.16*(j-1),.79,upper(actions{j}),10,'bold',palette(colors(j)),'left');
+end
+label(page,.045,.05,'Completed automated matches only. LLM fallback actions excluded. Sample sizes count decisions.',10,'normal',[.24 .31 .34],'left');
+end
+
+function fig = extendedStandings(d)
+[fig,~] = pageFrame('Extended local standings','Mean net chips per hand across opponents. Whiskers show 95% intervals.',[1050 600]);
+ax = chartAxes(fig,[.17 .20 .72 .54]);
+[~,order] = sort(d.chips_per_hand,'descend');
+set(ax,'YDir','reverse','YTick',1:numel(order),'YLim',[.5 numel(order)+.5],...
+    'YTickLabel',cellfun(@player,d.agent(order),'UniformOutput',false),'XGrid','on');
+for i = 1:numel(order)
+    k = order(i); color = agentColor(d.agent{k});
+    line(ax,[d.ci95_low(k) d.ci95_high(k)],[i i],'Color',color,'LineWidth',2);
+    plot(ax,d.chips_per_hand(k),i,'o','Color',color,'MarkerFaceColor',color);
+end
+xlabel(ax,'Net chips per hand');
+end
+
+function fig = extendedMatrix(d)
+keys = unique(d.agent,'stable');
+d.status = repmat({'measured'},size(d.agent));
+d.planned_hands = d.hands;
+for i = 1:numel(keys)
+    d.agent{end+1} = keys{i}; d.opponent{end+1} = keys{i};
+    d.status{end+1} = 'diagonal'; d.chips_per_hand(end+1) = NaN;
+end
+fig = matrixChart(d,keys,'Extended local head-to-head payoffs');
 end

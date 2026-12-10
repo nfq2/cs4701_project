@@ -12,12 +12,12 @@
       "poker_experience": "occasionally",
       "sessions": 1,
       "hands": 12,
-      "human_chips": -5.0,
+      "human_chips": -6.0,
       "hands_in_seat_zero": 6,
       "hands_as_small_blind": 6,
-      "agent_decisions": 26,
+      "agent_decisions": 30,
       "agent_fallbacks": 0,
-      "human_chips_per_hand": -0.4166666666666667
+      "human_chips_per_hand": -0.5
     },
     {
       "opponent": "bayesian",
@@ -54,12 +54,12 @@
       "poker_experience": "occasionally",
       "sessions": 1,
       "hands": 12,
-      "human_chips": 28.0,
+      "human_chips": 23.0,
       "hands_in_seat_zero": 6,
       "hands_as_small_blind": 6,
-      "agent_decisions": 20,
+      "agent_decisions": 28,
       "agent_fallbacks": 0,
-      "human_chips_per_hand": 2.3333333333333335
+      "human_chips_per_hand": 1.9166666666666667
     },
     {
       "opponent": "cfr",
@@ -96,12 +96,12 @@
       "poker_experience": "occasionally",
       "sessions": 1,
       "hands": 12,
-      "human_chips": 10.0,
+      "human_chips": 31.0,
       "hands_in_seat_zero": 6,
       "hands_as_small_blind": 6,
-      "agent_decisions": 17,
-      "agent_fallbacks": 0,
-      "human_chips_per_hand": 0.8333333333333334
+      "agent_decisions": 23,
+      "agent_fallbacks": 22,
+      "human_chips_per_hand": 2.5833333333333335
     },
     {
       "opponent": "llm",
@@ -138,12 +138,12 @@
       "poker_experience": "occasionally",
       "sessions": 1,
       "hands": 12,
-      "human_chips": 26.0,
+      "human_chips": 16.0,
       "hands_in_seat_zero": 6,
       "hands_as_small_blind": 6,
-      "agent_decisions": 21,
-      "agent_fallbacks": 12,
-      "human_chips_per_hand": 2.1666666666666665
+      "agent_decisions": 22,
+      "agent_fallbacks": 16,
+      "human_chips_per_hand": 1.3333333333333333
     },
     {
       "opponent": "llm-memory",
@@ -180,12 +180,12 @@
       "poker_experience": "occasionally",
       "sessions": 1,
       "hands": 12,
-      "human_chips": -3.0,
+      "human_chips": 35.0,
       "hands_in_seat_zero": 6,
       "hands_as_small_blind": 6,
-      "agent_decisions": 16,
+      "agent_decisions": 22,
       "agent_fallbacks": 0,
-      "human_chips_per_hand": -0.25
+      "human_chips_per_hand": 2.9166666666666665
     },
     {
       "opponent": "qlearning",
@@ -222,12 +222,12 @@
       "poker_experience": "occasionally",
       "sessions": 1,
       "hands": 12,
-      "human_chips": 5.0,
+      "human_chips": 35.0,
       "hands_in_seat_zero": 6,
       "hands_as_small_blind": 6,
-      "agent_decisions": 22,
+      "agent_decisions": 20,
       "agent_fallbacks": 0,
-      "human_chips_per_hand": 0.4166666666666667
+      "human_chips_per_hand": 2.9166666666666665
     },
     {
       "opponent": "random",
@@ -264,12 +264,12 @@
       "poker_experience": "occasionally",
       "sessions": 1,
       "hands": 12,
-      "human_chips": 15.0,
+      "human_chips": -2.0,
       "hands_in_seat_zero": 6,
       "hands_as_small_blind": 6,
-      "agent_decisions": 25,
+      "agent_decisions": 24,
       "agent_fallbacks": 0,
-      "human_chips_per_hand": 1.25
+      "human_chips_per_hand": -0.16666666666666666
     },
     {
       "opponent": "supervised",
@@ -382,17 +382,17 @@
       },
       "participants": 3,
       "hands": 36,
-      "human_chips": -17.0,
+      "human_chips": -18.0,
       "hands_in_seat_zero": 18,
       "hands_as_small_blind": 18,
-      "agent_decisions": 88,
+      "agent_decisions": 92,
       "agent_fallbacks": 0,
-      "participant_mean_human_chips_per_hand": -0.47222222222222227,
+      "participant_mean_human_chips_per_hand": -0.5,
       "participant_mean_human_chips_per_hand_ci95": [
-        -2.9592607544797427,
-        2.014816310035298
+        -2.984165003242203,
+        1.984165003242203
       ],
-      "pooled_human_chips_per_hand": -0.4722222222222222
+      "pooled_human_chips_per_hand": -0.5
     },
     {
       "opponent": "cfr",
@@ -402,17 +402,17 @@
       },
       "participants": 3,
       "hands": 36,
-      "human_chips": 52.0,
+      "human_chips": 47.0,
       "hands_in_seat_zero": 18,
       "hands_as_small_blind": 18,
-      "agent_decisions": 74,
+      "agent_decisions": 82,
       "agent_fallbacks": 0,
-      "participant_mean_human_chips_per_hand": 1.4444444444444446,
+      "participant_mean_human_chips_per_hand": 1.3055555555555556,
       "participant_mean_human_chips_per_hand_ci95": [
-        -0.566183820772014,
-        3.4550727096609033
+        -0.1484612410618973,
+        2.7595723521730084
       ],
-      "pooled_human_chips_per_hand": 1.4444444444444444
+      "pooled_human_chips_per_hand": 1.3055555555555556
     },
     {
       "opponent": "llm",
@@ -434,17 +434,17 @@
       },
       "participants": 3,
       "hands": 36,
-      "human_chips": 41.0,
+      "human_chips": 62.0,
       "hands_in_seat_zero": 18,
       "hands_as_small_blind": 18,
-      "agent_decisions": 64,
-      "agent_fallbacks": 24,
-      "participant_mean_human_chips_per_hand": 1.138888888888889,
+      "agent_decisions": 70,
+      "agent_fallbacks": 46,
+      "participant_mean_human_chips_per_hand": 1.7222222222222223,
       "participant_mean_human_chips_per_hand_ci95": [
-        -2.7468718813498345,
-        5.024649659127612
+        -2.5320656452816976,
+        5.976510089726142
       ],
-      "pooled_human_chips_per_hand": 1.1388888888888888
+      "pooled_human_chips_per_hand": 1.7222222222222223
     },
     {
       "opponent": "llm-memory",
@@ -466,17 +466,17 @@
       },
       "participants": 3,
       "hands": 36,
-      "human_chips": 60.0,
+      "human_chips": 50.0,
       "hands_in_seat_zero": 18,
       "hands_as_small_blind": 18,
-      "agent_decisions": 57,
-      "agent_fallbacks": 35,
-      "participant_mean_human_chips_per_hand": 1.6666666666666667,
+      "agent_decisions": 58,
+      "agent_fallbacks": 39,
+      "participant_mean_human_chips_per_hand": 1.388888888888889,
       "participant_mean_human_chips_per_hand_ci95": [
-        0.590991666666667,
-        2.7423416666666665
+        1.2693694444444443,
+        1.5084083333333338
       ],
-      "pooled_human_chips_per_hand": 1.6666666666666667
+      "pooled_human_chips_per_hand": 1.3888888888888888
     },
     {
       "opponent": "qlearning",
@@ -631,17 +631,17 @@
       },
       "participants": 3,
       "hands": 36,
-      "human_chips": 13.0,
+      "human_chips": 51.0,
       "hands_in_seat_zero": 18,
       "hands_as_small_blind": 18,
-      "agent_decisions": 58,
+      "agent_decisions": 64,
       "agent_fallbacks": 0,
-      "participant_mean_human_chips_per_hand": 0.3611111111111111,
+      "participant_mean_human_chips_per_hand": 1.4166666666666667,
       "participant_mean_human_chips_per_hand_ci95": [
-        -1.595506520640866,
-        2.317728742863088
+        -2.1207858486146858,
+        4.95411918194802
       ],
-      "pooled_human_chips_per_hand": 0.3611111111111111
+      "pooled_human_chips_per_hand": 1.4166666666666667
     },
     {
       "opponent": "random",
@@ -651,17 +651,17 @@
       },
       "participants": 3,
       "hands": 36,
-      "human_chips": 62.0,
+      "human_chips": 92.0,
       "hands_in_seat_zero": 18,
       "hands_as_small_blind": 18,
-      "agent_decisions": 68,
+      "agent_decisions": 66,
       "agent_fallbacks": 0,
-      "participant_mean_human_chips_per_hand": 1.7222222222222223,
+      "participant_mean_human_chips_per_hand": 2.5555555555555554,
       "participant_mean_human_chips_per_hand_ci95": [
-        -1.8293358275740257,
-        5.27378027201847
+        0.2472516750157503,
+        4.86385943609536
       ],
-      "pooled_human_chips_per_hand": 1.7222222222222223
+      "pooled_human_chips_per_hand": 2.5555555555555554
     },
     {
       "opponent": "supervised",
@@ -689,17 +689,17 @@
       },
       "participants": 3,
       "hands": 36,
-      "human_chips": 45.0,
+      "human_chips": 28.0,
       "hands_in_seat_zero": 18,
       "hands_as_small_blind": 18,
-      "agent_decisions": 67,
+      "agent_decisions": 66,
       "agent_fallbacks": 0,
-      "participant_mean_human_chips_per_hand": 1.25,
+      "participant_mean_human_chips_per_hand": 0.7777777777777777,
       "participant_mean_human_chips_per_hand_ci95": [
-        -2.2692337545931203,
-        4.76923375459312
+        -3.2858833333333335,
+        4.841438888888889
       ],
-      "pooled_human_chips_per_hand": 1.25
+      "pooled_human_chips_per_hand": 0.7777777777777778
     }
   ]
 }

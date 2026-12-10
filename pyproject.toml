@@ -19,7 +19,8 @@ leduc-tournament = "leduc.tournament:main"
 leduc-play = "leduc.ui:main"
 
 [tool.setuptools.package-data]
-leduc = ["web/*.html", "web/*.css", "web/*.js", "matlab/*.m"]
+leduc = ["web/*.html", "web/*.css", "web/*.js"]
+"leduc.plot_results" = ["*.m"]
 "leduc.agents.bayesian" = ["models/*.json"]
 "leduc.agents.reinforcement_learning" = ["models/*.json"]
 "leduc.agents.supervised" = ["models/*.json"]

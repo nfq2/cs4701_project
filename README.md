@@ -64,6 +64,8 @@ After saving new study blocks or finishing more machine matches, run the followi
 python -m leduc.plot_results
 ```
 
+All chart-generation scripts live in `src/leduc/plot_results/`. The command also generates three agent-response charts and their decision counts from completed automated logs. These exclude LLM fallback actions. Extended local standings and matchup charts are regenerated when their tables are available. All figures share the same output directory.
+
 With MATLAB installed, the command writes editable `.fig` files and PNGs to `results/matlab-figures/`. With GNU Octave it runs the same renderer and writes PNG previews. For an environment with Conda, you can install the optional Octave backend with `conda create -p .venv/octave -c conda-forge octave`. To prepare the tables and script for a different computer, copy the output directory after running the command below.
 
 ```sh
@@ -187,7 +189,7 @@ src/leduc/web/                   Browser interface (HTML, CSS, JavaScript)
 tests/test_runner.py             Integration and information-boundary checks
 tests/test_ui.py                 Human gameplay, scoring, and card privacy
 tests/test_qlearning.py          Q-learning updates, persistence, and match legality
-src/leduc/plot_results.py        Saved results to MATLAB charts
+src/leduc/plot_results/          Saved results to MATLAB charts
 ```
 
 ## Fixed Bayesian agent
