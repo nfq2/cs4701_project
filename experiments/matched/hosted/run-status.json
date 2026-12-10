@@ -1,10 +1,10 @@
 {
   "state": "paused",
   "reason": "quota_headroom",
-  "attempts": 84,
+  "attempts": 218,
   "budget": 720,
-  "accepted": 74,
-  "completed_matches": 2,
+  "accepted": 197,
+  "completed_matches": 9,
   "rate_limits": {
     "x-ratelimit-limit-requests": 1000,
     "x-ratelimit-limit-tokens": 8000
@@ -14,16 +14,16 @@
     {
       "model": "openai/gpt-oss-120b",
       "unit": "tokens",
-      "remaining": 5398,
-      "observed": 1796852839.2990222,
-      "reset_at": 1796852858.8140223
+      "remaining": 7294,
+      "observed": 1796946315.3026052,
+      "reset_at": 1796946320.5976052
     },
     {
       "model": "openai/gpt-oss-120b",
       "unit": "requests",
-      "remaining": 745,
-      "observed": 1796852839.2990222,
-      "reset_at": 1796874871.2990222
+      "remaining": 999,
+      "observed": 1796946315.3026052,
+      "reset_at": 1796946401.7026052
     }
   ],
   "confirmed_daily_token_buckets": [
@@ -31,12 +31,12 @@
       "scope": "TPD",
       "model": "openai/gpt-oss-120b",
       "token_limit": 200000,
-      "reported_used": 199712,
-      "reported_requested": 2616,
-      "reported_at": 1796851829.436832,
-      "estimated_remaining_now": -34
+      "reported_used": 198850,
+      "reported_requested": 1342,
+      "reported_at": 1796943110.5798001,
+      "estimated_remaining_now": 1919
     }
   ],
-  "next_allowed_epoch": 1796854988.356832,
-  "next_allowed_utc": "2026-12-09T22:23:08.356832+00:00"
+  "next_allowed_epoch": 1796947135.2278001,
+  "next_allowed_utc": "2026-12-10T23:58:55.227800+00:00"
 }
