@@ -1,0 +1,324 @@
+{
+  "hands_per_match": 1000,
+  "deal_policy": "paired",
+  "seeds": [
+    95001,
+    95002,
+    95003,
+    95004,
+    95005,
+    95006,
+    95007,
+    95008,
+    95009,
+    95010,
+    95011,
+    95012,
+    95013,
+    95014,
+    95015,
+    95016,
+    95017,
+    95018,
+    95019,
+    95020
+  ],
+  "pairs": [
+    [
+      "random",
+      "bayesian"
+    ],
+    [
+      "random",
+      "cfr"
+    ],
+    [
+      "random",
+      "qlearning"
+    ],
+    [
+      "random",
+      "supervised"
+    ],
+    [
+      "bayesian",
+      "cfr"
+    ],
+    [
+      "bayesian",
+      "qlearning"
+    ],
+    [
+      "bayesian",
+      "supervised"
+    ],
+    [
+      "cfr",
+      "qlearning"
+    ],
+    [
+      "cfr",
+      "supervised"
+    ],
+    [
+      "qlearning",
+      "supervised"
+    ]
+  ],
+  "prior_results": "results/cfr-imitation/round-robin.json",
+  "prior_seed_policy": "Reuse after score and decision-count parity check. Latency uses current reruns.",
+  "commit": "cfca00627fb4d8c9bec34016747fbf8acee42312",
+  "agents": {
+    "random": {
+      "agent_class": "RandomAgent"
+    },
+    "bayesian": {
+      "agent_class": "BayesianAgent",
+      "likelihood_model": {
+        "backoff": [
+          "full context",
+          "card/public/legal",
+          "legal",
+          "uniform"
+        ],
+        "deal_policy": "independent",
+        "decisions_by_style": {
+          "aggressive": 8451,
+          "balanced": 7607,
+          "bluff-heavy": 8300,
+          "calling-heavy": 8878,
+          "tight": 6555
+        },
+        "features": [
+          "private_rank",
+          "public_rank",
+          "legal_actions",
+          "to_call",
+          "raises"
+        ],
+        "generator_version": 1,
+        "hands_per_style": 5000,
+        "heldout_hands_per_style": 1000,
+        "heldout_metrics": {
+          "action_accuracy": 0.514763161201156,
+          "backoff_levels": {
+            "0": 7959
+          },
+          "decisions": 7959,
+          "negative_log_likelihood": 0.9540923114471876,
+          "uniform_negative_log_likelihood": 1.0734967844215748
+        },
+        "heldout_seed": 94701,
+        "mixture": "Pooled decisions from equal hands per style; no online style inference",
+        "rlcard_version": "1.2.0",
+        "styles": {
+          "aggressive": [
+            3.0,
+            0.3,
+            0.8,
+            0.35
+          ],
+          "balanced": [
+            1.2,
+            1.0,
+            1.2,
+            0.15
+          ],
+          "bluff-heavy": [
+            1.2,
+            0.6,
+            0.8,
+            1.8
+          ],
+          "calling-heavy": [
+            0.35,
+            0.15,
+            4.0,
+            0.03
+          ],
+          "tight": [
+            0.7,
+            2.5,
+            0.7,
+            0.02
+          ]
+        },
+        "training_seed": 4701
+      },
+      "smoothing_alpha": 1.0,
+      "decision_cache_size": 4096
+    },
+    "cfr": {
+      "agent_class": "CFRReferenceAgent"
+    },
+    "qlearning": {
+      "agent_class": "QLearningAgent",
+      "training": false,
+      "alpha": 0.05,
+      "epsilon": 0.0,
+      "gamma": 1.0,
+      "states": 288,
+      "model": {
+        "alpha": 0.01,
+        "chunk": 2000,
+        "epsilon_end": 0.02,
+        "epsilon_start": 0.3,
+        "eval_hands": 2000,
+        "eval_seed": 94701,
+        "final_evaluation": {
+          "vs_random_chips_per_hand": 1.093
+        },
+        "gamma": 1.0,
+        "learning_curve": [
+          {
+            "epsilon": 0.2887,
+            "hands": 10000,
+            "states": 276,
+            "vs_random_chips_per_hand": 1.868
+          },
+          {
+            "epsilon": 0.2745,
+            "hands": 20000,
+            "states": 286,
+            "vs_random_chips_per_hand": 1.7125
+          },
+          {
+            "epsilon": 0.2604,
+            "hands": 30000,
+            "states": 288,
+            "vs_random_chips_per_hand": 2.1065
+          },
+          {
+            "epsilon": 0.2463,
+            "hands": 40000,
+            "states": 288,
+            "vs_random_chips_per_hand": 1.854
+          },
+          {
+            "epsilon": 0.2321,
+            "hands": 50000,
+            "states": 288,
+            "vs_random_chips_per_hand": 2.0925
+          },
+          {
+            "epsilon": 0.218,
+            "hands": 60000,
+            "states": 288,
+            "vs_random_chips_per_hand": 2.2275
+          },
+          {
+            "epsilon": 0.2038,
+            "hands": 70000,
+            "states": 288,
+            "vs_random_chips_per_hand": 1.987
+          },
+          {
+            "epsilon": 0.1897,
+            "hands": 80000,
+            "states": 288,
+            "vs_random_chips_per_hand": 2.096
+          },
+          {
+            "epsilon": 0.1756,
+            "hands": 90000,
+            "states": 288,
+            "vs_random_chips_per_hand": 2.2365
+          },
+          {
+            "epsilon": 0.1614,
+            "hands": 100000,
+            "states": 288,
+            "vs_random_chips_per_hand": 1.9365
+          },
+          {
+            "epsilon": 0.1473,
+            "hands": 110000,
+            "states": 288,
+            "vs_random_chips_per_hand": 1.9895
+          },
+          {
+            "epsilon": 0.1331,
+            "hands": 120000,
+            "states": 288,
+            "vs_random_chips_per_hand": 1.6575
+          },
+          {
+            "epsilon": 0.119,
+            "hands": 130000,
+            "states": 288,
+            "vs_random_chips_per_hand": 1.7435
+          },
+          {
+            "epsilon": 0.1048,
+            "hands": 140000,
+            "states": 288,
+            "vs_random_chips_per_hand": 1.68
+          },
+          {
+            "epsilon": 0.0907,
+            "hands": 150000,
+            "states": 288,
+            "vs_random_chips_per_hand": 1.3975
+          },
+          {
+            "epsilon": 0.0766,
+            "hands": 160000,
+            "states": 288,
+            "vs_random_chips_per_hand": 1.8545
+          },
+          {
+            "epsilon": 0.0624,
+            "hands": 170000,
+            "states": 288,
+            "vs_random_chips_per_hand": 1.354
+          },
+          {
+            "epsilon": 0.0483,
+            "hands": 180000,
+            "states": 288,
+            "vs_random_chips_per_hand": 1.357
+          },
+          {
+            "epsilon": 0.0341,
+            "hands": 190000,
+            "states": 288,
+            "vs_random_chips_per_hand": 1.465
+          },
+          {
+            "epsilon": 0.02,
+            "hands": 200000,
+            "states": 288,
+            "vs_random_chips_per_hand": 1.093
+          }
+        ],
+        "opponent": "self-play (shared Q-table)",
+        "reward": "net chips at hand end",
+        "rlcard_version": "1.2.0",
+        "state": "own rank | public rank | position | betting sequence per round",
+        "training_hands": 200000,
+        "training_seed": 4701
+      }
+    },
+    "supervised": {
+      "agent_class": "SupervisedAgent",
+      "model": {
+        "validation_cross_entropy": 0.4885878443190621,
+        "epoch": 100,
+        "seed": 4701,
+        "training_hands": 6000,
+        "training_decisions": 18448,
+        "dataset_seeds": {
+          "train": [
+            47010
+          ],
+          "validation": [
+            47011
+          ],
+          "test": [
+            47012
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,3 @@
+opponent,matched_replicates,memory_minus_no_memory_chips_per_hand,ci95_low,ci95_high
+random,1,-1.0833333333333335,,
+bayesian,1,-1.5,,

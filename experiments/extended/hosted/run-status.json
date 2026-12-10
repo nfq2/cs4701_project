@@ -1,0 +1,42 @@
+{
+  "state": "paused",
+  "reason": "provider_cooldown",
+  "attempts": 84,
+  "budget": 636,
+  "accepted": 80,
+  "completed_matches": 5,
+  "rate_limits": {
+    "x-ratelimit-limit-requests": 1000,
+    "x-ratelimit-limit-tokens": 8000
+  },
+  "adaptive_quota_pacing": true,
+  "quota_windows": [
+    {
+      "model": "openai/gpt-oss-120b",
+      "unit": "tokens",
+      "remaining": 8000,
+      "observed": 1796932965.4092631,
+      "reset_at": 1796932965.410263
+    },
+    {
+      "model": "openai/gpt-oss-120b",
+      "unit": "requests",
+      "remaining": 876,
+      "observed": 1796932965.4092631,
+      "reset_at": 1796943679.009263
+    }
+  ],
+  "confirmed_daily_token_buckets": [
+    {
+      "scope": "TPD",
+      "model": "openai/gpt-oss-120b",
+      "token_limit": 200000,
+      "reported_used": 197990,
+      "reported_requested": 3375,
+      "reported_at": 1796932965.409302,
+      "estimated_remaining_now": 2010
+    }
+  ],
+  "next_allowed_epoch": 1796933556.411051,
+  "next_allowed_utc": "2026-12-10T20:12:36.411051+00:00"
+}

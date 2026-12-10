@@ -1,0 +1,449 @@
+{
+  "group": "hosted",
+  "seed": 47012026,
+  "hands_per_match": 12,
+  "matches_per_pair": 3,
+  "deal_policy": "independent",
+  "interval": "two-sided 95% Student t over independent match means; above 30 degrees of freedom round down to the nearest of 30, 40, 60, 120",
+  "payoff_unit": "net chips per hand",
+  "models_sha256": {
+    "cfr": "fabac6735696374da8f5c031a54b32792b616b21b48c96faaaac5bffce278dad",
+    "bayesian": "a00b42fc8a7981060566b6bc9d1989d2db5a69842a092be0df0ca75ad5a5e97d",
+    "qlearning": "e4be2c9e3b01da5991b063f76f6183ad5d4844375de341658929c968ca39cc26",
+    "supervised": "203d16bdf25c7df05448f3acb1f040c69a04da7f3d34e77cbbbfbf6399343c66"
+  },
+  "versions": {
+    "rlcard": "1.2.0",
+    "numpy": "1.26.4"
+  },
+  "agents": {
+    "random": {
+      "agent_class": "RandomAgent"
+    },
+    "bayesian": {
+      "agent_class": "BayesianAgent",
+      "likelihood_model": {
+        "backoff": [
+          "full context",
+          "card/public/legal",
+          "legal",
+          "uniform"
+        ],
+        "deal_policy": "independent",
+        "decisions_by_style": {
+          "aggressive": 8451,
+          "balanced": 7607,
+          "bluff-heavy": 8300,
+          "calling-heavy": 8878,
+          "tight": 6555
+        },
+        "features": [
+          "private_rank",
+          "public_rank",
+          "legal_actions",
+          "to_call",
+          "raises"
+        ],
+        "generator_version": 1,
+        "hands_per_style": 5000,
+        "heldout_hands_per_style": 1000,
+        "heldout_metrics": {
+          "action_accuracy": 0.514763161201156,
+          "backoff_levels": {
+            "0": 7959
+          },
+          "decisions": 7959,
+          "negative_log_likelihood": 0.9540923114471876,
+          "uniform_negative_log_likelihood": 1.0734967844215748
+        },
+        "heldout_seed": 94701,
+        "mixture": "Pooled decisions from equal hands per style; no online style inference",
+        "rlcard_version": "1.2.0",
+        "styles": {
+          "aggressive": [
+            3.0,
+            0.3,
+            0.8,
+            0.35
+          ],
+          "balanced": [
+            1.2,
+            1.0,
+            1.2,
+            0.15
+          ],
+          "bluff-heavy": [
+            1.2,
+            0.6,
+            0.8,
+            1.8
+          ],
+          "calling-heavy": [
+            0.35,
+            0.15,
+            4.0,
+            0.03
+          ],
+          "tight": [
+            0.7,
+            2.5,
+            0.7,
+            0.02
+          ]
+        },
+        "training_seed": 4701
+      },
+      "smoothing_alpha": 1.0,
+      "decision_cache_size": 4096
+    },
+    "qlearning": {
+      "agent_class": "QLearningAgent",
+      "training": false,
+      "alpha": 0.05,
+      "epsilon": 0.0,
+      "gamma": 1.0,
+      "states": 288,
+      "model": {
+        "alpha": 0.01,
+        "chunk": 2000,
+        "epsilon_end": 0.02,
+        "epsilon_start": 0.3,
+        "eval_hands": 2000,
+        "eval_seed": 94701,
+        "final_evaluation": {
+          "vs_random_chips_per_hand": 1.093
+        },
+        "gamma": 1.0,
+        "learning_curve": [
+          {
+            "epsilon": 0.2887,
+            "hands": 10000,
+            "states": 276,
+            "vs_random_chips_per_hand": 1.868
+          },
+          {
+            "epsilon": 0.2745,
+            "hands": 20000,
+            "states": 286,
+            "vs_random_chips_per_hand": 1.7125
+          },
+          {
+            "epsilon": 0.2604,
+            "hands": 30000,
+            "states": 288,
+            "vs_random_chips_per_hand": 2.1065
+          },
+          {
+            "epsilon": 0.2463,
+            "hands": 40000,
+            "states": 288,
+            "vs_random_chips_per_hand": 1.854
+          },
+          {
+            "epsilon": 0.2321,
+            "hands": 50000,
+            "states": 288,
+            "vs_random_chips_per_hand": 2.0925
+          },
+          {
+            "epsilon": 0.218,
+            "hands": 60000,
+            "states": 288,
+            "vs_random_chips_per_hand": 2.2275
+          },
+          {
+            "epsilon": 0.2038,
+            "hands": 70000,
+            "states": 288,
+            "vs_random_chips_per_hand": 1.987
+          },
+          {
+            "epsilon": 0.1897,
+            "hands": 80000,
+            "states": 288,
+            "vs_random_chips_per_hand": 2.096
+          },
+          {
+            "epsilon": 0.1756,
+            "hands": 90000,
+            "states": 288,
+            "vs_random_chips_per_hand": 2.2365
+          },
+          {
+            "epsilon": 0.1614,
+            "hands": 100000,
+            "states": 288,
+            "vs_random_chips_per_hand": 1.9365
+          },
+          {
+            "epsilon": 0.1473,
+            "hands": 110000,
+            "states": 288,
+            "vs_random_chips_per_hand": 1.9895
+          },
+          {
+            "epsilon": 0.1331,
+            "hands": 120000,
+            "states": 288,
+            "vs_random_chips_per_hand": 1.6575
+          },
+          {
+            "epsilon": 0.119,
+            "hands": 130000,
+            "states": 288,
+            "vs_random_chips_per_hand": 1.7435
+          },
+          {
+            "epsilon": 0.1048,
+            "hands": 140000,
+            "states": 288,
+            "vs_random_chips_per_hand": 1.68
+          },
+          {
+            "epsilon": 0.0907,
+            "hands": 150000,
+            "states": 288,
+            "vs_random_chips_per_hand": 1.3975
+          },
+          {
+            "epsilon": 0.0766,
+            "hands": 160000,
+            "states": 288,
+            "vs_random_chips_per_hand": 1.8545
+          },
+          {
+            "epsilon": 0.0624,
+            "hands": 170000,
+            "states": 288,
+            "vs_random_chips_per_hand": 1.354
+          },
+          {
+            "epsilon": 0.0483,
+            "hands": 180000,
+            "states": 288,
+            "vs_random_chips_per_hand": 1.357
+          },
+          {
+            "epsilon": 0.0341,
+            "hands": 190000,
+            "states": 288,
+            "vs_random_chips_per_hand": 1.465
+          },
+          {
+            "epsilon": 0.02,
+            "hands": 200000,
+            "states": 288,
+            "vs_random_chips_per_hand": 1.093
+          }
+        ],
+        "opponent": "self-play (shared Q-table)",
+        "reward": "net chips at hand end",
+        "rlcard_version": "1.2.0",
+        "state": "own rank | public rank | position | betting sequence per round",
+        "training_hands": 200000,
+        "training_seed": 4701
+      }
+    },
+    "supervised": {
+      "agent_class": "SupervisedAgent",
+      "model": {
+        "validation_cross_entropy": 0.4885878443190621,
+        "epoch": 100,
+        "seed": 4701,
+        "training_hands": 6000,
+        "training_decisions": 18448,
+        "dataset_seeds": {
+          "train": [
+            47010
+          ],
+          "validation": [
+            47011
+          ],
+          "test": [
+            47012
+          ]
+        }
+      }
+    },
+    "cfr": {
+      "agent_class": "CFRReferenceAgent"
+    },
+    "llm": {
+      "agent_class": "LLMAgent",
+      "provider": "groq",
+      "reasoning_effort": "low",
+      "model": "openai/gpt-oss-120b",
+      "prompt_sha256": "29103e7391cd6f29e467522c93e1d6ab4c3aa65737da7bcde539f7f94d11b258",
+      "prompt": "Play two-player RLCard Leduc Hold'em to maximize expected net chips.\nThe deck is SJ, HJ, SQ, HQ, SK, HK: two of each rank, J < Q < K. Suits\nhave no effect. Each player has one private card. One shared public card is\nrevealed after the first betting round. A pair with the public card beats a\nhigh card; otherwise higher private rank wins; equal ranks split the pot.\nBlinds are 1 and 2 chips. Raises add 2 chips in round_index 0 and 4 in\nround_index 1, with at most two raises per round. A raise also pays any\noutstanding amount to call. There is no stack limit or persistent bankroll.\nContributions and pot are cumulative chips for this hand. Seats are 0 and 1.\nYou see only your private card and public information for the current hand.\nChoose exactly one of legal_actions. Return only a JSON object with one field,\n\"action\", containing that exact lowercase action. Do not include explanations.\n",
+      "memory": "none",
+      "max_calls": 48,
+      "max_completion_tokens": 2048,
+      "timeout_seconds": 30,
+      "min_request_interval_seconds": 0.0,
+      "fallback": "uniform_legal",
+      "retries": 0
+    },
+    "llm-memory": {
+      "agent_class": "MemoryLLMAgent",
+      "provider": "groq",
+      "reasoning_effort": "low",
+      "model": "openai/gpt-oss-120b",
+      "prompt_sha256": "6293c93b452b674067bfdf1ca2fcd420724fd1949a7440038a4e2fbfd3f2e363",
+      "prompt": "Play two-player RLCard Leduc Hold'em to maximize expected net chips.\nThe deck is SJ, HJ, SQ, HQ, SK, HK: two of each rank, J < Q < K. Suits\nhave no effect. Each player has one private card. One shared public card is\nrevealed after the first betting round. A pair with the public card beats a\nhigh card; otherwise higher private rank wins; equal ranks split the pot.\nBlinds are 1 and 2 chips. Raises add 2 chips in round_index 0 and 4 in\nround_index 1, with at most two raises per round. A raise also pays any\noutstanding amount to call. There is no stack limit or persistent bankroll.\nContributions and pot are cumulative chips for this hand. Seats are 0 and 1.\nYou see only your private card and public information for the current hand.\nChoose exactly one of legal_actions. Return only a JSON object with one field,\n\"action\", containing that exact lowercase action. Do not include explanations.\n\nYou also receive previous_hands in chronological order for this match.\nEach result is from your perspective: seat identifies your seat in that hand,\npayoff_chips is your net gain or loss, and opponent_revealed_card is null when\nnot revealed. Seats can change between hands; use each hand's seat to identify\nyour actions and the opponent's. Null cards remain unknown. Use the full visible\nhistory to identify opponent tendencies and improve your current decision.\nOnly select an action from the current hand's legal_actions.\n",
+      "memory": "full_visible_history",
+      "max_calls": 48,
+      "max_completion_tokens": 2048,
+      "timeout_seconds": 30,
+      "min_request_interval_seconds": 0.0,
+      "fallback": "uniform_legal",
+      "retries": 0
+    }
+  },
+  "max_total_api_calls": 636,
+  "schedule": [
+    {
+      "a": "llm",
+      "b": "random",
+      "replicate": 1,
+      "seed": 3575006986
+    },
+    {
+      "a": "llm",
+      "b": "random",
+      "replicate": 2,
+      "seed": 2422483975
+    },
+    {
+      "a": "llm",
+      "b": "random",
+      "replicate": 3,
+      "seed": 1124307306
+    },
+    {
+      "a": "llm-memory",
+      "b": "random",
+      "replicate": 1,
+      "seed": 3575006986
+    },
+    {
+      "a": "llm-memory",
+      "b": "random",
+      "replicate": 2,
+      "seed": 2422483975
+    },
+    {
+      "a": "llm-memory",
+      "b": "random",
+      "replicate": 3,
+      "seed": 1124307306
+    },
+    {
+      "a": "llm",
+      "b": "bayesian",
+      "replicate": 1,
+      "seed": 3575006986
+    },
+    {
+      "a": "llm",
+      "b": "bayesian",
+      "replicate": 2,
+      "seed": 2422483975
+    },
+    {
+      "a": "llm",
+      "b": "bayesian",
+      "replicate": 3,
+      "seed": 1124307306
+    },
+    {
+      "a": "llm-memory",
+      "b": "bayesian",
+      "replicate": 1,
+      "seed": 3575006986
+    },
+    {
+      "a": "llm-memory",
+      "b": "bayesian",
+      "replicate": 2,
+      "seed": 2422483975
+    },
+    {
+      "a": "llm-memory",
+      "b": "bayesian",
+      "replicate": 3,
+      "seed": 1124307306
+    }
+  ],
+  "protocol": "matched",
+  "matched_deals": [
+    {
+      "replicate": 1,
+      "seed": 3575006986,
+      "deal_seeds": [
+        1898247458,
+        4248444560,
+        1992184007,
+        130968344,
+        2010488657,
+        982560517,
+        4201588781,
+        3667191284,
+        974534818,
+        3962459346,
+        449105501,
+        2663873176
+      ]
+    },
+    {
+      "replicate": 2,
+      "seed": 2422483975,
+      "deal_seeds": [
+        284189435,
+        3532038480,
+        70193291,
+        1571178811,
+        4083941321,
+        551978893,
+        2892725129,
+        3000571760,
+        147765126,
+        2369396660,
+        1861599804,
+        1581016570
+      ]
+    },
+    {
+      "replicate": 3,
+      "seed": 1124307306,
+      "deal_seeds": [
+        1831231556,
+        1654945669,
+        1345108752,
+        129527667,
+        1182773833,
+        2329761844,
+        2957902457,
+        3583426013,
+        2951182034,
+        3174446104,
+        2473441073,
+        3137561795
+      ]
+    }
+  ],
+  "blind_control": {
+    "purpose": "shared deals and equal blind exposure across all machine matchups",
+    "small_blind_hands_per_agent_per_match": 6,
+    "big_blind_hands_per_agent_per_match": 6,
+    "distinct_deal_seeds_per_match": 12,
+    "selection": "accept match seeds using only preplay blind assignments; no cards, actions or payoffs scored"
+  },
+  "execution_order": "replicate-major",
+  "transport": {
+    "global_attempt_cap": 636,
+    "agent_match_attempt_cap": 48,
+    "minimum_interval_seconds": 6.0,
+    "maximum_retries_between_refills": 3,
+    "unavailable_policy": "checkpoint or skip incomplete match, never substitute a random action"
+  }
+}
