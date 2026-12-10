@@ -35,6 +35,12 @@ When collecting on separate laptops, assign each person a distinct number before
 .venv/bin/python -m leduc.ui --study --first-participant 2 --open-browser
 ```
 
+Alternatively, after someone finishes on their own laptop, pull the latest `experiments/matched/human.json` there and run the command below. It adds that laptop's finalized blocks to `human.json` and rebuilds the matrix, so the results can be committed. Blocks already saved are not counted twice, and a participant code that conflicts with saved data is rejected.
+
+```sh
+.venv/bin/python -m leduc.merge_study
+```
+
 ### Run automated evaluations
 
 The default pipeline runs all ten local pairings into a new results directory. The hosted stage resumes the eleven LLM pairings from its saved journal. It respects the run-wide 720-attempt budget, including rate-limited requests. A completed hosted block contains a model response for every LLM decision.
