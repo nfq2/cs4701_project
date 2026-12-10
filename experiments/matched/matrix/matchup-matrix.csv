@@ -1,9 +1,9 @@
 Row player (net chips/hand),Random,Bayesian,Q-learning,Supervised,LLM,LLM with memory,CFR reference,Human
-Random,,-2.0277778,-1.3333333,-1.1388889,-4.1666667,Missing,-1,-0.41666667
-Bayesian,2.0277778,,1.4166667,1.3055556,-3.9166667,Missing,1.3055556,0.41666667
-Q-learning,1.3333333,-1.4166667,,0.52777778,Missing,Missing,0.63888889,0.25
-Supervised,1.1388889,-1.3055556,-0.52777778,,Missing,Missing,1.2777778,-1.25
-LLM,4.1666667,3.9166667,Missing,Missing,,Missing,Missing,-0.83333333
-LLM with memory,Missing,Missing,Missing,Missing,Missing,,Missing,-2.1666667
-CFR reference,1,-1.3055556,-0.63888889,-1.2777778,Missing,Missing,,-2.3333333
-Human,0.41666667,-0.41666667,-0.25,1.25,0.83333333,2.1666667,2.3333333,
+Random,,-2.0277778,-1.3333333,-1.1388889,-4.1666667,Missing,-1,-0.95833333
+Bayesian,2.0277778,,1.4166667,1.3055556,-3.9166667,Missing,1.3055556,0.95833333
+Q-learning,1.3333333,-1.4166667,,0.52777778,Missing,Missing,0.63888889,-0.5
+Supervised,1.1388889,-1.3055556,-0.52777778,,Missing,Missing,1.2777778,-0.54166667
+LLM,4.1666667,3.9166667,Missing,Missing,,Missing,Missing,-1.8333333
+LLM with memory,Missing,Missing,Missing,Missing,Missing,,Missing,-1.7916667
+CFR reference,1,-1.3055556,-0.63888889,-1.2777778,Missing,Missing,,-1.5416667
+Human,0.95833333,-0.95833333,0.5,0.54166667,1.8333333,1.7916667,1.5416667,

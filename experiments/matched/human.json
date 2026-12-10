@@ -3,15 +3,7 @@
     "method": "consecutive_independent_blind_balanced",
     "hands_per_opponent": 12
   },
-  "omitted_protocol_sessions": 0,
-  "omitted_protocol_hands": 0,
-  "observed_guided_block_lengths": {
-    "12": 7
-  },
-  "participant_count": 1,
-  "omitted_unattributed_sessions": 0,
-  "omitted_unattributed_hands": 0,
-  "empty_participant_sessions": 0,
+  "participant_count": 2,
   "by_participant": [
     {
       "opponent": "bayesian",
@@ -28,6 +20,20 @@
       "human_chips_per_hand": -0.4166666666666667
     },
     {
+      "opponent": "bayesian",
+      "configuration_sha256": "9052c83229069b1aa2dd958103549870325acfbd26e4de0b170fc761dffb5b35",
+      "participant": "P02",
+      "poker_experience": "never",
+      "sessions": 1,
+      "hands": 12,
+      "human_chips": -18.0,
+      "hands_in_seat_zero": 6,
+      "hands_as_small_blind": 6,
+      "agent_decisions": 31,
+      "agent_fallbacks": 0,
+      "human_chips_per_hand": -1.5
+    },
+    {
       "opponent": "cfr",
       "configuration_sha256": "865f3cbbccc297f50e6253413c6b395f87a0600ed43d75e73a52c4d0181fd1a7",
       "participant": "P01",
@@ -40,6 +46,20 @@
       "agent_decisions": 20,
       "agent_fallbacks": 0,
       "human_chips_per_hand": 2.3333333333333335
+    },
+    {
+      "opponent": "cfr",
+      "configuration_sha256": "865f3cbbccc297f50e6253413c6b395f87a0600ed43d75e73a52c4d0181fd1a7",
+      "participant": "P02",
+      "poker_experience": "never",
+      "sessions": 1,
+      "hands": 12,
+      "human_chips": 9.0,
+      "hands_in_seat_zero": 6,
+      "hands_as_small_blind": 6,
+      "agent_decisions": 26,
+      "agent_fallbacks": 0,
+      "human_chips_per_hand": 0.75
     },
     {
       "opponent": "llm",
@@ -56,6 +76,20 @@
       "human_chips_per_hand": 0.8333333333333334
     },
     {
+      "opponent": "llm",
+      "configuration_sha256": "77fe089f3d0e360858f715c90a2aa65a334e00606fef16fa6a93039dac36a17e",
+      "participant": "P02",
+      "poker_experience": "never",
+      "sessions": 1,
+      "hands": 12,
+      "human_chips": 34.0,
+      "hands_in_seat_zero": 6,
+      "hands_as_small_blind": 6,
+      "agent_decisions": 24,
+      "agent_fallbacks": 24,
+      "human_chips_per_hand": 2.8333333333333335
+    },
+    {
       "opponent": "llm-memory",
       "configuration_sha256": "0261ec428c742151071a063aec751146e502bcd3a5c62f27bff7322d4a256303",
       "participant": "P01",
@@ -68,6 +102,20 @@
       "agent_decisions": 21,
       "agent_fallbacks": 12,
       "human_chips_per_hand": 2.1666666666666665
+    },
+    {
+      "opponent": "llm-memory",
+      "configuration_sha256": "0261ec428c742151071a063aec751146e502bcd3a5c62f27bff7322d4a256303",
+      "participant": "P02",
+      "poker_experience": "never",
+      "sessions": 1,
+      "hands": 12,
+      "human_chips": 17.0,
+      "hands_in_seat_zero": 6,
+      "hands_as_small_blind": 6,
+      "agent_decisions": 16,
+      "agent_fallbacks": 16,
+      "human_chips_per_hand": 1.4166666666666667
     },
     {
       "opponent": "qlearning",
@@ -84,6 +132,20 @@
       "human_chips_per_hand": -0.25
     },
     {
+      "opponent": "qlearning",
+      "configuration_sha256": "53867003449c02e56200f8089dcd2d214bc4b9c034345a84d5d7d0b547efdf6c",
+      "participant": "P02",
+      "poker_experience": "never",
+      "sessions": 1,
+      "hands": 12,
+      "human_chips": 15.0,
+      "hands_in_seat_zero": 6,
+      "hands_as_small_blind": 6,
+      "agent_decisions": 21,
+      "agent_fallbacks": 0,
+      "human_chips_per_hand": 1.25
+    },
+    {
       "opponent": "random",
       "configuration_sha256": "e44dc383cb5f972874be1501b2af06d9fee40daa551f8a65e358983791fb3f44",
       "participant": "P01",
@@ -98,6 +160,20 @@
       "human_chips_per_hand": 0.4166666666666667
     },
     {
+      "opponent": "random",
+      "configuration_sha256": "e44dc383cb5f972874be1501b2af06d9fee40daa551f8a65e358983791fb3f44",
+      "participant": "P02",
+      "poker_experience": "never",
+      "sessions": 1,
+      "hands": 12,
+      "human_chips": 18.0,
+      "hands_in_seat_zero": 6,
+      "hands_as_small_blind": 6,
+      "agent_decisions": 22,
+      "agent_fallbacks": 0,
+      "human_chips_per_hand": 1.5
+    },
+    {
       "opponent": "supervised",
       "configuration_sha256": "f31c3943d2a694a99ec362627819a9ab7290023d3f615b7dec11c3e9be8ae874",
       "participant": "P01",
@@ -110,6 +186,20 @@
       "agent_decisions": 25,
       "agent_fallbacks": 0,
       "human_chips_per_hand": 1.25
+    },
+    {
+      "opponent": "supervised",
+      "configuration_sha256": "f31c3943d2a694a99ec362627819a9ab7290023d3f615b7dec11c3e9be8ae874",
+      "participant": "P02",
+      "poker_experience": "never",
+      "sessions": 1,
+      "hands": 12,
+      "human_chips": -2.0,
+      "hands_in_seat_zero": 6,
+      "hands_as_small_blind": 6,
+      "agent_decisions": 22,
+      "agent_fallbacks": 0,
+      "human_chips_per_hand": -0.16666666666666666
     }
   ],
   "by_opponent": [
@@ -192,16 +282,19 @@
         "smoothing_alpha": 1.0,
         "decision_cache_size": 4096
       },
-      "participants": 1,
-      "hands": 12,
-      "human_chips": -5.0,
-      "hands_in_seat_zero": 6,
-      "hands_as_small_blind": 6,
-      "agent_decisions": 26,
+      "participants": 2,
+      "hands": 24,
+      "human_chips": -23.0,
+      "hands_in_seat_zero": 12,
+      "hands_as_small_blind": 12,
+      "agent_decisions": 57,
       "agent_fallbacks": 0,
-      "participant_mean_human_chips_per_hand": -0.4166666666666667,
-      "participant_mean_human_chips_per_hand_ci95": null,
-      "pooled_human_chips_per_hand": -0.4166666666666667
+      "participant_mean_human_chips_per_hand": -0.9583333333333334,
+      "participant_mean_human_chips_per_hand_ci95": [
+        -7.840858333333333,
+        5.924191666666667
+      ],
+      "pooled_human_chips_per_hand": -0.9583333333333334
     },
     {
       "opponent": "cfr",
@@ -209,16 +302,19 @@
       "agent_configuration": {
         "agent_class": "CFRReferenceAgent"
       },
-      "participants": 1,
-      "hands": 12,
-      "human_chips": 28.0,
-      "hands_in_seat_zero": 6,
-      "hands_as_small_blind": 6,
-      "agent_decisions": 20,
+      "participants": 2,
+      "hands": 24,
+      "human_chips": 37.0,
+      "hands_in_seat_zero": 12,
+      "hands_as_small_blind": 12,
+      "agent_decisions": 46,
       "agent_fallbacks": 0,
-      "participant_mean_human_chips_per_hand": 2.3333333333333335,
-      "participant_mean_human_chips_per_hand_ci95": null,
-      "pooled_human_chips_per_hand": 2.3333333333333335
+      "participant_mean_human_chips_per_hand": 1.5416666666666667,
+      "participant_mean_human_chips_per_hand_ci95": [
+        -8.517408333333334,
+        11.600741666666666
+      ],
+      "pooled_human_chips_per_hand": 1.5416666666666667
     },
     {
       "opponent": "llm",
@@ -238,16 +334,19 @@
         "fallback": "uniform_legal",
         "retries": 0
       },
-      "participants": 1,
-      "hands": 12,
-      "human_chips": 10.0,
-      "hands_in_seat_zero": 6,
-      "hands_as_small_blind": 6,
-      "agent_decisions": 17,
-      "agent_fallbacks": 0,
-      "participant_mean_human_chips_per_hand": 0.8333333333333334,
-      "participant_mean_human_chips_per_hand_ci95": null,
-      "pooled_human_chips_per_hand": 0.8333333333333334
+      "participants": 2,
+      "hands": 24,
+      "human_chips": 44.0,
+      "hands_in_seat_zero": 12,
+      "hands_as_small_blind": 12,
+      "agent_decisions": 41,
+      "agent_fallbacks": 24,
+      "participant_mean_human_chips_per_hand": 1.8333333333333335,
+      "participant_mean_human_chips_per_hand_ci95": [
+        -10.872866666666665,
+        14.539533333333333
+      ],
+      "pooled_human_chips_per_hand": 1.8333333333333333
     },
     {
       "opponent": "llm-memory",
@@ -267,16 +366,19 @@
         "fallback": "uniform_legal",
         "retries": 0
       },
-      "participants": 1,
-      "hands": 12,
-      "human_chips": 26.0,
-      "hands_in_seat_zero": 6,
-      "hands_as_small_blind": 6,
-      "agent_decisions": 21,
-      "agent_fallbacks": 12,
-      "participant_mean_human_chips_per_hand": 2.1666666666666665,
-      "participant_mean_human_chips_per_hand_ci95": null,
-      "pooled_human_chips_per_hand": 2.1666666666666665
+      "participants": 2,
+      "hands": 24,
+      "human_chips": 43.0,
+      "hands_in_seat_zero": 12,
+      "hands_as_small_blind": 12,
+      "agent_decisions": 37,
+      "agent_fallbacks": 28,
+      "participant_mean_human_chips_per_hand": 1.7916666666666665,
+      "participant_mean_human_chips_per_hand_ci95": [
+        -2.973158333333332,
+        6.556491666666664
+      ],
+      "pooled_human_chips_per_hand": 1.7916666666666667
     },
     {
       "opponent": "qlearning",
@@ -429,16 +531,19 @@
           "training_seed": 4701
         }
       },
-      "participants": 1,
-      "hands": 12,
-      "human_chips": -3.0,
-      "hands_in_seat_zero": 6,
-      "hands_as_small_blind": 6,
-      "agent_decisions": 16,
+      "participants": 2,
+      "hands": 24,
+      "human_chips": 12.0,
+      "hands_in_seat_zero": 12,
+      "hands_as_small_blind": 12,
+      "agent_decisions": 37,
       "agent_fallbacks": 0,
-      "participant_mean_human_chips_per_hand": -0.25,
-      "participant_mean_human_chips_per_hand_ci95": null,
-      "pooled_human_chips_per_hand": -0.25
+      "participant_mean_human_chips_per_hand": 0.5,
+      "participant_mean_human_chips_per_hand_ci95": [
+        -9.029649999999998,
+        10.029649999999998
+      ],
+      "pooled_human_chips_per_hand": 0.5
     },
     {
       "opponent": "random",
@@ -446,16 +551,19 @@
       "agent_configuration": {
         "agent_class": "RandomAgent"
       },
-      "participants": 1,
-      "hands": 12,
-      "human_chips": 5.0,
-      "hands_in_seat_zero": 6,
-      "hands_as_small_blind": 6,
-      "agent_decisions": 22,
+      "participants": 2,
+      "hands": 24,
+      "human_chips": 23.0,
+      "hands_in_seat_zero": 12,
+      "hands_as_small_blind": 12,
+      "agent_decisions": 44,
       "agent_fallbacks": 0,
-      "participant_mean_human_chips_per_hand": 0.4166666666666667,
-      "participant_mean_human_chips_per_hand_ci95": null,
-      "pooled_human_chips_per_hand": 0.4166666666666667
+      "participant_mean_human_chips_per_hand": 0.9583333333333334,
+      "participant_mean_human_chips_per_hand_ci95": [
+        -5.924191666666667,
+        7.840858333333333
+      ],
+      "pooled_human_chips_per_hand": 0.9583333333333334
     },
     {
       "opponent": "supervised",
@@ -481,16 +589,19 @@
           }
         }
       },
-      "participants": 1,
-      "hands": 12,
-      "human_chips": 15.0,
-      "hands_in_seat_zero": 6,
-      "hands_as_small_blind": 6,
-      "agent_decisions": 25,
+      "participants": 2,
+      "hands": 24,
+      "human_chips": 13.0,
+      "hands_in_seat_zero": 12,
+      "hands_as_small_blind": 12,
+      "agent_decisions": 47,
       "agent_fallbacks": 0,
-      "participant_mean_human_chips_per_hand": 1.25,
-      "participant_mean_human_chips_per_hand_ci95": null,
-      "pooled_human_chips_per_hand": 1.25
+      "participant_mean_human_chips_per_hand": 0.5416666666666666,
+      "participant_mean_human_chips_per_hand_ci95": [
+        -8.458558333333334,
+        9.541891666666666
+      ],
+      "pooled_human_chips_per_hand": 0.5416666666666666
     }
   ]
 }
