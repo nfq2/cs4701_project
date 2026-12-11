@@ -110,12 +110,12 @@
       "poker_experience": "never",
       "sessions": 1,
       "hands": 12,
-      "human_chips": 34.0,
+      "human_chips": 53.0,
       "hands_in_seat_zero": 6,
       "hands_as_small_blind": 6,
       "agent_decisions": 24,
-      "agent_fallbacks": 24,
-      "human_chips_per_hand": 2.8333333333333335
+      "agent_fallbacks": 0,
+      "human_chips_per_hand": 4.416666666666667
     },
     {
       "opponent": "llm",
@@ -152,12 +152,12 @@
       "poker_experience": "never",
       "sessions": 1,
       "hands": 12,
-      "human_chips": 17.0,
+      "human_chips": 8.0,
       "hands_in_seat_zero": 6,
       "hands_as_small_blind": 6,
-      "agent_decisions": 16,
-      "agent_fallbacks": 16,
-      "human_chips_per_hand": 1.4166666666666667
+      "agent_decisions": 21,
+      "agent_fallbacks": 0,
+      "human_chips_per_hand": 0.6666666666666666
     },
     {
       "opponent": "llm-memory",
@@ -434,17 +434,17 @@
       },
       "participants": 3,
       "hands": 36,
-      "human_chips": 62.0,
+      "human_chips": 81.0,
       "hands_in_seat_zero": 18,
       "hands_as_small_blind": 18,
       "agent_decisions": 70,
-      "agent_fallbacks": 46,
-      "participant_mean_human_chips_per_hand": 1.7222222222222223,
+      "agent_fallbacks": 22,
+      "participant_mean_human_chips_per_hand": 2.25,
       "participant_mean_human_chips_per_hand_ci95": [
-        -2.5320656452816976,
-        5.976510089726142
+        -3.5905766384439337,
+        8.090576638443935
       ],
-      "pooled_human_chips_per_hand": 1.7222222222222223
+      "pooled_human_chips_per_hand": 2.25
     },
     {
       "opponent": "llm-memory",
@@ -466,17 +466,17 @@
       },
       "participants": 3,
       "hands": 36,
-      "human_chips": 50.0,
+      "human_chips": 41.0,
       "hands_in_seat_zero": 18,
       "hands_as_small_blind": 18,
-      "agent_decisions": 58,
-      "agent_fallbacks": 39,
-      "participant_mean_human_chips_per_hand": 1.388888888888889,
+      "agent_decisions": 63,
+      "agent_fallbacks": 23,
+      "participant_mean_human_chips_per_hand": 1.1388888888888888,
       "participant_mean_human_chips_per_hand_ci95": [
-        1.2693694444444443,
-        1.5084083333333338
+        0.11771430791728488,
+        2.160063469860493
       ],
-      "pooled_human_chips_per_hand": 1.3888888888888888
+      "pooled_human_chips_per_hand": 1.1388888888888888
     },
     {
       "opponent": "qlearning",
