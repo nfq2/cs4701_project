@@ -331,3 +331,52 @@ def test_old_participant_retains_four_hand_length_and_cap_on_new_study_server(tm
         assert json.loads(old_path.read_text()) == old
     finally:
         reopened.close()
+
+
+def test_llm_blocks_wait_out_rate_limits_and_never_fall_back(tmp_path, monkeypatch):
+    from leduc.agents import llm_agent
+    monkeypatch.setattr(llm_agent, 'sleep', lambda seconds: None)
+    calls = Counter()
+    exhausted = {"on": False}
+
+    def limited(name):
+        agent = factory(name)
+        if name in ("llm", "llm-memory"):
+            answer = agent._completion
+
+            def complete(payload):
+                calls[name] += 1
+                if exhausted["on"]:
+                    raise llm_agent.APIError("http_429", retry_after=3600)
+                if calls[name] % 2:  # every other request is rate-limited once
+                    raise llm_agent.APIError("http_429", retry_after=20)
+                return answer(payload)
+            agent._completion = complete
+        return agent
+    app = GuidedStudy(tmp_path, 2, limited)
+    try:
+        state = start(app)
+        assert not hasattr(app.game.agent, "allow_fallback")  # only LLM opponents change
+        while state["game"]["opponent"] != "llm-memory" or state["game"]["completed"] != 1:
+            state = advance(app)
+        assert app.game.agent.allow_fallback is False and app.game.agent.retry_wait_seconds == 120
+        exhausted["on"] = True
+        with pytest.raises(ValueError, match="resume with P01"):
+            while True:
+                state = advance(app)
+        assert app.view()["phase"] == "intake"
+        saved = sorted(tmp_path.glob("human-P01-*.jsonl"))
+        assert all(read_sessions(p) for p in saved)
+        assert all(header["opponent"] != "llm-memory" for p in saved for header, _ in read_sessions(p))
+        exhausted["on"] = False
+        state = app.dispatch("/api/study/resume", {"code": "P01"})
+        assert state["recovered_block"] and state["game"]["opponent"] == "llm-memory"
+        assert state["game"]["completed"] == 0
+        while state["phase"] == "playing":
+            state = advance(app)
+        paths = sorted(tmp_path.glob("human-P01-*.jsonl"))
+        assert len(paths) == 7
+        assert all(totals.agent_fallbacks == 0 for p in paths for _, totals in read_sessions(p))
+        assert calls["llm"] and calls["llm-memory"]
+    finally:
+        app.close()

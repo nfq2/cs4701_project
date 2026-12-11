@@ -1,16 +1,21 @@
 """One-machine, counterbalanced human study with durable opponent blocks."""
 
+from contextlib import contextmanager
 import json
 from pathlib import Path
 import re
 import secrets
 
+from leduc.agents.llm_agent import LLMUnavailable
 from leduc.human_study import block_protocol, participant_metadata, read_sessions
 from leduc.tournament import MATCHED_HANDS
 from leduc.ui import HumanGame
 
 
 OPPONENTS = ("random", "bayesian", "qlearning", "supervised", "cfr", "llm", "llm-memory")
+
+# Groq's per-minute token window resets within a minute; longer waits mean the daily limit.
+LLM_RETRY_WAIT_SECONDS = 120
 
 
 def configure_study(args):
@@ -174,8 +179,13 @@ class GuidedStudy:
         try:
             blind_seat = (int(self.profile["code"][1:]) - 1 + self.index) % 2
             agent = self.factory(opponent)
-            if opponent in ("llm", "llm-memory") and self.profile.get("llm_max_calls") is not None:
-                agent.max_calls = self.profile["llm_max_calls"]
+            if opponent in ("llm", "llm-memory"):
+                if self.profile.get("llm_max_calls") is not None:
+                    agent.max_calls = self.profile["llm_max_calls"]
+                # A study block must contain only model decisions: wait out rate
+                # limits, and abandon the block rather than act randomly.
+                agent.retry_wait_seconds = LLM_RETRY_WAIT_SECONDS
+                agent.allow_fallback = False
             self.game = HumanGame(log=self.log, opponent=opponent, agent_factory=self.factory, agent=agent,
                                   study_participant=self.profile["code"],
                                   fixed_small_blind_seat=blind_seat,
@@ -234,6 +244,23 @@ class GuidedStudy:
                             break
         self._open_block()
 
+    @contextmanager
+    def _abandon_on_llm_failure(self):
+        """Return to intake when the model cannot answer; resuming restarts the block fresh."""
+        try:
+            yield
+        except LLMUnavailable as exc:
+            code = self.profile["code"]
+            if self.log:
+                self.log.close()
+                self.log = None
+            self.game = self.profile = None
+            self.recovered = False
+            self.phase = "intake"
+            self.revision += 1
+            raise ValueError(f"{exc} This opponent's hands were not saved. Fix the problem, then resume "
+                             f"with {code} to play this opponent again with fresh hands.") from None
+
     def dispatch(self, path, data):
         if path == "/api/study/start":
             self._begin(data)
@@ -252,13 +279,15 @@ class GuidedStudy:
                 self.phase = "intake"
                 self.profile = None
         elif path == "/api/action" and self.phase == "playing":
-            self.game.act(data.get("action"))
+            with self._abandon_on_llm_failure():
+                self.game.act(data.get("action"))
             self._finalize_if_complete()
         elif path == "/api/next" and self.phase == "playing":
             if self.game.completed == self.profile["hands"]:
                 self._open_block()
             else:
-                self.game.next_hand()
+                with self._abandon_on_llm_failure():
+                    self.game.next_hand()
                 self._finalize_if_complete()
         else:
             raise ValueError("That operation is unavailable at this stage of the study.")

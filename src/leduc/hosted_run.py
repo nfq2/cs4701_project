@@ -4,7 +4,6 @@ import argparse
 from collections import Counter
 from contextlib import closing
 from datetime import datetime, timezone
-from email.utils import parsedate_to_datetime
 import fcntl
 import hashlib
 import json
@@ -20,7 +19,7 @@ from urllib.request import Request, urlopen
 
 from leduc.agents import AGENTS, LLMAgent, MemoryLLMAgent
 from leduc.agents.factory import load_study_key
-from leduc.agents.llm_agent import PROVIDERS
+from leduc.agents.llm_agent import PROVIDERS, duration_seconds, retry_seconds
 from leduc.runner import run_match
 from leduc.tournament import (DEFAULT_SCHEDULE_SEED, HOSTED, MATCHED_HANDS, MATCHED_REPLICATES,
                               OFFLINE, make_plan, schedule, summarize_run)
@@ -48,36 +47,6 @@ class ProviderError(Exception):
         self.limits = limits or {}
         self.windows = windows or {}
         self.daily = daily
-
-
-def duration_seconds(value):
-    value = str(value or "").strip().lower()
-    if re.fullmatch(r"\d+(?:\.\d+)?", value):
-        return float(value)
-    parts = re.findall(r"(\d+(?:\.\d+)?)(ms|s|m|h|d)", value)
-    if parts and "".join(n + u for n, u in parts) == value:
-        factors = {"ms": .001, "s": 1, "m": 60, "h": 3600, "d": 86400}
-        return sum(float(n) * factors[u] for n, u in parts)
-    return 0.
-
-
-def retry_seconds(headers, body, now):
-    raw = headers.get("Retry-After", "")
-    delay = duration_seconds(raw)
-    if raw and not delay:
-        try:
-            delay = max(0, parsedate_to_datetime(raw).timestamp() - now)
-        except (ValueError, TypeError, OverflowError):
-            pass
-    # Groq sometimes expresses the binding limit in its message, even while a
-    # different rate window has headroom. Retain only the extracted duration.
-    match = re.search(r"try again in\s+([0-9.mshd]+)", body, re.I)
-    if match:
-        delay = max(delay, duration_seconds(match.group(1).rstrip(".")))
-    for unit in ("tokens", "requests"):
-        if str(headers.get("x-ratelimit-remaining-" + unit, "")) == "0":
-            delay = max(delay, duration_seconds(headers.get("x-ratelimit-reset-" + unit)))
-    return delay
 
 
 def daily_token_quota(body):

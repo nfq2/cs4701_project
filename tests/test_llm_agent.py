@@ -207,3 +207,67 @@ def test_memory_matches_use_independent_deals():
     assert starts[0]['seat_to_agent'] == list(reversed(starts[1]['seat_to_agent']))
     with pytest.raises(ValueError, match='independent'):
         run_match((agent, RandomAgent()), hands=2, deal_policy='paired')
+
+
+def test_rate_limit_waits_and_retries_instead_of_falling_back(monkeypatch):
+    from leduc.agents import llm_agent
+    slept = []
+    monkeypatch.setattr(llm_agent, 'sleep', slept.append)
+    replies = [APIError('http_429', retry_after=7.5), APIError('connection_or_timeout'), response('raise')]
+
+    def complete(payload):
+        reply = replies.pop(0)
+        if isinstance(reply, Exception):
+            raise reply
+        return reply
+    agent = LLMAgent(model='test-model', completion=complete)
+    agent.retry_wait_seconds, agent.allow_fallback = 120, False
+    assert agent.select_action(OBS) == 'raise'
+    assert slept == [7.5, 4.0]
+    meta = agent.decision_metadata()
+    assert meta['fallback'] is False and meta['retries'] == 2 and meta['retry_wait_seconds'] == 11.5
+    assert agent.statistics()['fallbacks'] == 0 and agent.statistics()['api_calls'] == 1
+
+
+def test_without_fallback_an_unanswerable_request_raises(monkeypatch):
+    from leduc.agents import llm_agent
+    from leduc.agents.llm_agent import LLMUnavailable
+    slept = []
+    monkeypatch.setattr(llm_agent, 'sleep', slept.append)
+
+    def failing(error):
+        def complete(payload):
+            raise error
+        return complete
+    daily = LLMAgent(model='test-model', completion=failing(APIError('http_429', retry_after=3600)))
+    daily.retry_wait_seconds, daily.allow_fallback = 120, False
+    with pytest.raises(LLMUnavailable, match='rate limit'):
+        daily.select_action(OBS)
+    rejected = LLMAgent(model='test-model', completion=failing(APIError('http_401')))
+    rejected.retry_wait_seconds, rejected.allow_fallback = 120, False
+    with pytest.raises(LLMUnavailable, match='rejected the API key'):
+        rejected.select_action(OBS)
+    assert slept == [] and daily.fallbacks == rejected.fallbacks == 0
+    capped = LLMAgent(model='test-model', completion=lambda p: response(), max_calls=0)
+    capped.allow_fallback = False
+    with pytest.raises(LLMUnavailable, match='request limit'):
+        capped.select_action(OBS)
+    # The default keeps the recorded random fallback for free play and offline runs.
+    legacy = LLMAgent(model='test-model', completion=failing(APIError('http_429', retry_after=1)))
+    assert legacy.select_action(OBS) in OBS.legal_actions and legacy.fallbacks == 1 and slept == []
+
+
+def test_rate_limit_response_reports_how_long_to_wait(monkeypatch):
+    from email.message import Message
+    from urllib.error import HTTPError
+    from leduc.agents import llm_agent
+    headers = Message()
+    headers['Retry-After'] = '3'
+
+    def limited(request, timeout):
+        raise HTTPError(request.full_url, 429, 'Too Many Requests', headers,
+                        io.BytesIO(b'{"error":{"message":"Please try again in 12.5s."}}'))
+    monkeypatch.setattr(llm_agent, 'urlopen', limited)
+    with pytest.raises(APIError) as exc:
+        openai_completion({}, api_key='k', timeout=1, provider='groq')
+    assert str(exc.value) == 'http_429' and exc.value.retry_after == 12.5

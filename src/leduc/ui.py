@@ -316,13 +316,14 @@ def main():
         parser.error("Port must be 1–65535; seed must be between 0 and 2^32 - 1.")
     agent_factory = lambda name: create_agent(name, args)
     if args.study:
-        from leduc.agents.factory import load_study_key
+        from leduc.agents.factory import check_study_key, load_study_key
         from leduc.guided_study import GuidedStudy, configure_study
         if args.study_participant is not None or args.seed is not None or args.poker_experience != "unreported":
             parser.error("Guided study assigns participant codes and independent deals at browser intake.")
         try:
             configure_study(args)
             load_study_key(args.llm_provider, Path(".env"))
+            check_study_key(args.llm_provider)
             game = GuidedStudy(args.study_dir, args.hands_per_opponent, agent_factory,
                                first_participant=args.first_participant)
         except (OSError, ValueError) as exc:

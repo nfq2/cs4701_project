@@ -24,6 +24,33 @@ def load_study_key(provider, path):
             return
 
 
+def check_study_key(provider, *, timeout=10, opener=None):
+    """Refuse to start a study whose LLM blocks would silently play random fallbacks.
+
+    Lists the provider's models, which proves the key is accepted without
+    spending completion tokens.
+    """
+    from urllib.error import HTTPError, URLError
+    from urllib.request import Request, urlopen
+
+    url, name = PROVIDERS[provider]
+    key = os.environ.get(name, "")
+    if not key:
+        raise ValueError(f"Set {name} in the shell or the repository's .env before starting the study.")
+    request = Request(url.rsplit("/chat/completions", 1)[0] + "/models",
+                      headers={"Authorization": f"Bearer {key}", "User-Agent": "leduc-agents/0.1"})
+    try:
+        with (opener or urlopen)(request, timeout=timeout):
+            return
+    except HTTPError as exc:
+        if exc.code in (401, 403):
+            raise ValueError(f"{provider} rejected {name} (HTTP {exc.code}). Check the key before starting "
+                             "the study; otherwise every LLM decision falls back to a random action.") from None
+        raise ValueError(f"Could not verify {name}: {provider} returned HTTP {exc.code}.") from None
+    except (URLError, TimeoutError, OSError):
+        raise ValueError(f"Could not reach {provider} to verify {name}. Check the internet connection.") from None
+
+
 def add_agent_options(parser):
     parser.add_argument("--llm-provider", choices=("openai", "groq"), default="openai")
     parser.add_argument("--llm-model", help="Provider model ID supporting structured JSON schema output")

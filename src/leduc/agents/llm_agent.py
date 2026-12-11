@@ -1,13 +1,15 @@
 """Stateless Leduc policy with bounded hosted Chat Completions requests."""
 
 from dataclasses import asdict
+from email.utils import parsedate_to_datetime
 import hashlib
 import json
 import math
 import os
 import random
+import re
 from threading import Lock
-from time import monotonic, sleep
+from time import monotonic, sleep, time
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
@@ -50,8 +52,60 @@ Choose exactly one of legal_actions. Return only a JSON object with one field,
 """
 
 
+def duration_seconds(value):
+    value = str(value or "").strip().lower()
+    if re.fullmatch(r"\d+(?:\.\d+)?", value):
+        return float(value)
+    parts = re.findall(r"(\d+(?:\.\d+)?)(ms|s|m|h|d)", value)
+    if parts and "".join(n + u for n, u in parts) == value:
+        factors = {"ms": .001, "s": 1, "m": 60, "h": 3600, "d": 86400}
+        return sum(float(n) * factors[u] for n, u in parts)
+    return 0.
+
+
+def retry_seconds(headers, body, now):
+    raw = headers.get("Retry-After", "")
+    delay = duration_seconds(raw)
+    if raw and not delay:
+        try:
+            delay = max(0, parsedate_to_datetime(raw).timestamp() - now)
+        except (ValueError, TypeError, OverflowError):
+            pass
+    # Groq sometimes expresses the binding limit in its message, even while a
+    # different rate window has headroom. Retain only the extracted duration.
+    match = re.search(r"try again in\s+([0-9.mshd]+)", body, re.I)
+    if match:
+        delay = max(delay, duration_seconds(match.group(1).rstrip(".")))
+    for unit in ("tokens", "requests"):
+        if str(headers.get("x-ratelimit-remaining-" + unit, "")) == "0":
+            delay = max(delay, duration_seconds(headers.get("x-ratelimit-reset-" + unit)))
+    return delay
+
+
 class APIError(Exception):
     """Sanitized provider failure, safe to put in experiment logs."""
+
+    def __init__(self, reason, *, retry_after=0.):
+        super().__init__(reason)
+        self.retry_after = retry_after
+
+
+class LLMUnavailable(ValueError):
+    """The model could not answer, and this agent may not substitute a random action."""
+
+
+# Failures worth retrying a few times; rate limits instead wait as long as the provider asks.
+TRANSIENT_FAILURES = {"connection_or_timeout", "invalid_response_json", "incomplete_or_refused",
+                      "invalid_action_response"}
+MAX_TRANSIENT_ATTEMPTS = 4
+
+
+def unavailable_message(provider, reason):
+    causes = {"http_429": f"{provider}'s rate limit did not reset in time (the daily token limit may be used up)",
+              "http_401": f"{provider} rejected the API key", "http_403": f"{provider} rejected the API key",
+              "call_limit": "this block's request limit was reached",
+              "connection_or_timeout": f"{provider} could not be reached"}
+    return f"The LLM opponent could not answer: {causes.get(reason, reason)}."
 
 
 def openai_completion(payload: dict, *, api_key: str, timeout: float, provider: str = "openai") -> dict:
@@ -66,7 +120,14 @@ def openai_completion(payload: dict, *, api_key: str, timeout: float, provider: 
         with urlopen(request, timeout=timeout) as response:
             return json.load(response)
     except HTTPError as exc:
-        raise APIError(f"http_{exc.code}") from None
+        delay = 0.
+        if exc.code == 429:
+            try:
+                body = exc.read(4096).decode("utf-8", "replace")
+            except OSError:
+                body = ""
+            delay = retry_seconds(exc.headers or {}, body, time())
+        raise APIError(f"http_{exc.code}", retry_after=delay) from None
     except (URLError, TimeoutError, OSError):
         raise APIError("connection_or_timeout") from None
     except (ValueError, UnicodeError):
@@ -76,8 +137,11 @@ def openai_completion(payload: dict, *, api_key: str, timeout: float, provider: 
 class LLMAgent(Agent):
     """No cross-hand memory or hidden-deal identifiers enter the prompt.
 
-    One request per decision, no retries. Failures use seeded uniform legal
-    actions and are explicitly recorded. Limits apply per match/UI session.
+    By default one request per decision, no retries, and failures use seeded
+    uniform legal actions that are explicitly recorded. Set retry_wait_seconds
+    to wait out rate limits and retry transient failures, and allow_fallback to
+    False to raise LLMUnavailable instead of acting randomly (the guided study
+    does both). Limits apply per match/UI session.
     A supplied completion callable allows offline tests without credentials.
     """
 
@@ -107,6 +171,8 @@ class LLMAgent(Agent):
         if completion is None and not self._api_key:
             raise ValueError(f"Set {key_name} in your shell before using the LLM agent")
         self._completion = completion or self._request
+        self.retry_wait_seconds = 0.
+        self.allow_fallback = True
         self.on_match_start(seed=0)
 
     def _request(self, payload):
@@ -147,6 +213,8 @@ class LLMAgent(Agent):
             raise ValueError("Cannot choose an action from a terminal observation")
         self._last = {"fallback": False}
         if self.calls >= self.max_calls:
+            if not self.allow_fallback:
+                raise LLMUnavailable(unavailable_message(self.provider, "call_limit"))
             return self._fallback(observation, "call_limit")
         visible = self.visible_information(observation)
         payload = {
@@ -163,28 +231,54 @@ class LLMAgent(Agent):
         if self.reasoning_effort is not None:
             payload["reasoning_effort"] = self.reasoning_effort
         self.calls += 1
+        waited, attempt = 0., 0
+        while True:
+            attempt += 1
+            try:
+                action = self._attempt(payload, observation)
+                break
+            except APIError as exc:
+                reason, delay = str(exc), exc.retry_after
+            if reason == "http_429":
+                delay = max(delay, 1.)
+            elif reason in TRANSIENT_FAILURES or reason.startswith("http_5"):
+                delay = 0. if attempt >= MAX_TRANSIENT_ATTEMPTS else min(2. ** attempt, 30.)
+            else:
+                delay = 0.
+            if not delay or waited + delay > self.retry_wait_seconds:
+                if attempt > 1:
+                    self._last.update(retries=attempt - 1, retry_wait_seconds=waited)
+                if self.allow_fallback:
+                    return self._fallback(observation, reason)
+                raise LLMUnavailable(unavailable_message(self.provider, reason))
+            sleep(delay)
+            waited += delay
+        if attempt > 1:
+            self._last.update(retries=attempt - 1, retry_wait_seconds=waited)
+        return action
+
+    def _attempt(self, payload, observation):
+        """One provider request; every failure is an APIError with a loggable reason."""
         waited = wait_for_request(self.provider, self.min_interval)
         self.pacing_seconds += waited
-        self._last["pacing_seconds"] = waited
+        self._last["pacing_seconds"] = self._last.get("pacing_seconds", 0.) + waited
         started = monotonic()
         try:
             response = self._completion(payload)
-        except APIError as exc:
-            return self._fallback(observation, str(exc))
         finally:
             elapsed = monotonic() - started
             self.provider_seconds += elapsed
-            self._last["provider_seconds"] = elapsed
+            self._last["provider_seconds"] = self._last.get("provider_seconds", 0.) + elapsed
         try:
             usage = response.get("usage") or {}
             for key in ("prompt_tokens", "completion_tokens"):
                 value = usage.get(key, 0)
                 if isinstance(value, int) and value >= 0:
                     setattr(self, key, getattr(self, key) + value)
-                    self._last[key] = value
+                    self._last[key] = self._last.get(key, 0) + value
             choice = response["choices"][0]
             if choice.get("finish_reason") != "stop":
-                return self._fallback(observation, "incomplete_or_refused")
+                raise APIError("incomplete_or_refused")
             result = json.loads(choice["message"]["content"])
             if not isinstance(result, dict) or set(result) != {"action"}:
                 raise ValueError("Invalid action object")
@@ -192,7 +286,7 @@ class LLMAgent(Agent):
             if action not in observation.legal_actions:
                 raise ValueError("Illegal action")
         except (KeyError, IndexError, TypeError, ValueError, AttributeError):
-            return self._fallback(observation, "invalid_action_response")
+            raise APIError("invalid_action_response") from None
         return action
 
     def _fallback(self, observation, reason):
