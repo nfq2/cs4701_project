@@ -284,6 +284,10 @@ class Ledger:
                 failures = 0
                 short_429_expiries = []
                 for entry in prior:
+                    # A provider outage should not permanently block a later resume.
+                    if (entry["status"] in {"http_500", "http_502", "http_503", "http_504"}
+                            and self.now() - entry["started"] >= 3600):
+                        continue
                     if entry["status"] == "http_429" and entry["not_before"] - entry["started"] >= MAX_INLINE_WAIT:
                         failures = 0
                         short_429_expiries.clear()
@@ -300,9 +304,9 @@ class Ledger:
                     # Preserve this turn on short bursts of rate-limit errors;
                     # once their refill interval elapses, retry the same prompt.
                     retry_window = min(short_429_expiries)
-            if self.scalar("SELECT count(*) FROM attempts") >= self.cap:
+            if self.cap is not None and self.scalar("SELECT count(*) FROM attempts") >= self.cap:
                 raise StopRun("global_request_limit")
-            if self.scalar("SELECT count(*) FROM attempts WHERE job=? AND agent=?", (job, agent)) >= 48:
+            if self.cap is not None and self.scalar("SELECT count(*) FROM attempts WHERE job=? AND agent=?", (job, agent)) >= 48:
                 raise BlockedMatch("agent_match_request_limit")
             started, until = self.db.execute("SELECT max(started), max(not_before) FROM attempts").fetchone()
             earliest = max((started + self.interval) if started is not None else 0, until or 0)
@@ -429,7 +433,10 @@ def run_locked(args, send, now, sleep):
                          "minimum_interval_seconds": float(args.min_interval), "maximum_retries_between_refills": RETRIES,
                          "unavailable_policy": "checkpoint or skip incomplete match, never substitute a random action"}
     with closing(sqlite3.connect(db_path)) as db:
-        ledger = Ledger(db, out, args.call_budget, args.min_interval, send, now, sleep)
+        # Preserve the original plan hash when resuming a capped journal.
+        # The live status records the currently authorized transport budget.
+        cap = None if getattr(args, "until_complete", False) else args.call_budget
+        ledger = Ledger(db, out, cap, args.min_interval, send, now, sleep)
         fingerprint = hashlib.sha256(canonical(plan).encode()).hexdigest()
         saved = db.execute("SELECT plan_hash FROM identity").fetchone()
         if saved and saved[0] != fingerprint:
@@ -517,6 +524,8 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--env-file", type=Path)
     parser.add_argument("--call-budget", type=int, default=GLOBAL_LIMIT)
+    parser.add_argument("--until-complete", action="store_true",
+                        help="Lift transport attempt caps for this invocation; retain provider pacing and the frozen schedule.")
     parser.add_argument("--min-interval", type=float, default=6)
     parser.add_argument("--retry-uncertain", action="store_true",
                         help="Retry an interrupted attempt with no durable response; the original attempt stays charged.")
